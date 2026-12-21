@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
@@ -42,8 +43,9 @@ class GameResultOverlay extends StatefulWidget {
 }
 
 class _GameResultOverlayState extends State<GameResultOverlay>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   late final AnimationController _controller;
+  late final AnimationController _confetti;
   bool _revealed = false;
 
   @override
@@ -54,10 +56,15 @@ class _GameResultOverlayState extends State<GameResultOverlay>
       duration: const Duration(milliseconds: 720),
       value: 0,
     );
+    _confetti = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 6800),
+    );
     if (widget.reduceMotion) {
       _controller.value = 1;
       _revealed = true;
     } else {
+      _confetti.repeat();
       // Un instante para contemplar el rincón recién iluminado.
       Future<void>.delayed(const Duration(milliseconds: 620), () {
         if (!mounted) return;
@@ -70,6 +77,7 @@ class _GameResultOverlayState extends State<GameResultOverlay>
   @override
   void dispose() {
     _controller.dispose();
+    _confetti.dispose();
     super.dispose();
   }
 
@@ -128,11 +136,94 @@ class _GameResultOverlayState extends State<GameResultOverlay>
                 ),
               ),
             ),
+            if (!widget.reduceMotion)
+              Positioned.fill(
+                child: Opacity(
+                  opacity: content.clamp(0.0, 1.0),
+                  child: IgnorePointer(
+                    child: CustomPaint(
+                      key: const ValueKey<String>('result-confetti'),
+                      painter: _ConfettiPainter(_confetti),
+                    ),
+                  ),
+                ),
+              ),
           ],
         );
       },
     );
   }
+}
+
+/// Papelillos de feria que caen suavemente alrededor de la celebración.
+class _ConfettiPainter extends CustomPainter {
+  _ConfettiPainter(this.animation) : super(repaint: animation);
+
+  final Animation<double> animation;
+
+  static const List<Color> _colors = <Color>[
+    CorazonColors.red,
+    CorazonColors.gold,
+    CorazonColors.green,
+    CorazonColors.river,
+    CorazonColors.orange,
+    CorazonColors.cream,
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (size.isEmpty) return;
+    final t = animation.value;
+    final unit = (size.shortestSide * 0.009).clamp(3.5, 8.5).toDouble();
+    for (var i = 0; i < 32; i++) {
+      final baseX = ((i * 47 + 13) % 100) / 100;
+      final speed = 0.65 + ((i * 53) % 47) / 100;
+      final phase = (i * 0.137) % 1.0;
+      final fall = (t * speed + phase) % 1.0;
+      final fade = math.min(1.0, math.min(fall / 0.06, (1 - fall) / 0.06));
+      if (fade <= 0) continue;
+      final sway = math.sin(fall * math.pi * 6 + i * 1.7) * size.width * 0.032;
+      final x = size.width * baseX + sway;
+      final y = size.height * (-0.08 + 1.2 * fall);
+      final rotation = fall * math.pi * 4 + i * 0.9;
+      final paint = Paint()
+        ..color = _colors[i % _colors.length].withValues(alpha: 0.78 * fade);
+
+      canvas.save();
+      canvas.translate(x, y);
+      canvas.rotate(rotation);
+      switch (i % 3) {
+        case 0:
+          canvas.drawRRect(
+            RRect.fromRectAndRadius(
+              Rect.fromCenter(
+                center: Offset.zero,
+                width: unit * 0.72,
+                height: unit * 1.65,
+              ),
+              Radius.circular(unit * 0.18),
+            ),
+            paint,
+          );
+        case 1:
+          canvas.drawPath(
+            Path()
+              ..moveTo(0, -unit * 0.92)
+              ..lineTo(unit * 0.78, unit * 0.62)
+              ..lineTo(-unit * 0.78, unit * 0.62)
+              ..close(),
+            paint,
+          );
+        default:
+          canvas.drawCircle(Offset.zero, unit * 0.56, paint);
+      }
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _ConfettiPainter oldDelegate) =>
+      oldDelegate.animation != animation;
 }
 
 class _ResultCard extends StatelessWidget {

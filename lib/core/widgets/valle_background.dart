@@ -112,6 +112,30 @@ class _BirdSpec {
   final double phase;
 }
 
+class _ButterflySpec {
+  const _ButterflySpec(
+    this.x,
+    this.y,
+    this.rx,
+    this.ry,
+    this.speed,
+    this.phase,
+    this.size,
+    this.color,
+    this.tilt,
+  );
+
+  final double x;
+  final double y;
+  final double rx;
+  final double ry;
+  final double speed;
+  final double phase;
+  final double size;
+  final Color color;
+  final double tilt;
+}
+
 class _VallePainter extends CustomPainter {
   _VallePainter(this.animation) : super(repaint: animation);
 
@@ -151,10 +175,47 @@ class _VallePainter extends CustomPainter {
   ];
 
   static const List<_BirdSpec> _birds = <_BirdSpec>[
-    _BirdSpec(0.3, 0.2, 0.9, 0.3, 0.2),
-    _BirdSpec(0.38, 0.16, 0.65, 0.34, 1.6),
-    _BirdSpec(0.59, 0.24, 0.8, 0.26, 2.9),
-    _BirdSpec(0.24, 0.27, 0.55, 0.28, 4.1),
+    _BirdSpec(0.02, 0.22, 0.9, 0.66, 0.2),
+    _BirdSpec(0.2, 0.17, 0.65, 0.78, 1.6),
+    _BirdSpec(0.36, 0.27, 0.8, 0.61, 2.9),
+    _BirdSpec(0.53, 0.2, 0.55, 0.74, 4.1),
+    _BirdSpec(0.72, 0.29, 0.7, 0.69, 5.2),
+  ];
+
+  static const List<_ButterflySpec> _butterflies = <_ButterflySpec>[
+    _ButterflySpec(
+      0.12,
+      0.91,
+      0.04,
+      0.022,
+      0.78,
+      0.2,
+      0.014,
+      CorazonColors.gold,
+      0.18,
+    ),
+    _ButterflySpec(
+      0.88,
+      0.89,
+      0.045,
+      0.025,
+      0.64,
+      1.7,
+      0.013,
+      CorazonColors.river,
+      -0.14,
+    ),
+    _ButterflySpec(
+      0.55,
+      0.96,
+      0.04,
+      0.02,
+      0.7,
+      3.1,
+      0.012,
+      CorazonColors.red,
+      0.1,
+    ),
   ];
 
   @override
@@ -185,7 +246,7 @@ class _VallePainter extends CustomPainter {
 
     // 3. Nubes de papel y pájaros.
     for (final cloud in _clouds) {
-      final drift = math.sin(time * 0.12 + cloud.phase) * w * 0.018;
+      final drift = math.sin(time * 0.16 + cloud.phase) * w * 0.03;
       _paintCloud(
         canvas,
         Offset(w * cloud.x + drift, h * cloud.y),
@@ -194,14 +255,18 @@ class _VallePainter extends CustomPainter {
       );
     }
     for (final bird in _birds) {
-      final bx = (bird.x + animation.value * 0.08 * bird.speed) % 1.05 - 0.02;
-      final by = bird.y + math.sin(time * bird.speed + bird.phase) * 0.012;
+      final progress = (animation.value * bird.speed + bird.x) % 1.0;
+      final bx = -0.08 + 1.16 * progress;
+      final by =
+          bird.y +
+          math.sin(progress * math.pi * 3 + bird.phase) * 0.012 +
+          math.sin(time * bird.speed + bird.phase) * 0.006;
       _paintBird(
         canvas,
         Offset(bx * w, by * h),
         shortest * 0.018 * bird.scale,
         CorazonColors.inkSoft.withValues(alpha: 0.36),
-        time * bird.speed + bird.phase,
+        time * 2.1 + bird.phase,
       );
     }
 
@@ -253,6 +318,14 @@ class _VallePainter extends CustomPainter {
           end: Alignment.bottomCenter,
           colors: <Color>[Color(0xFF93B9A0), Color(0xFF7BA78E)],
         ).createShader(Rect.fromLTWH(0, 0.68 * h, w, h * 0.32)),
+    );
+
+    // La rueda de la Feria de Tuluá asoma entre las colinas.
+    _paintFerrisWheel(
+      canvas,
+      Offset(w * 0.775, h * 0.795),
+      (shortest * 0.072).clamp(26.0, 62.0).toDouble(),
+      time,
     );
 
     final nearHills = <Offset>[
@@ -361,7 +434,28 @@ class _VallePainter extends CustomPainter {
       );
     }
 
-    // 10. Grano de papel y viñeta cálida.
+    // 10. Mariposas que revolotean entre el café y el cacao.
+    for (final butterfly in _butterflies) {
+      final x =
+          butterfly.x +
+          math.sin(time * butterfly.speed + butterfly.phase) * butterfly.rx;
+      final y =
+          butterfly.y +
+          math.cos(time * butterfly.speed * 1.3 + butterfly.phase * 0.7) *
+              butterfly.ry;
+      _paintButterfly(
+        canvas,
+        Offset(x * w, y * h),
+        (shortest * butterfly.size).clamp(6.0, 15.0).toDouble(),
+        butterfly.color,
+        butterfly.tilt +
+            math.sin(time * butterfly.speed * 2 + butterfly.phase) * 0.25,
+        time,
+        butterfly.phase,
+      );
+    }
+
+    // 11. Grano de papel y viñeta cálida.
     final random = math.Random(2277);
     final grain = Paint();
     for (var i = 0; i < 130; i++) {
@@ -430,7 +524,8 @@ class _VallePainter extends CustomPainter {
       final angle = rayRotation + i * math.pi * 2 / 20;
       final long = i.isEven;
       final inner = radius * 1.3;
-      final outer = radius * (long ? 1.72 : 1.52);
+      final breathe = 1 + 0.085 * math.sin(time * 0.65 + i * 0.7);
+      final outer = radius * (long ? 1.72 : 1.52) * breathe;
       canvas.drawLine(
         center + Offset(math.cos(angle), math.sin(angle)) * inner,
         center + Offset(math.cos(angle), math.sin(angle)) * outer,
@@ -531,6 +626,176 @@ class _VallePainter extends CustomPainter {
     canvas.drawPath(right, paint);
   }
 
+  void _paintFerrisWheel(Canvas canvas, Offset center, double r, double time) {
+    final structure = CorazonColors.greenDeep.withValues(alpha: 0.8);
+    final baseY = center.dy + r * 1.5;
+    final legPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = math.max(1.6, r * 0.075)
+      ..color = structure;
+    canvas.drawLine(
+      center + Offset(0, r * 0.08),
+      Offset(center.dx - r * 0.62, baseY),
+      legPaint,
+    );
+    canvas.drawLine(
+      center + Offset(0, r * 0.08),
+      Offset(center.dx + r * 0.62, baseY),
+      legPaint,
+    );
+    canvas.drawLine(
+      Offset(center.dx - r * 0.86, baseY),
+      Offset(center.dx + r * 0.86, baseY),
+      Paint()
+        ..strokeWidth = math.max(1.2, r * 0.05)
+        ..strokeCap = StrokeCap.round
+        ..color = structure,
+    );
+
+    canvas.drawCircle(
+      center,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.4, r * 0.065)
+        ..color = structure,
+    );
+    canvas.drawCircle(
+      center,
+      r * 0.78,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.0, r * 0.035)
+        ..color = structure.withValues(alpha: 0.55),
+    );
+
+    const cabinColors = <Color>[
+      CorazonColors.red,
+      CorazonColors.gold,
+      CorazonColors.green,
+      CorazonColors.river,
+      CorazonColors.orange,
+      CorazonColors.cream,
+    ];
+    final rotation = time * 0.55;
+    for (var i = 0; i < 12; i++) {
+      final angle = rotation + i * math.pi * 2 / 12;
+      final direction = Offset(math.cos(angle), math.sin(angle));
+      canvas.drawLine(
+        center,
+        center + direction * r,
+        Paint()
+          ..strokeWidth = math.max(0.9, r * 0.035)
+          ..color = structure.withValues(alpha: 0.55),
+      );
+      final rimPoint = center + direction * (r * 1.03);
+      final cabinCenter = rimPoint + Offset(0, r * 0.18);
+      canvas.drawLine(
+        rimPoint,
+        cabinCenter - Offset(0, r * 0.09),
+        Paint()
+          ..strokeWidth = math.max(0.8, r * 0.03)
+          ..color = structure,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: cabinCenter,
+            width: r * 0.23,
+            height: r * 0.19,
+          ),
+          Radius.circular(r * 0.06),
+        ),
+        Paint()..color = cabinColors[i % cabinColors.length],
+      );
+      final blink = 0.45 + 0.55 * math.sin(time * 1.8 + i * 0.8).abs();
+      canvas.drawCircle(
+        rimPoint,
+        math.max(1.0, r * 0.045),
+        Paint()..color = CorazonColors.goldLight.withValues(alpha: 0.6 * blink),
+      );
+    }
+    canvas.drawCircle(center, r * 0.12, Paint()..color = structure);
+    canvas.drawCircle(center, r * 0.055, Paint()..color = CorazonColors.gold);
+  }
+
+  void _paintButterfly(
+    Canvas canvas,
+    Offset center,
+    double size,
+    Color color,
+    double tilt,
+    double time,
+    double phase,
+  ) {
+    final flap = 0.35 + 0.65 * math.sin(time * 4.2 + phase * 2.3).abs();
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(tilt);
+    canvas.save();
+    canvas.scale(flap, 1);
+    final wing = Paint()..color = color.withValues(alpha: 0.9);
+    final light = Paint()..color = CorazonColors.cream.withValues(alpha: 0.38);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(-size * 0.55, -size * 0.2),
+        width: size * 1.05,
+        height: size * 1.1,
+      ),
+      wing,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(size * 0.55, -size * 0.2),
+        width: size * 1.05,
+        height: size * 1.1,
+      ),
+      wing,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(-size * 0.38, size * 0.44),
+        width: size * 0.75,
+        height: size * 0.72,
+      ),
+      wing,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(size * 0.38, size * 0.44),
+        width: size * 0.75,
+        height: size * 0.72,
+      ),
+      wing,
+    );
+    canvas.drawCircle(Offset(-size * 0.55, -size * 0.3), size * 0.22, light);
+    canvas.drawCircle(Offset(size * 0.55, -size * 0.3), size * 0.22, light);
+    canvas.restore();
+    final bodyPaint = Paint()
+      ..strokeWidth = math.max(1.0, size * 0.12)
+      ..strokeCap = StrokeCap.round
+      ..color = CorazonColors.inkSoft.withValues(alpha: 0.65);
+    canvas.drawLine(Offset(0, -size * 0.55), Offset(0, size * 0.65), bodyPaint);
+    final antennaPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(0.8, size * 0.07)
+      ..strokeCap = StrokeCap.round
+      ..color = CorazonColors.inkSoft.withValues(alpha: 0.5);
+    canvas.drawLine(
+      Offset(0, -size * 0.5),
+      Offset(-size * 0.3, -size * 0.95),
+      antennaPaint,
+    );
+    canvas.drawLine(
+      Offset(0, -size * 0.5),
+      Offset(size * 0.3, -size * 0.95),
+      antennaPaint,
+    );
+    canvas.restore();
+  }
+
   // ── Montañas ──────────────────────────────────────────────────────────
 
   Path _mountainPath(List<Offset> points, double w, double h) {
@@ -597,13 +862,15 @@ class _VallePainter extends CustomPainter {
     final metric = centerline.computeMetrics().first;
 
     const steps = 48;
+    final spine = math.min(w, h * 0.9);
     final left = <Offset>[];
     final right = <Offset>[];
     for (var i = 0; i <= steps; i++) {
       final t = i / steps;
       final tangent = metric.getTangentForOffset(metric.length * t)!;
       final width =
-          (w * 0.006) + (w * 0.05 - w * 0.006) * math.pow(t, 1.6).toDouble();
+          (spine * 0.006) +
+          (spine * 0.05 - spine * 0.006) * math.pow(t, 1.6).toDouble();
       final normal = Offset(-tangent.vector.dy, tangent.vector.dx);
       left.add(tangent.position + normal * width);
       right.add(tangent.position - normal * width);
@@ -654,7 +921,8 @@ class _VallePainter extends CustomPainter {
       final t = (animation.value * 1.25 + i * 0.113) % 1.0;
       final tangent = metric.getTangentForOffset(metric.length * t);
       if (tangent == null) continue;
-      final width = w * (0.008 + 0.075 * math.pow(t, 1.6).toDouble());
+      final spine = math.min(w, size.height * 0.9);
+      final width = spine * (0.008 + 0.075 * math.pow(t, 1.6).toDouble());
       final normal = Offset(-tangent.vector.dy, tangent.vector.dx);
       final center =
           tangent.position + normal * (i.isEven ? width * 0.35 : -width * 0.25);

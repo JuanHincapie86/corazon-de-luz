@@ -6,7 +6,7 @@
   <p>
     <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.3-2E7D5B?style=flat-square&logo=flutter&logoColor=white" />
     <img alt="Dart" src="https://img.shields.io/badge/Dart-3.14.3-2A93A3?style=flat-square&logo=dart&logoColor=white" />
-    <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-77%20en%20verde-C8403A?style=flat-square" />
+    <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-79%20en%20verde-C8403A?style=flat-square" />
     <img alt="Rincones" src="https://img.shields.io/badge/rincones-24-E2A23A?style=flat-square" />
   </p>
 </div>
@@ -47,6 +47,7 @@ No hay reloj que te apure, ni vidas, ni anuncios: solo 24 rincones inspirados en
   </p>
   <p align="center">
     <img src="docs/screenshots/ajustes.png" width="250" alt="Diálogo de ajustes" />
+    <img src="docs/screenshots/resultado-movil.png" width="250" alt="Celebración con papelillos de feria" />
   </p>
 </details>
 
@@ -80,6 +81,22 @@ Fuentes consultadas: [Símbolos de Tuluá — Alcaldía](https://www.tulua.gov.c
 | Acentos por capítulo | Amanecer naranja · Río turquesa · Feria oro · Corazón rojo |
 
 Todo el arte se dibuja con `Canvas`: el paisaje del fondo, la postal de portada, las baldozas, el sol, los faroles, el icono y las estrellas. No hay imágenes externas salvo las fuentes y los iconos de lanzador generados.
+
+### Tuluá en movimiento
+
+<p align="center">
+  <img src="docs/screenshots/animacion-portada.gif" width="310" alt="Animaciones de la portada: rueda de feria, globos, campanas, barquito y mariposas" />
+  <img src="docs/screenshots/animacion-celebracion.gif" width="310" alt="Papelillos de feria al celebrar un rincón" />
+</p>
+
+La ciudad no es un fondo quieto; está viva en cada rincón del recorrido:
+
+- **En la postal:** la **rueda de la feria** gira, los **globos** suben desde las colinas, las **campanas** de la iglesia se mecen, un **barquito de papel** baja por el río Tuluá, las **mariposas** cruzan frente al corazón-sol y los **banderines** ondean.
+- **En el paisaje:** una bandada cruza el cielo, el sol de feria respira y gira sus rayos, las nubes se desplazan, las palmas y las ramas de café y cacao se mecen, los brillos del río corren y las luciérnagas parpadean. La rueda de feria del horizonte y sus luces también giran.
+- **En el juego:** las baldozas giran con rebote, la luz recorre los tubos, los soles y faroles respiran, las motas doradas acompañan la energía y el agua del río sigue brillando alrededor del tablero.
+- **Al celebrar:** al encender un rincón caen **papelillos de feria** verdes, rojos, dorados y turquesas, y las estrellas aparecen con un pulso cálido.
+
+Todas las animaciones ambientales se pueden detener desde **Ajustes → Movimiento del paisaje**; además respetan la preferencia del sistema de **movimiento reducido** (`MediaQuery.disableAnimations`), que apaga los papelillos y las transiciones decorativas.
 
 ## Jugar
 
@@ -126,7 +143,7 @@ python -m http.server 8080 --directory build/web
 - **Reglas propias y verificables:** propagación de luz por puertas, múltiples soles, codos, rectos, tes y faroles.
 - **Identidad tuluaseña original:** postal en arco, corazón-sol, banderines de feria, cordillera, pueblo, puente, río, palmas y ramas de café y cacao; fondo vivo de valle al atardecer.
 - **Baldozas de cerámica:** cada pieza es una placa esmaltada con tubos en relieve; al iluminarse toma el color del capítulo y hace circular motas de luz.
-- **Animaciones cuidadas:** giro con rebote, pulsos de energía, respiración de soles y faroles, nubes y pájaros, brillos de río, luciérnagas, banderines que se mecen y celebración con estrellas.
+- **Animaciones de Tuluá:** rueda de feria, globos, bandada, mariposas, campanas, barquito de papel y papelillos de feria; además del giro con rebote, pulsos de energía, respiración de soles y faroles, nubes, brillos de río, luciérnagas y banderines.
 - **Persistencia local:** recorrido, récords, ajustes y partida en curso por rincón mediante `SharedPreferences`; recuperación segura ante datos corruptos.
 - **Accesibilidad:** etiquetas semánticas en español, acciones semánticas reales, foco visible, navegación y giro con teclado, respeto a `MediaQuery.disableAnimations` y vibración opcional.
 - **Responsive:** cabe desde 320 px de ancho hasta escritorio, con scroll cuando la altura es reducida.
@@ -215,7 +232,7 @@ El catálogo se valida además en `test/features/game/data/level_catalog_test.da
 
 ```bash
 flutter analyze   # sin avisos
-flutter test      # 77 pruebas
+flutter test      # 79 pruebas
 ```
 
 La suite cubre:
@@ -223,9 +240,9 @@ La suite cubre:
 - **Dominio:** rotaciones, puertos, propagación de luz, soles múltiples, tes, ramas, ausencia de faroles, prioridad de pistas y estrellas.
 - **Datos:** los 24 rincones, el parser y sus rechazos, codecs de progreso e instantáneas, incluidos datos corruptos.
 - **Aplicación:** giros, deshacer, pistas y su límite, reinicio, pausa del reloj, guardado/restauración de partida, desbloqueos, fusión de récords y reinicio del recorrido.
-- **Interfaz:** portada, tutorial completo con celebración y salto al siguiente rincón, mapa, ajustes, ayuda, pantalla de 320 px, escritorio de 1440×960 y giro con teclado.
+- **Interfaz:** portada, tutorial completo con celebración y salto al siguiente rincón, mapa, ajustes, ayuda, pantalla de 320 px, escritorio de 1440×960, giro con teclado y los papelillos de la celebración (dibujados y desactivados con movimiento reducido).
 
-La verificación manual se completó con Chrome real (Puppeteer) sobre la compilación web: portada móvil y de escritorio, tutorial, rincón 12, rincón final 24, celebración, mapa completado, ayuda y ajustes. Las capturas de `docs/screenshots/` provienen de esa ejecución.
+La verificación manual se completó con Chrome real (Puppeteer) sobre la compilación web: portada móvil y de escritorio, tutorial, rincón 12, rincón final 24, celebración, mapa completado, ayuda y ajustes. Las capturas y los GIF de `docs/screenshots/` provienen de esa ejecución.
 
 ## Recursos gráficos
 

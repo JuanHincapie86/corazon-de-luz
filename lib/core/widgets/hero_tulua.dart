@@ -414,12 +414,16 @@ class _HeroTuluaPainter extends CustomPainter {
         ).createShader(Rect.fromLTWH(0, s * 0.72, s, s * 0.28)),
     );
 
+    // Rueda de feria al fondo, entre las colinas y el pueblo.
+    _paintFerrisWheel(canvas, Offset(s * 0.73, s * 0.672), s * 0.048, time);
+    _paintFloatingBalloons(canvas, s, time);
+
     // Río Tuluá con puente.
     _paintRiver(canvas, s, time);
     _paintBridge(canvas, s);
 
     // Pueblo con iglesia de dos torres y casas de tejado terracota.
-    _paintTown(canvas, s);
+    _paintTown(canvas, s, time);
 
     // Suelo y palmas cercanas.
     final ground = Path()
@@ -462,6 +466,44 @@ class _HeroTuluaPainter extends CustomPainter {
 
     // Banderines interiores.
     _paintBuntingInside(canvas, s, time);
+
+    // Mariposas que revolotean frente a la postal.
+    _paintButterfly(
+      canvas,
+      Offset(
+        s * (0.66 + 0.055 * math.sin(time * 0.75 + 0.4)),
+        s * (0.46 + 0.032 * math.sin(time * 1.15 + 1.1)),
+      ),
+      s * 0.016,
+      CorazonColors.gold,
+      0.25 + math.sin(time * 1.4) * 0.2,
+      time,
+      0.4,
+    );
+    _paintButterfly(
+      canvas,
+      Offset(
+        s * (0.3 + 0.062 * math.sin(time * 0.68 + 1.8)),
+        s * (0.59 + 0.028 * math.cos(time * 0.95 + 0.5)),
+      ),
+      s * 0.013,
+      CorazonColors.river,
+      -0.2 + math.cos(time * 1.2) * 0.2,
+      time,
+      1.8,
+    );
+    _paintButterfly(
+      canvas,
+      Offset(
+        s * (0.36 + 0.05 * math.cos(time * 0.8 + 2.4)),
+        s * (0.27 + 0.03 * math.sin(time * 1.05 + 0.2)),
+      ),
+      s * 0.011,
+      const Color(0xFFFFF4DF),
+      -0.15 + math.sin(time * 1.7) * 0.18,
+      time,
+      2.8,
+    );
   }
 
   void _paintHeartSun(Canvas canvas, Offset center, double s, double time) {
@@ -737,6 +779,401 @@ class _HeroTuluaPainter extends CustomPainter {
           ..color = Colors.white.withValues(alpha: 0.58 * fade),
       );
     }
+
+    // Barquito de papel que baja por el río Tuluá.
+    final boatT = (animation.value * 1.55 + 0.18) % 1.0;
+    if (boatT > 0.06 && boatT < 0.94) {
+      final tangent = metric.getTangentForOffset(metric.length * boatT);
+      if (tangent != null) {
+        final fade = math
+            .min((boatT - 0.06) / 0.1, (0.94 - boatT) / 0.1)
+            .clamp(0.0, 1.0)
+            .toDouble();
+        final normal = Offset(-tangent.vector.dy, tangent.vector.dx);
+        final boatCenter =
+            tangent.position + normal * (s * 0.016) + Offset(0, -s * 0.006);
+        _paintPaperBoat(
+          canvas,
+          boatCenter,
+          math.atan2(tangent.vector.dy, tangent.vector.dx),
+          s * 0.034,
+          fade,
+          time,
+        );
+      }
+    }
+  }
+
+  void _paintPaperBoat(
+    Canvas canvas,
+    Offset center,
+    double angle,
+    double size,
+    double fade,
+    double time,
+  ) {
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(angle);
+    final bob = math.sin(time * 2.2) * size * 0.04;
+    canvas.translate(0, bob);
+
+    // Estela y ondas.
+    final ripplePaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(0.8, size * 0.06)
+      ..strokeCap = StrokeCap.round
+      ..color = Colors.white.withValues(alpha: 0.35 * fade);
+    canvas.drawLine(
+      Offset(size * 0.45, size * 0.22),
+      Offset(size * 1.15, size * 0.18),
+      ripplePaint,
+    );
+    canvas.drawLine(
+      Offset(-size * 0.95, size * 0.26),
+      Offset(-size * 0.55, size * 0.23),
+      ripplePaint,
+    );
+
+    // Casco.
+    final hull = Path()
+      ..moveTo(-size * 1.05, -size * 0.16)
+      ..lineTo(size * 1.05, -size * 0.16)
+      ..lineTo(size * 0.62, size * 0.28)
+      ..lineTo(-size * 0.62, size * 0.28)
+      ..close();
+    canvas.drawPath(
+      hull,
+      Paint()..color = CorazonColors.white.withValues(alpha: 0.94 * fade),
+    );
+    canvas.drawLine(
+      Offset(-size, -size * 0.12),
+      Offset(size, -size * 0.12),
+      Paint()
+        ..strokeWidth = math.max(0.7, size * 0.055)
+        ..color = CorazonColors.river.withValues(alpha: 0.5 * fade),
+    );
+    // Vela triangular de papel.
+    final sail = Path()
+      ..moveTo(0, -size * 0.16)
+      ..lineTo(size * 0.08, -size * 1.02)
+      ..lineTo(size * 0.66, -size * 0.16)
+      ..close();
+    canvas.drawPath(
+      sail,
+      Paint()..color = CorazonColors.cream.withValues(alpha: 0.96 * fade),
+    );
+    canvas.drawLine(
+      Offset(0.04 * size, -size * 0.98),
+      Offset(0.04 * size, -size * 0.16),
+      Paint()
+        ..strokeWidth = math.max(0.8, size * 0.055)
+        ..color = CorazonColors.riverDeep.withValues(alpha: 0.45 * fade),
+    );
+    // Bandera pequeña tricolor.
+    canvas.drawLine(
+      Offset(0.05 * size, -size * 0.98),
+      Offset(0.05 * size, -size * 1.22),
+      Paint()
+        ..strokeWidth = math.max(0.7, size * 0.045)
+        ..color = CorazonColors.inkSoft.withValues(alpha: 0.55 * fade),
+    );
+    final flag = Path()
+      ..moveTo(0.05 * size, -size * 1.22)
+      ..lineTo(size * 0.38, -size * 1.12)
+      ..lineTo(0.05 * size, -size * 1.0)
+      ..close();
+    canvas.drawPath(
+      flag,
+      Paint()..color = CorazonColors.red.withValues(alpha: 0.92 * fade),
+    );
+    canvas.restore();
+  }
+
+  void _paintFerrisWheel(Canvas canvas, Offset center, double r, double time) {
+    final structure = CorazonColors.greenDeep.withValues(alpha: 0.86);
+    final baseY = center.dy + r * 1.52;
+    final legPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round
+      ..strokeWidth = math.max(1.2, r * 0.08)
+      ..color = structure;
+    canvas.drawLine(
+      center + Offset(0, r * 0.08),
+      Offset(center.dx - r * 0.64, baseY),
+      legPaint,
+    );
+    canvas.drawLine(
+      center + Offset(0, r * 0.08),
+      Offset(center.dx + r * 0.64, baseY),
+      legPaint,
+    );
+    canvas.drawLine(
+      Offset(center.dx - r * 0.86, baseY),
+      Offset(center.dx + r * 0.86, baseY),
+      Paint()
+        ..strokeWidth = math.max(0.9, r * 0.055)
+        ..strokeCap = StrokeCap.round
+        ..color = structure,
+    );
+    canvas.drawCircle(
+      center,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(1.2, r * 0.07)
+        ..color = structure,
+    );
+    canvas.drawCircle(
+      center,
+      r * 0.78,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(0.8, r * 0.04)
+        ..color = structure.withValues(alpha: 0.55),
+    );
+    const cabinColors = <Color>[
+      CorazonColors.red,
+      CorazonColors.gold,
+      CorazonColors.green,
+      CorazonColors.river,
+      CorazonColors.orange,
+      CorazonColors.cream,
+    ];
+    final rotation = time * 0.6;
+    for (var i = 0; i < 10; i++) {
+      final angle = rotation + i * math.pi * 2 / 10;
+      final direction = Offset(math.cos(angle), math.sin(angle));
+      canvas.drawLine(
+        center,
+        center + direction * r,
+        Paint()
+          ..strokeWidth = math.max(0.7, r * 0.04)
+          ..color = structure.withValues(alpha: 0.55),
+      );
+      final rimPoint = center + direction * (r * 1.03);
+      final cabinCenter = rimPoint + Offset(0, r * 0.2);
+      canvas.drawLine(
+        rimPoint,
+        cabinCenter - Offset(0, r * 0.1),
+        Paint()
+          ..strokeWidth = math.max(0.7, r * 0.035)
+          ..color = structure,
+      );
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          Rect.fromCenter(
+            center: cabinCenter,
+            width: r * 0.26,
+            height: r * 0.22,
+          ),
+          Radius.circular(r * 0.07),
+        ),
+        Paint()..color = cabinColors[i % cabinColors.length],
+      );
+      final blink = 0.5 + 0.5 * math.sin(time * 1.9 + i * 0.75).abs();
+      canvas.drawCircle(
+        rimPoint,
+        math.max(0.8, r * 0.05),
+        Paint()
+          ..color = CorazonColors.goldLight.withValues(alpha: 0.82 * blink),
+      );
+    }
+    canvas.drawCircle(center, r * 0.14, Paint()..color = structure);
+    canvas.drawCircle(center, r * 0.065, Paint()..color = CorazonColors.gold);
+  }
+
+  void _paintFloatingBalloons(Canvas canvas, double s, double time) {
+    const balloons =
+        <({double x, double speed, double phase, double size, Color color})>[
+          (
+            x: 0.29,
+            speed: 0.3,
+            phase: 0.12,
+            size: 0.036,
+            color: CorazonColors.red,
+          ),
+          (
+            x: 0.68,
+            speed: 0.25,
+            phase: 0.52,
+            size: 0.032,
+            color: CorazonColors.gold,
+          ),
+          (
+            x: 0.79,
+            speed: 0.28,
+            phase: 0.8,
+            size: 0.029,
+            color: CorazonColors.river,
+          ),
+        ];
+    for (final balloon in balloons) {
+      final progress = (animation.value * balloon.speed + balloon.phase) % 1.0;
+      final fade = math
+          .min(1.0, math.min(progress / 0.08, (1 - progress) / 0.12))
+          .clamp(0.0, 1.0)
+          .toDouble();
+      if (fade <= 0) continue;
+      final center = Offset(
+        s * balloon.x + math.sin(time * 0.8 + balloon.phase * 7) * s * 0.012,
+        s * 0.8 - progress * s * 0.6,
+      );
+      _paintBalloon(
+        canvas,
+        center,
+        s * balloon.size,
+        balloon.color,
+        time,
+        balloon.phase,
+        fade,
+      );
+    }
+  }
+
+  void _paintBalloon(
+    Canvas canvas,
+    Offset center,
+    double size,
+    Color color,
+    double time,
+    double phase,
+    double fade,
+  ) {
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(math.sin(time * 1.1 + phase * 8) * 0.12);
+    final alpha = fade.clamp(0.0, 1.0).toDouble();
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, size * 1.28)
+        ..quadraticBezierTo(size * 0.3, size * 1.9, -size * 0.08, size * 2.5),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = math.max(0.8, size * 0.06)
+        ..strokeCap = StrokeCap.round
+        ..color = CorazonColors.inkSoft.withValues(alpha: 0.35 * alpha),
+    );
+    final envelope = Rect.fromCenter(
+      center: Offset.zero,
+      width: size * 2.1,
+      height: size * 2.6,
+    );
+    canvas.drawOval(
+      envelope,
+      Paint()
+        ..shader = RadialGradient(
+          center: const Alignment(-0.36, -0.42),
+          radius: 1.1,
+          colors: <Color>[
+            ValleAccents.lighten(color, 0.38).withValues(alpha: alpha),
+            color.withValues(alpha: alpha),
+            ValleAccents.darken(color, 0.18).withValues(alpha: alpha),
+          ],
+          stops: const <double>[0, 0.58, 1],
+        ).createShader(envelope),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset.zero,
+        width: size * 0.68,
+        height: size * 2.56,
+      ),
+      Paint()..color = CorazonColors.cream.withValues(alpha: 0.32 * alpha),
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(-size * 0.46, -size * 0.56),
+        width: size * 0.42,
+        height: size * 0.72,
+      ),
+      Paint()..color = Colors.white.withValues(alpha: 0.42 * alpha),
+    );
+    canvas.drawPath(
+      Path()
+        ..moveTo(0, size * 1.24)
+        ..lineTo(-size * 0.19, size * 1.46)
+        ..lineTo(size * 0.19, size * 1.46)
+        ..close(),
+      Paint()..color = ValleAccents.darken(color, 0.1).withValues(alpha: alpha),
+    );
+    canvas.restore();
+  }
+
+  void _paintButterfly(
+    Canvas canvas,
+    Offset center,
+    double size,
+    Color color,
+    double tilt,
+    double time,
+    double phase,
+  ) {
+    final flap = 0.32 + 0.68 * math.sin(time * 4.4 + phase * 2.2).abs();
+    canvas.save();
+    canvas.translate(center.dx, center.dy);
+    canvas.rotate(tilt);
+    canvas.save();
+    canvas.scale(flap, 1);
+    final wing = Paint()..color = color.withValues(alpha: 0.94);
+    final light = Paint()..color = CorazonColors.white.withValues(alpha: 0.42);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(-size * 0.55, -size * 0.22),
+        width: size * 1.02,
+        height: size * 1.08,
+      ),
+      wing,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(size * 0.55, -size * 0.22),
+        width: size * 1.02,
+        height: size * 1.08,
+      ),
+      wing,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(-size * 0.38, size * 0.44),
+        width: size * 0.72,
+        height: size * 0.7,
+      ),
+      wing,
+    );
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: Offset(size * 0.38, size * 0.44),
+        width: size * 0.72,
+        height: size * 0.7,
+      ),
+      wing,
+    );
+    canvas.drawCircle(Offset(-size * 0.55, -size * 0.32), size * 0.22, light);
+    canvas.drawCircle(Offset(size * 0.55, -size * 0.32), size * 0.22, light);
+    canvas.restore();
+    final bodyPaint = Paint()
+      ..strokeWidth = math.max(0.8, size * 0.13)
+      ..strokeCap = StrokeCap.round
+      ..color = CorazonColors.inkSoft.withValues(alpha: 0.7);
+    canvas.drawLine(Offset(0, -size * 0.55), Offset(0, size * 0.66), bodyPaint);
+    final antennaPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = math.max(0.6, size * 0.075)
+      ..strokeCap = StrokeCap.round
+      ..color = CorazonColors.inkSoft.withValues(alpha: 0.55);
+    canvas.drawLine(
+      Offset(0, -size * 0.5),
+      Offset(-size * 0.32, -size * 0.98),
+      antennaPaint,
+    );
+    canvas.drawLine(
+      Offset(0, -size * 0.5),
+      Offset(size * 0.32, -size * 0.98),
+      antennaPaint,
+    );
+    canvas.restore();
   }
 
   void _paintBridge(Canvas canvas, double s) {
@@ -793,7 +1230,7 @@ class _HeroTuluaPainter extends CustomPainter {
     }
   }
 
-  void _paintTown(Canvas canvas, double s) {
+  void _paintTown(Canvas canvas, double s, double time) {
     final baseY = s * 0.77;
     const wall = Color(0xFFFFF1D6);
     const wallWarm = Color(0xFFF7DFB9);
@@ -915,18 +1352,34 @@ class _HeroTuluaPainter extends CustomPainter {
         Offset(crossX + s * 0.005, crossTop + s * 0.006),
         crossPaint,
       );
-      // Ventana de la torre.
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(
-          Rect.fromCenter(
-            center: Offset(crossX, baseY - s * 0.063),
-            width: s * 0.009,
-            height: s * 0.018,
-          ),
-          Radius.circular(s * 0.0045),
+      // Campanario: vano oscuro con campana dorada que se mece.
+      final belfry = RRect.fromRectAndRadius(
+        Rect.fromCenter(
+          center: Offset(crossX, baseY - s * 0.063),
+          width: s * 0.01,
+          height: s * 0.02,
         ),
-        Paint()..color = const Color(0xFFF5C15F),
+        Radius.circular(s * 0.005),
       );
+      canvas.drawRRect(belfry, Paint()..color = const Color(0xFF5B4033));
+      canvas.save();
+      canvas.translate(crossX, baseY - s * 0.072);
+      canvas.rotate(math.sin(time * 1.65 + (x - churchLeft) * 55) * 0.26);
+      final bell = Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(-s * 0.004, s * 0.002, -s * 0.005, s * 0.008)
+        ..lineTo(-s * 0.008, s * 0.012)
+        ..lineTo(s * 0.008, s * 0.012)
+        ..lineTo(s * 0.005, s * 0.008)
+        ..quadraticBezierTo(s * 0.004, s * 0.002, 0, 0)
+        ..close();
+      canvas.drawPath(bell, Paint()..color = const Color(0xFFF5C15F));
+      canvas.drawCircle(
+        Offset(0, s * 0.014),
+        s * 0.0024,
+        Paint()..color = CorazonColors.goldDeep,
+      );
+      canvas.restore();
     }
 
     // Cipreses junto al pueblo.
