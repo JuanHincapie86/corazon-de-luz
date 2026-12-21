@@ -14,6 +14,7 @@ class StarRatingView extends StatefulWidget {
     this.size = 18,
     this.gap = 3,
     this.animateOnAppear = false,
+    this.onDark = false,
     this.semanticLabel,
   }) : assert(stars >= 0 && stars <= maxStars);
 
@@ -22,6 +23,7 @@ class StarRatingView extends StatefulWidget {
   final double size;
   final double gap;
   final bool animateOnAppear;
+  final bool onDark;
   final String? semanticLabel;
 
   @override
@@ -78,6 +80,7 @@ class _StarRatingViewState extends State<StarRatingView>
       key: ValueKey<int>(index),
       size: widget.size,
       filled: index < widget.stars,
+      onDark: widget.onDark,
     );
     final controller = _controller;
     if (controller == null) return star;
@@ -99,27 +102,38 @@ class _StarRatingViewState extends State<StarRatingView>
 }
 
 class _StarShape extends StatelessWidget {
-  const _StarShape({super.key, required this.size, required this.filled});
+  const _StarShape({
+    super.key,
+    required this.size,
+    required this.filled,
+    required this.onDark,
+  });
 
   final double size;
   final bool filled;
+  final bool onDark;
 
   @override
   Widget build(BuildContext context) {
     return SizedBox.square(
       dimension: size,
       child: CustomPaint(
-        painter: _StarPainter(filled: filled, size: size),
+        painter: _StarPainter(filled: filled, size: size, onDark: onDark),
       ),
     );
   }
 }
 
 class _StarPainter extends CustomPainter {
-  const _StarPainter({required this.filled, required this.size});
+  const _StarPainter({
+    required this.filled,
+    required this.size,
+    required this.onDark,
+  });
 
   final bool filled;
   final double size;
+  final bool onDark;
 
   @override
   void paint(Canvas canvas, Size canvasSize) {
@@ -143,16 +157,22 @@ class _StarPainter extends CustomPainter {
     path.close();
 
     if (!filled) {
+      final emptyFill = onDark
+          ? Colors.white.withValues(alpha: 0.08)
+          : CorazonColors.ink.withValues(alpha: 0.06);
+      final emptyStroke = onDark
+          ? Colors.white.withValues(alpha: 0.28)
+          : CorazonColors.ink.withValues(alpha: 0.22);
       canvas.drawPath(
         path,
         Paint()
-          ..color = Colors.white.withValues(alpha: 0.055)
+          ..color = emptyFill
           ..style = PaintingStyle.fill,
       );
       canvas.drawPath(
         path,
         Paint()
-          ..color = Colors.white.withValues(alpha: 0.18)
+          ..color = emptyStroke
           ..style = PaintingStyle.stroke
           ..strokeWidth = size * 0.055
           ..strokeJoin = StrokeJoin.round,
@@ -165,20 +185,28 @@ class _StarPainter extends CustomPainter {
       center,
       outer * 1.25,
       Paint()
-        ..color = LumenColors.gold.withValues(alpha: 0.24)
+        ..color = CorazonColors.gold.withValues(alpha: 0.24)
         ..maskFilter = ui.MaskFilter.blur(ui.BlurStyle.normal, size * 0.22),
     );
 
     final gradient = LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment.bottomRight,
-      colors: const <Color>[Color(0xFFFFF1C9), Color(0xFFFFD183)],
+      colors: onDark
+          ? const <Color>[Color(0xFFFFF1C9), Color(0xFFFFD183)]
+          : const <Color>[
+              Color(0xFFFFDE8E),
+              Color(0xFFE2A23A),
+              Color(0xFFB8781E),
+            ],
     ).createShader(Rect.fromCircle(center: center, radius: outer));
     canvas.drawPath(path, Paint()..shader = gradient);
     canvas.drawPath(
       path,
       Paint()
-        ..color = Colors.white.withValues(alpha: 0.5)
+        ..color = onDark
+            ? Colors.white.withValues(alpha: 0.5)
+            : CorazonColors.goldDeep.withValues(alpha: 0.55)
         ..style = PaintingStyle.stroke
         ..strokeWidth = size * 0.035
         ..strokeJoin = StrokeJoin.round,
@@ -187,5 +215,7 @@ class _StarPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _StarPainter oldDelegate) =>
-      oldDelegate.filled != filled || oldDelegate.size != size;
+      oldDelegate.filled != filled ||
+      oldDelegate.size != size ||
+      oldDelegate.onDark != onDark;
 }

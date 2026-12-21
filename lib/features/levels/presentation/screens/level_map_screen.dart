@@ -2,11 +2,11 @@ import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/navigation/lumen_routes.dart';
+import '../../../../core/navigation/corazon_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/lumen_button.dart';
+import '../../../../core/widgets/corazon_button.dart';
+import '../../../../core/widgets/paper_panel.dart';
 import '../../../../core/widgets/star_rating_view.dart';
 import '../../../game/application/campaign_controller.dart';
 import '../../../game/data/level_catalog.dart';
@@ -15,7 +15,7 @@ import '../../../game/presentation/screens/game_screen.dart';
 import '../../../home/presentation/widgets/how_to_play_dialog.dart';
 import '../../../settings/application/settings_controller.dart';
 
-/// Mapa de la campaña: cuatro capítulos, 24 constelaciones y su progreso.
+/// Mapa del recorrido: cuatro capítulos, 24 rincones de Tuluá y su progreso.
 class LevelMapScreen extends StatelessWidget {
   const LevelMapScreen({super.key});
 
@@ -46,7 +46,7 @@ class LevelMapScreen extends StatelessWidget {
                         height: 28,
                         child: CircularProgressIndicator(
                           strokeWidth: 2.4,
-                          color: LumenColors.aqua,
+                          color: CorazonColors.green,
                         ),
                       ),
                     )
@@ -95,7 +95,7 @@ class _MapHeader extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     return Row(
       children: <Widget>[
-        LumenIconButton(
+        CorazonIconButton(
           icon: Icons.arrow_back_rounded,
           tooltip: 'Volver',
           onPressed: () => Navigator.of(context).maybePop(),
@@ -110,13 +110,13 @@ class _MapHeader extends StatelessWidget {
                 fit: BoxFit.scaleDown,
                 alignment: Alignment.centerLeft,
                 child: Text(
-                  'Constelaciones',
-                  style: textTheme.headlineMedium!.copyWith(fontSize: 26),
+                  'Rincones de Tuluá',
+                  style: textTheme.headlineMedium!.copyWith(fontSize: 27),
                 ),
               ),
               const SizedBox(height: 2),
               Text(
-                'Elige un destello y enciende sus faroles.',
+                'Elige un rincón y enciende sus faroles.',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: textTheme.bodySmall,
@@ -125,7 +125,7 @@ class _MapHeader extends StatelessWidget {
           ),
         ),
         const SizedBox(width: 8),
-        LumenIconButton(
+        CorazonIconButton(
           icon: Icons.help_outline_rounded,
           tooltip: 'Cómo jugar',
           onPressed: onHelp,
@@ -143,10 +143,9 @@ class _JourneySummary extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
-    return GlassPanel(
+    return PaperPanel(
       padding: const EdgeInsets.fromLTRB(18, 16, 16, 16),
       borderRadius: 24,
-      borderColor: Colors.white.withValues(alpha: 0.1),
       child: Row(
         children: <Widget>[
           Expanded(
@@ -155,21 +154,21 @@ class _JourneySummary extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
                 Text(
-                  'TU CIELO',
+                  'TU RECORRIDO',
                   style: AppTypography.labelSmall.copyWith(
-                    color: LumenColors.aqua,
+                    color: CorazonColors.green,
                     fontSize: 10,
                     letterSpacing: 1.7,
                   ),
                 ),
-                const SizedBox(height: 5),
+                const SizedBox(height: 4),
                 Text(
-                  '${campaign.completedCount} de ${campaign.totalLevels} constelaciones encendidas',
+                  '${campaign.completedCount} de ${campaign.totalLevels} rincones encendidos',
                   style: textTheme.titleLarge!.copyWith(fontSize: 18),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  'Cada estrella cuenta. Ve a tu ritmo.',
+                  'Cada farol cuenta. Ve a tu ritmo.',
                   style: textTheme.bodySmall,
                 ),
               ],
@@ -179,10 +178,10 @@ class _JourneySummary extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 8),
             decoration: BoxDecoration(
-              color: LumenColors.gold.withValues(alpha: 0.08),
+              color: CorazonColors.gold.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(14),
               border: Border.all(
-                color: LumenColors.gold.withValues(alpha: 0.18),
+                color: CorazonColors.gold.withValues(alpha: 0.36),
               ),
             ),
             child: Row(
@@ -191,16 +190,16 @@ class _JourneySummary extends StatelessWidget {
                 const Icon(
                   Icons.star_rounded,
                   size: 17,
-                  color: LumenColors.gold,
+                  color: CorazonColors.goldDeep,
                 ),
                 const SizedBox(width: 5),
                 Text(
                   '${campaign.totalStars} / ${campaign.totalPossibleStars}',
                   style: const TextStyle(
-                    fontFamily: 'Outfit',
+                    fontFamily: 'Manrope',
                     fontSize: 14.5,
-                    fontWeight: FontWeight.w600,
-                    color: LumenColors.textPrimary,
+                    fontWeight: FontWeight.w800,
+                    color: CorazonColors.ink,
                     height: 1.1,
                   ),
                 ),
@@ -224,12 +223,12 @@ class _ChapterSection extends StatelessWidget {
   final CampaignController campaign;
   final int? nextLevelId;
 
-  Color get _accent => LumenAccents.forChapter(chapter.index);
+  Color get _accent => ValleAccents.forChapter(chapter.index);
 
   IconData get _icon => switch (chapter.index % 4) {
-    0 => Icons.auto_awesome_rounded,
+    0 => Icons.wb_sunny_rounded,
     1 => Icons.water_rounded,
-    2 => Icons.diamond_rounded,
+    2 => Icons.celebration_rounded,
     _ => Icons.favorite_rounded,
   };
 
@@ -239,40 +238,42 @@ class _ChapterSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final accent = _accent;
+    final accentInk = ValleAccents.inkFor(accent);
     final earnedStars = chapter.levels.fold<int>(
       0,
       (total, level) => total + campaign.starsFor(level.id),
     );
-    final possibleStars = chapter.totalStars;
-    final accent = _accent;
 
-    return GlassPanel(
+    return PaperPanel(
       padding: const EdgeInsets.fromLTRB(16, 16, 16, 16),
       borderRadius: 26,
-      borderColor: accent.withValues(alpha: _hasCurrent ? 0.3 : 0.1),
+      borderColor: _hasCurrent
+          ? accent.withValues(alpha: 0.6)
+          : const Color(0xFFD8B88A),
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: <Color>[
           Color.lerp(
-            const Color(0xFF1B2550),
+            CorazonColors.paperLight,
             accent,
-            _hasCurrent ? 0.14 : 0.07,
+            _hasCurrent ? 0.12 : 0.06,
           )!,
-          const Color(0xFF121937).withValues(alpha: 0.94),
-          Color.lerp(const Color(0xFF19143E), LumenColors.iris, 0.06)!,
+          CorazonColors.paperLight,
+          Color.lerp(CorazonColors.paperDeep, accent, 0.08)!,
         ],
       ),
       boxShadow: <BoxShadow>[
         BoxShadow(
-          color: accent.withValues(alpha: _hasCurrent ? 0.12 : 0.04),
-          blurRadius: 44,
+          color: accent.withValues(alpha: _hasCurrent ? 0.2 : 0.08),
+          blurRadius: 40,
           spreadRadius: 1,
         ),
         BoxShadow(
-          color: Colors.black.withValues(alpha: 0.25),
-          blurRadius: 30,
-          offset: const Offset(0, 16),
+          color: CorazonColors.cocoa.withValues(alpha: 0.16),
+          blurRadius: 28,
+          offset: const Offset(0, 14),
         ),
       ],
       child: Column(
@@ -285,10 +286,10 @@ class _ChapterSection extends StatelessWidget {
                 height: 40,
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(14),
-                  color: accent.withValues(alpha: 0.11),
-                  border: Border.all(color: accent.withValues(alpha: 0.22)),
+                  color: accent.withValues(alpha: 0.14),
+                  border: Border.all(color: accent.withValues(alpha: 0.34)),
                 ),
-                child: Icon(_icon, size: 20, color: accent),
+                child: Icon(_icon, size: 20, color: accentInk),
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -299,15 +300,15 @@ class _ChapterSection extends StatelessWidget {
                     Text(
                       chapter.kicker.toUpperCase(),
                       style: AppTypography.labelSmall.copyWith(
-                        color: accent.withValues(alpha: 0.92),
+                        color: accentInk,
                         fontSize: 9.8,
-                        letterSpacing: 1.35,
+                        letterSpacing: 1.3,
                       ),
                     ),
-                    const SizedBox(height: 2),
+                    const SizedBox(height: 1),
                     Text(
                       chapter.title,
-                      style: textTheme.headlineMedium!.copyWith(fontSize: 21),
+                      style: textTheme.headlineMedium!.copyWith(fontSize: 22),
                     ),
                   ],
                 ),
@@ -318,21 +319,21 @@ class _ChapterSection extends StatelessWidget {
                 children: <Widget>[
                   Icon(
                     Icons.star_rounded,
-                    size: 15,
+                    size: 16,
                     color: earnedStars > 0
-                        ? LumenColors.gold
-                        : LumenColors.textMuted.withValues(alpha: 0.6),
+                        ? CorazonColors.goldDeep
+                        : CorazonColors.inkMuted.withValues(alpha: 0.5),
                   ),
                   const SizedBox(width: 4),
                   Text(
-                    '$earnedStars/$possibleStars',
+                    '$earnedStars/${chapter.totalStars}',
                     style: TextStyle(
-                      fontFamily: 'Outfit',
+                      fontFamily: 'Manrope',
                       fontSize: 12.5,
-                      fontWeight: FontWeight.w600,
+                      fontWeight: FontWeight.w800,
                       color: earnedStars > 0
-                          ? LumenColors.textPrimary
-                          : LumenColors.textMuted,
+                          ? CorazonColors.ink
+                          : CorazonColors.inkMuted,
                     ),
                   ),
                 ],
@@ -345,7 +346,7 @@ class _ChapterSection extends StatelessWidget {
             style: textTheme.bodySmall!.copyWith(
               fontSize: 12.8,
               height: 1.45,
-              color: LumenColors.textSecondary.withValues(alpha: 0.9),
+              color: CorazonColors.inkSoft.withValues(alpha: 0.92),
             ),
           ),
           const SizedBox(height: 15),
@@ -412,12 +413,12 @@ class _LevelCardState extends State<_LevelCard> {
 
   String get _semanticLabel {
     if (_locked) {
-      return 'Nivel ${widget.level.id}, ${widget.level.title}. Bloqueado. Completa la constelación anterior para desbloquearlo.';
+      return 'Rincón ${widget.level.id}, ${widget.level.title}. Bloqueado. Enciende el rincón anterior para desbloquearlo.';
     }
     if (widget.completed) {
-      return 'Nivel ${widget.level.id}, ${widget.level.title}. Completado con ${widget.stars} de 3 estrellas. Toca para volver a jugar.';
+      return 'Rincón ${widget.level.id}, ${widget.level.title}. Completado con ${widget.stars} de 3 estrellas. Toca para volver a jugar.';
     }
-    return 'Nivel ${widget.level.id}, ${widget.level.title}. Siguiente constelación. Toca para jugar.';
+    return 'Rincón ${widget.level.id}, ${widget.level.title}. Siguiente rincón. Toca para jugar.';
   }
 
   void _handleTap() {
@@ -427,12 +428,13 @@ class _LevelCardState extends State<_LevelCard> {
     }
     Navigator.of(
       context,
-    ).push(lumenRoute<void>(builder: (_) => GameScreen(level: widget.level)));
+    ).push(corazonRoute<void>(builder: (_) => GameScreen(level: widget.level)));
   }
 
   @override
   Widget build(BuildContext context) {
     final accent = widget.accent;
+    final accentInk = ValleAccents.inkFor(accent);
 
     final Color top;
     final Color bottom;
@@ -442,39 +444,35 @@ class _LevelCardState extends State<_LevelCard> {
     final List<BoxShadow> shadows;
 
     if (_locked) {
-      top = const Color(0xFF101632).withValues(alpha: 0.72);
-      bottom = const Color(0xFF0D122B).withValues(alpha: 0.72);
-      border = Colors.white.withValues(alpha: _hovered ? 0.1 : 0.055);
-      numberColor = LumenColors.textMuted.withValues(alpha: 0.55);
-      titleColor = LumenColors.textMuted.withValues(alpha: 0.58);
+      top = const Color(0xFFF1E2C7);
+      bottom = const Color(0xFFE8D5B3);
+      border = CorazonColors.ink.withValues(alpha: _hovered ? 0.15 : 0.08);
+      numberColor = CorazonColors.inkMuted.withValues(alpha: 0.62);
+      titleColor = CorazonColors.inkMuted.withValues(alpha: 0.78);
       shadows = const <BoxShadow>[];
     } else if (widget.completed) {
-      top = Color.lerp(const Color(0xFF1D2952), accent, 0.16)!;
-      bottom = const Color(0xFF111834);
-      border = accent.withValues(alpha: _hovered ? 0.55 : 0.28);
-      numberColor = accent;
-      titleColor = LumenColors.textPrimary;
+      top = const Color(0xFFFFFCF5);
+      bottom = Color.lerp(CorazonColors.paperDeep, accent, 0.14)!;
+      border = accent.withValues(alpha: _hovered ? 0.8 : 0.55);
+      numberColor = accentInk;
+      titleColor = CorazonColors.ink;
       shadows = <BoxShadow>[
         BoxShadow(
-          color: accent.withValues(alpha: _hovered ? 0.22 : 0.1),
+          color: accent.withValues(alpha: _hovered ? 0.28 : 0.16),
           blurRadius: _hovered ? 28 : 20,
           offset: const Offset(0, 8),
         ),
       ];
     } else {
-      top = Color.lerp(const Color(0xFF1C2854), accent, 0.24)!;
-      bottom = Color.lerp(const Color(0xFF111834), accent, 0.06)!;
-      border = accent.withValues(alpha: _hovered ? 0.8 : 0.55);
-      numberColor = accent;
-      titleColor = LumenColors.textPrimary;
+      top = Color.lerp(CorazonColors.paperLight, accent, 0.24)!;
+      bottom = Color.lerp(CorazonColors.paperLight, accent, 0.08)!;
+      border = accent.withValues(alpha: _hovered ? 0.95 : 0.75);
+      numberColor = accentInk;
+      titleColor = CorazonColors.ink;
       shadows = <BoxShadow>[
         BoxShadow(
           color: accent.withValues(
-            alpha: _hovered
-                ? 0.36
-                : _current
-                ? 0.26
-                : 0.14,
+            alpha: _hovered ? 0.38 : (_current ? 0.28 : 0.14),
           ),
           blurRadius: _hovered ? 32 : 24,
           offset: const Offset(0, 10),
@@ -500,7 +498,7 @@ class _LevelCardState extends State<_LevelCard> {
           curve: Curves.easeOut,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 180),
-            height: 112,
+            height: 113,
             decoration: BoxDecoration(
               borderRadius: radius,
               gradient: LinearGradient(
@@ -508,7 +506,7 @@ class _LevelCardState extends State<_LevelCard> {
                 end: Alignment.bottomRight,
                 colors: <Color>[top, bottom],
               ),
-              border: Border.all(color: border, width: _current ? 1.3 : 1),
+              border: Border.all(color: border, width: _current ? 1.5 : 1.1),
               boxShadow: shadows,
             ),
             child: Material(
@@ -517,9 +515,9 @@ class _LevelCardState extends State<_LevelCard> {
                 onTap: _locked ? null : _handleTap,
                 borderRadius: radius,
                 splashColor: accent.withValues(alpha: 0.14),
-                highlightColor: Colors.white.withValues(alpha: 0.035),
-                hoverColor: Colors.white.withValues(alpha: 0.035),
-                focusColor: Colors.white.withValues(alpha: 0.06),
+                highlightColor: CorazonColors.ink.withValues(alpha: 0.035),
+                hoverColor: CorazonColors.ink.withValues(alpha: 0.035),
+                focusColor: CorazonColors.ink.withValues(alpha: 0.05),
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(11, 11, 11, 10),
                   child: Column(
@@ -530,11 +528,10 @@ class _LevelCardState extends State<_LevelCard> {
                           Text(
                             widget.level.id.toString().padLeft(2, '0'),
                             style: TextStyle(
-                              fontFamily: 'Fraunces',
-                              fontSize: 21,
-                              fontWeight: FontWeight.w600,
+                              fontFamily: 'Caprasimo',
+                              fontSize: 22,
+                              fontWeight: FontWeight.w400,
                               height: 1.0,
-                              letterSpacing: -0.3,
                               color: numberColor,
                             ),
                           ),
@@ -545,14 +542,16 @@ class _LevelCardState extends State<_LevelCard> {
                                 : widget.completed
                                 ? Icons.check_circle_rounded
                                 : Icons.play_arrow_rounded,
-                            size: 15,
+                            size: 16,
                             color: _locked
-                                ? LumenColors.textMuted.withValues(alpha: 0.45)
-                                : accent,
+                                ? CorazonColors.inkMuted.withValues(alpha: 0.5)
+                                : widget.completed
+                                ? CorazonColors.green
+                                : accentInk,
                           ),
                         ],
                       ),
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 5),
                       Expanded(
                         child: Align(
                           alignment: Alignment.topLeft,
@@ -561,9 +560,9 @@ class _LevelCardState extends State<_LevelCard> {
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
-                              fontFamily: 'Outfit',
+                              fontFamily: 'Manrope',
                               fontSize: 11.5,
-                              fontWeight: FontWeight.w500,
+                              fontWeight: FontWeight.w700,
                               height: 1.24,
                               color: titleColor,
                             ),
@@ -571,7 +570,7 @@ class _LevelCardState extends State<_LevelCard> {
                         ),
                       ),
                       const SizedBox(height: 4),
-                      _buildBottom(),
+                      _buildBottom(accentInk),
                     ],
                   ),
                 ),
@@ -583,14 +582,14 @@ class _LevelCardState extends State<_LevelCard> {
     );
   }
 
-  Widget _buildBottom() {
+  Widget _buildBottom(Color accentInk) {
     if (_locked) {
       return Row(
         children: <Widget>[
           Icon(
             Icons.lock_outline_rounded,
             size: 11,
-            color: LumenColors.textMuted.withValues(alpha: 0.5),
+            color: CorazonColors.inkMuted.withValues(alpha: 0.6),
           ),
           const SizedBox(width: 3),
           Flexible(
@@ -600,10 +599,10 @@ class _LevelCardState extends State<_LevelCard> {
               child: Text(
                 'Bloqueado',
                 style: TextStyle(
-                  fontFamily: 'Outfit',
+                  fontFamily: 'Manrope',
                   fontSize: 10,
-                  fontWeight: FontWeight.w500,
-                  color: LumenColors.textMuted.withValues(alpha: 0.55),
+                  fontWeight: FontWeight.w700,
+                  color: CorazonColors.inkMuted.withValues(alpha: 0.75),
                 ),
               ),
             ),
@@ -615,12 +614,12 @@ class _LevelCardState extends State<_LevelCard> {
       return FittedBox(
         fit: BoxFit.scaleDown,
         alignment: Alignment.centerLeft,
-        child: StarRatingView(stars: widget.stars, size: 13, gap: 2),
+        child: StarRatingView(stars: widget.stars, size: 14, gap: 2),
       );
     }
     return Row(
       children: <Widget>[
-        Icon(Icons.bolt_rounded, size: 12, color: widget.accent),
+        Icon(Icons.bolt_rounded, size: 12, color: accentInk),
         const SizedBox(width: 2),
         Flexible(
           child: FittedBox(
@@ -629,11 +628,11 @@ class _LevelCardState extends State<_LevelCard> {
             child: Text(
               'Siguiente',
               style: TextStyle(
-                fontFamily: 'Outfit',
+                fontFamily: 'Manrope',
                 fontSize: 10.5,
-                fontWeight: FontWeight.w600,
+                fontWeight: FontWeight.w800,
                 letterSpacing: 0.1,
-                color: LumenAccents.lighten(widget.accent, 0.25),
+                color: accentInk,
               ),
             ),
           ),

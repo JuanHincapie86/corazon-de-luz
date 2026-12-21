@@ -69,27 +69,24 @@ abstract final class LevelCatalog {
     const editorial = <({String kicker, String title, String description})>[
       (
         kicker: 'Capítulo I',
-        title: 'El despertar',
+        title: 'Amanecer en el Valle',
         description:
-            'Los primeros hilos de luz despiertan entre las estrellas.',
+            'Los primeros rayos besan la cordillera y despiertan los faroles.',
       ),
       (
         kicker: 'Capítulo II',
-        title: 'Ríos de luz',
-        description:
-            'La energía fluye y se bifurca: aprende a escuchar sus giros.',
+        title: 'El río de las luces',
+        description: 'El Tuluá cruza la ciudad y reparte luz entre puentes, palmas y balcones.',
       ),
       (
         kicker: 'Capítulo III',
-        title: 'Ecos de cristal',
-        description:
-            'Laberintos más finos, donde cada pieza cuenta y la noche brilla.',
+        title: 'Feria y memoria',
+        description: 'Plaza, mecato y guadua: la ciudad se viste de fiesta y comparte su luz.',
       ),
       (
         kicker: 'Capítulo IV',
-        title: 'Corazón del cielo',
-        description:
-            'Enciende la constelación final y devuelve la luz al firmamento.',
+        title: 'Corazón del Valle',
+        description: 'La luz vuelve a casa: Tuluá late en el centro del Valle y enciende su corazón.',
       ),
     ];
 
@@ -138,7 +135,7 @@ abstract final class LevelParser {
       }
       if (!start.isRotatable && start.rotation != target.rotation) {
         throw FormatException(
-          'Nivel ${blueprint.id}: la fuente o el farol $index no pueden girar.',
+          'Nivel ${blueprint.id}: el sol o el farol $index no pueden girar.',
         );
       }
       if (start.isSource) sources++;
@@ -150,7 +147,7 @@ abstract final class LevelParser {
     }
 
     if (sources == 0) {
-      throw FormatException('Nivel ${blueprint.id}: falta una fuente de luz.');
+      throw FormatException('Nivel ${blueprint.id}: falta un sol que dé luz.');
     }
     if (bulbs == 0) {
       throw FormatException('Nivel ${blueprint.id}: falta al menos un farol.');

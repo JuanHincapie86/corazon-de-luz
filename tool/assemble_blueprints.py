@@ -2,10 +2,10 @@
 """Envuelve la salida de generate_levels.py en el archivo Dart definitivo."""
 from pathlib import Path
 
-HEADER = '''/// Datos de los 24 niveles de Lumen.
+HEADER = '''/// Datos de los 24 rincones de «Corazón de Luz».
 ///
 /// Cada fila es una lista de piezas separadas por espacios:
-///   `.` vacío · `S` fuente · `B` farol · `I` recto · `L` codo · `T` tee
+///   `.` vacío · `S` sol · `B` farol · `I` recto · `L` codo · `T` tee
 /// El número indica cuartos de vuelta en sentido horario respecto a la
 /// orientación canónica. `tool/generate_levels.py` produce estos tableros a
 /// partir de árboles de luz y comprueba que la solución de referencia sea

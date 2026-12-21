@@ -2,132 +2,132 @@ import 'package:material_ui/material_ui.dart';
 
 import 'app_colors.dart';
 
-/// Escala tipográfica: Fraunces (serif cálida) para títulos y Outfit para UI.
+/// Tipografía de «Corazón de Luz»: Caprasimo para los títulos (cálida, con
+/// aire de cartel de feria) y Manrope para la interfaz.
 abstract final class AppTypography {
   static const TextStyle displayLarge = TextStyle(
-    fontFamily: 'Fraunces',
-    fontWeight: FontWeight.w600,
+    fontFamily: 'Caprasimo',
+    fontWeight: FontWeight.w400,
     fontSize: 58,
-    height: 1.02,
-    letterSpacing: -1.6,
-    color: LumenColors.textPrimary,
+    height: 0.98,
+    letterSpacing: -0.6,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle displayMedium = TextStyle(
-    fontFamily: 'Fraunces',
-    fontWeight: FontWeight.w600,
-    fontSize: 44,
-    height: 1.06,
-    letterSpacing: -1.0,
-    color: LumenColors.textPrimary,
+    fontFamily: 'Caprasimo',
+    fontWeight: FontWeight.w400,
+    fontSize: 46,
+    height: 1.0,
+    letterSpacing: -0.4,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle displaySmall = TextStyle(
-    fontFamily: 'Fraunces',
-    fontWeight: FontWeight.w600,
-    fontSize: 34,
-    height: 1.12,
-    letterSpacing: -0.5,
-    color: LumenColors.textPrimary,
+    fontFamily: 'Caprasimo',
+    fontWeight: FontWeight.w400,
+    fontSize: 36,
+    height: 1.08,
+    letterSpacing: -0.2,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle headlineLarge = TextStyle(
-    fontFamily: 'Fraunces',
-    fontWeight: FontWeight.w600,
-    fontSize: 28,
-    height: 1.16,
-    letterSpacing: -0.3,
-    color: LumenColors.textPrimary,
+    fontFamily: 'Caprasimo',
+    fontWeight: FontWeight.w400,
+    fontSize: 29,
+    height: 1.12,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle headlineMedium = TextStyle(
-    fontFamily: 'Fraunces',
-    fontWeight: FontWeight.w600,
-    fontSize: 24,
-    height: 1.2,
-    color: LumenColors.textPrimary,
+    fontFamily: 'Caprasimo',
+    fontWeight: FontWeight.w400,
+    fontSize: 25,
+    height: 1.15,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle headlineSmall = TextStyle(
-    fontFamily: 'Fraunces',
-    fontWeight: FontWeight.w500,
-    fontSize: 21,
-    height: 1.25,
-    color: LumenColors.textPrimary,
+    fontFamily: 'Caprasimo',
+    fontWeight: FontWeight.w400,
+    fontSize: 22,
+    height: 1.18,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle titleLarge = TextStyle(
-    fontFamily: 'Outfit',
-    fontWeight: FontWeight.w600,
+    fontFamily: 'Manrope',
+    fontWeight: FontWeight.w700,
     fontSize: 20,
     height: 1.25,
-    color: LumenColors.textPrimary,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle titleMedium = TextStyle(
-    fontFamily: 'Outfit',
-    fontWeight: FontWeight.w600,
+    fontFamily: 'Manrope',
+    fontWeight: FontWeight.w700,
     fontSize: 16,
     height: 1.3,
-    color: LumenColors.textPrimary,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle titleSmall = TextStyle(
-    fontFamily: 'Outfit',
-    fontWeight: FontWeight.w600,
+    fontFamily: 'Manrope',
+    fontWeight: FontWeight.w700,
     fontSize: 14,
     height: 1.3,
-    color: LumenColors.textPrimary,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle bodyLarge = TextStyle(
-    fontFamily: 'Outfit',
+    fontFamily: 'Manrope',
     fontWeight: FontWeight.w400,
     fontSize: 16,
     height: 1.55,
-    color: LumenColors.textSecondary,
+    color: CorazonColors.inkSoft,
   );
 
   static const TextStyle bodyMedium = TextStyle(
-    fontFamily: 'Outfit',
+    fontFamily: 'Manrope',
     fontWeight: FontWeight.w400,
     fontSize: 14,
     height: 1.5,
-    color: LumenColors.textSecondary,
+    color: CorazonColors.inkSoft,
   );
 
   static const TextStyle bodySmall = TextStyle(
-    fontFamily: 'Outfit',
-    fontWeight: FontWeight.w400,
+    fontFamily: 'Manrope',
+    fontWeight: FontWeight.w500,
     fontSize: 12,
     height: 1.45,
-    color: LumenColors.textMuted,
+    color: CorazonColors.inkMuted,
   );
 
   static const TextStyle labelLarge = TextStyle(
-    fontFamily: 'Outfit',
-    fontWeight: FontWeight.w600,
+    fontFamily: 'Manrope',
+    fontWeight: FontWeight.w700,
     fontSize: 15,
     height: 1.2,
     letterSpacing: 0.1,
-    color: LumenColors.textPrimary,
+    color: CorazonColors.ink,
   );
 
   static const TextStyle labelMedium = TextStyle(
-    fontFamily: 'Outfit',
-    fontWeight: FontWeight.w500,
+    fontFamily: 'Manrope',
+    fontWeight: FontWeight.w600,
     fontSize: 13,
     height: 1.2,
-    color: LumenColors.textSecondary,
+    color: CorazonColors.inkSoft,
   );
 
   static const TextStyle labelSmall = TextStyle(
-    fontFamily: 'Outfit',
-    fontWeight: FontWeight.w600,
-    fontSize: 11,
+    fontFamily: 'Manrope',
+    fontWeight: FontWeight.w700,
+    fontSize: 10.5,
     height: 1.2,
-    letterSpacing: 1.6,
-    color: LumenColors.textMuted,
+    letterSpacing: 1.4,
+    color: CorazonColors.inkMuted,
   );
 
   static const TextTheme textTheme = TextTheme(
@@ -150,49 +150,46 @@ abstract final class AppTypography {
 }
 
 abstract final class AppTheme {
-  static ThemeData get dark {
-    const colorScheme = ColorScheme.dark(
-      primary: LumenColors.aqua,
-      onPrimary: LumenColors.ink,
-      secondary: LumenColors.iris,
-      onSecondary: LumenColors.ink,
-      tertiary: LumenColors.rose,
-      onTertiary: LumenColors.ink,
-      surface: LumenColors.surface,
-      onSurface: LumenColors.textPrimary,
-      error: LumenColors.coral,
-      onError: LumenColors.ink,
-      outline: LumenColors.outline,
-      outlineVariant: Color(0xFF252D5A),
-      surfaceContainerHighest: LumenColors.surfaceHigh,
-      surfaceContainerHigh: Color(0xFF161D40),
-      surfaceContainer: Color(0xFF13193A),
-      surfaceContainerLow: Color(0xFF101633),
-      surfaceContainerLowest: LumenColors.night,
+  static ThemeData get light {
+    const colorScheme = ColorScheme.light(
+      primary: CorazonColors.green,
+      onPrimary: CorazonColors.cream,
+      secondary: CorazonColors.red,
+      onSecondary: CorazonColors.cream,
+      tertiary: CorazonColors.gold,
+      onTertiary: CorazonColors.ink,
+      surface: CorazonColors.paperLight,
+      onSurface: CorazonColors.ink,
+      error: CorazonColors.coral,
+      onError: Colors.white,
+      outline: Color(0xFFC9AE8B),
+      outlineVariant: Color(0xFFE2CDAA),
+      surfaceContainerHighest: CorazonColors.paperDeep,
+      surfaceContainerHigh: Color(0xFFF6E6CB),
+      surfaceContainer: CorazonColors.paperLight,
+      surfaceContainerLow: CorazonColors.paperLight,
+      surfaceContainerLowest: CorazonColors.white,
     );
 
     return ThemeData(
       useMaterial3: true,
-      brightness: Brightness.dark,
+      brightness: Brightness.light,
       colorScheme: colorScheme,
-      fontFamily: 'Outfit',
+      fontFamily: 'Manrope',
       textTheme: AppTypography.textTheme,
       scaffoldBackgroundColor: Colors.transparent,
-      canvasColor: LumenColors.night,
-      primaryColor: LumenColors.aqua,
-      dividerColor: Colors.white.withValues(alpha: 0.08),
-      splashColor: LumenColors.aqua.withValues(alpha: 0.12),
-      highlightColor: Colors.white.withValues(alpha: 0.04),
-      hoverColor: Colors.white.withValues(alpha: 0.05),
-      iconTheme: const IconThemeData(
-        color: LumenColors.textSecondary,
-        size: 22,
-      ),
+      canvasColor: CorazonColors.paper,
+      primaryColor: CorazonColors.green,
+      dividerColor: CorazonColors.ink.withValues(alpha: 0.1),
+      splashColor: CorazonColors.green.withValues(alpha: 0.14),
+      highlightColor: CorazonColors.ink.withValues(alpha: 0.035),
+      hoverColor: CorazonColors.ink.withValues(alpha: 0.045),
+      iconTheme: const IconThemeData(color: CorazonColors.inkSoft, size: 22),
       dialogTheme: DialogThemeData(
         backgroundColor: Colors.transparent,
         surfaceTintColor: Colors.transparent,
         elevation: 0,
-        barrierColor: LumenColors.night.withValues(alpha: 0.74),
+        barrierColor: CorazonColors.greenDeep.withValues(alpha: 0.62),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
       ),
       bottomSheetTheme: BottomSheetThemeData(
@@ -200,7 +197,7 @@ abstract final class AppTheme {
         surfaceTintColor: Colors.transparent,
         elevation: 0,
         modalBackgroundColor: Colors.transparent,
-        modalBarrierColor: LumenColors.night.withValues(alpha: 0.72),
+        modalBarrierColor: CorazonColors.greenDeep.withValues(alpha: 0.62),
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(32)),
         ),
@@ -208,59 +205,60 @@ abstract final class AppTheme {
       tooltipTheme: TooltipThemeData(
         waitDuration: const Duration(milliseconds: 500),
         decoration: BoxDecoration(
-          color: LumenColors.surfaceHigh,
+          color: CorazonColors.greenDeep,
           borderRadius: BorderRadius.circular(10),
-          border: Border.all(color: Colors.white.withValues(alpha: 0.12)),
-          boxShadow: [
+          border: Border.all(color: CorazonColors.gold.withValues(alpha: 0.35)),
+          boxShadow: <BoxShadow>[
             BoxShadow(
-              color: Colors.black.withValues(alpha: 0.35),
+              color: CorazonColors.ink.withValues(alpha: 0.28),
               blurRadius: 18,
               offset: const Offset(0, 8),
             ),
           ],
         ),
         textStyle: const TextStyle(
-          fontFamily: 'Outfit',
+          fontFamily: 'Manrope',
           fontSize: 12,
-          color: LumenColors.textPrimary,
+          fontWeight: FontWeight.w600,
+          color: CorazonColors.cream,
         ),
       ),
       snackBarTheme: SnackBarThemeData(
         behavior: SnackBarBehavior.floating,
-        backgroundColor: const Color(0xF21A2249),
+        backgroundColor: CorazonColors.greenDeep,
         elevation: 0,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(16),
-          side: BorderSide(color: Colors.white.withValues(alpha: 0.12)),
+          side: BorderSide(color: CorazonColors.gold.withValues(alpha: 0.32)),
         ),
         contentTextStyle: const TextStyle(
-          fontFamily: 'Outfit',
+          fontFamily: 'Manrope',
           fontSize: 13,
-          fontWeight: FontWeight.w500,
-          color: LumenColors.textPrimary,
+          fontWeight: FontWeight.w600,
+          color: CorazonColors.cream,
         ),
         insetPadding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith((states) {
           return states.contains(WidgetState.selected)
-              ? LumenColors.ink
-              : LumenColors.textSecondary;
+              ? CorazonColors.cream
+              : CorazonColors.inkMuted;
         }),
         trackColor: WidgetStateProperty.resolveWith((states) {
           return states.contains(WidgetState.selected)
-              ? LumenColors.aqua
-              : Colors.white.withValues(alpha: 0.1);
+              ? CorazonColors.green
+              : CorazonColors.ink.withValues(alpha: 0.12);
         }),
         trackOutlineColor: WidgetStateProperty.resolveWith((states) {
           return states.contains(WidgetState.selected)
-              ? LumenColors.aqua
-              : Colors.white.withValues(alpha: 0.18);
+              ? CorazonColors.green
+              : CorazonColors.ink.withValues(alpha: 0.22);
         }),
       ),
       textSelectionTheme: TextSelectionThemeData(
-        cursorColor: LumenColors.aqua,
-        selectionColor: LumenColors.aqua.withValues(alpha: 0.25),
+        cursorColor: CorazonColors.green,
+        selectionColor: CorazonColors.green.withValues(alpha: 0.25),
       ),
     );
   }

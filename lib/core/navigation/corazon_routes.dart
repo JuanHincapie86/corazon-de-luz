@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 /// Transición suave y coherente para toda la app.
-Route<T> lumenRoute<T>({required WidgetBuilder builder}) {
+Route<T> corazonRoute<T>({required WidgetBuilder builder}) {
   return PageRouteBuilder<T>(
     transitionDuration: const Duration(milliseconds: 480),
     reverseTransitionDuration: const Duration(milliseconds: 320),

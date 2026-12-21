@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumen_puzzle/features/game/domain/services/star_rating.dart';
+import 'package:corazon_de_luz/features/game/domain/services/star_rating.dart';
 
 void main() {
   group('StarRating.calculate', () {

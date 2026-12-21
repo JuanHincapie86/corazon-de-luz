@@ -129,12 +129,12 @@ class _PuzzleTileState extends State<PuzzleTile> {
       children: <Widget>[
         art,
         if (widget.canRotate && _hovered)
-          const Positioned.fill(
+          Positioned.fill(
             child: IgnorePointer(
               child: CustomPaint(
                 painter: _OutlineRingPainter(
-                  color: Color(0x40FFFFFF),
-                  strokeWidth: 1.2,
+                  color: CorazonColors.goldLight.withValues(alpha: 0.8),
+                  strokeWidth: 1.4,
                 ),
               ),
             ),
@@ -255,7 +255,7 @@ class _HintRingPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = s * (0.07 + 0.03 * progress)
-        ..color = LumenColors.gold.withValues(alpha: 0.42 * alpha)
+        ..color = CorazonColors.gold.withValues(alpha: 0.42 * alpha)
         ..maskFilter = ui.MaskFilter.blur(ui.BlurStyle.normal, s * 0.035),
     );
     canvas.drawRRect(
@@ -263,7 +263,7 @@ class _HintRingPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = s * (0.042 + 0.015 * progress)
-        ..color = LumenColors.gold.withValues(alpha: alpha),
+        ..color = CorazonColors.gold.withValues(alpha: alpha),
     );
     canvas.drawRRect(
       rrect.deflate(s * 0.06),

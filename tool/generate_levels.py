@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Genera los tableros de Lumen a partir de árboles de luz verificables.
+"""Genera los tableros de «Corazón de Luz» a partir de árboles de luz verificables.
 
 Cada nivel nace de un árbol conexo:
-  * la raíz es la fuente (grado 1);
+  * la raíz es el sol (grado 1);
   * las hojas son faroles;
   * los nodos internos son conductos (recto, codo o T).
 
@@ -79,34 +79,34 @@ class LevelSpec:
 
 
 SPECS: list[LevelSpec] = [
-    # ── Capítulo 1 · Primer destello ─────────────────────────────────────
+    # ── Capítulo I · Amanecer en el Valle ────────────────────────────────
     LevelSpec(1, 0, "Primer destello", 4, 4, "full", 0, 6, 1, 0.0, 0.84, 11, "Tutorial"),
-    LevelSpec(2, 0, "Luciérnaga", 4, 4, "full", 0, 8, 1, 0.0, 0.82, 23),
-    LevelSpec(3, 0, "Dos orillas", 4, 4, "full", 0, 10, 2, 0.0, 0.78, 37),
-    LevelSpec(4, 0, "El pequeño faro", 5, 4, "full", 0, 12, 2, 0.2, 0.78, 41),
-    LevelSpec(5, 0, "Cruce de luciérnagas", 5, 5, "full", 0, 14, 2, 0.25, 0.78, 53),
-    LevelSpec(6, 0, "Amanecer", 5, 5, "full", 0, 16, 3, 0.25, 0.76, 67),
-    # ── Capítulo 2 · Ríos de luz ─────────────────────────────────────────
-    LevelSpec(7, 1, "Puente de luz", 5, 5, "octagon", 1, 18, 3, 0.35, 0.75, 71),
-    LevelSpec(8, 1, "Marea violeta", 6, 5, "octagon", 1, 20, 3, 0.38, 0.75, 83),
-    LevelSpec(9, 1, "Raíces de neón", 6, 5, "octagon", 1, 22, 3, 0.4, 0.75, 97),
-    LevelSpec(10, 1, "Cristal líquido", 6, 6, "octagon", 2, 21, 3, 0.42, 0.76, 101),
-    LevelSpec(11, 1, "Doble eclipse", 6, 6, "octagon", 1, 25, 4, 0.45, 0.74, 113),
-    LevelSpec(12, 1, "Vía láctea", 6, 6, "full", 0, 27, 4, 0.45, 0.74, 127),
-    # ── Capítulo 3 · Ecos de cristal ─────────────────────────────────────
-    LevelSpec(13, 2, "Prisma", 6, 6, "octagon", 2, 24, 3, 0.5, 0.76, 131),
-    LevelSpec(14, 2, "Eco de cristal", 7, 6, "octagon", 2, 27, 4, 0.5, 0.74, 149),
-    LevelSpec(15, 2, "Mariposa de invierno", 7, 6, "octagon", 1, 29, 4, 0.5, 0.74, 157),
-    LevelSpec(16, 2, "Laberinto de escarcha", 7, 7, "octagon", 2, 30, 4, 0.52, 0.74, 173),
-    LevelSpec(17, 2, "Aurora boreal", 7, 7, "octagon", 3, 21, 3, 0.55, 0.75, 181),
-    LevelSpec(18, 2, "Catedral de hielo", 7, 7, "octagon", 2, 34, 5, 0.55, 0.72, 191),
-    # ── Capítulo 4 · Corazón del cielo ───────────────────────────────────
-    LevelSpec(19, 3, "Semilla de sol", 7, 7, "octagon", 2, 35, 4, 0.58, 0.74, 211),
-    LevelSpec(20, 3, "Corona dorada", 7, 8, "octagon", 2, 38, 5, 0.6, 0.72, 223),
-    LevelSpec(21, 3, "Fuego lento", 8, 8, "octagon", 2, 40, 5, 0.6, 0.72, 227),
-    LevelSpec(22, 3, "El árbol de la noche", 8, 8, "octagon", 2, 44, 5, 0.62, 0.72, 239),
-    LevelSpec(23, 3, "Última órbita", 8, 8, "octagon", 2, 47, 6, 0.62, 0.7, 251),
-    LevelSpec(24, 3, "Corazón del cielo", 9, 9, "heart", 0, 50, 6, 0.58, 0.72, 263, "Final"),
+    LevelSpec(2, 0, "Brisa del valle", 4, 4, "full", 0, 8, 1, 0.0, 0.82, 23),
+    LevelSpec(3, 0, "Cañaveral", 4, 4, "full", 0, 10, 2, 0.0, 0.78, 37),
+    LevelSpec(4, 0, "Cerros azules", 5, 4, "full", 0, 12, 2, 0.2, 0.78, 41),
+    LevelSpec(5, 0, "Guadua y sol", 5, 5, "full", 0, 14, 2, 0.25, 0.78, 53),
+    LevelSpec(6, 0, "Primer sol", 5, 5, "full", 0, 16, 3, 0.25, 0.76, 67),
+    # ── Capítulo II · El río de las luces ────────────────────────────────
+    LevelSpec(7, 1, "El río Tuluá", 5, 5, "octagon", 1, 18, 3, 0.35, 0.75, 71),
+    LevelSpec(8, 1, "Puente de la unión", 6, 5, "octagon", 1, 20, 3, 0.38, 0.75, 83),
+    LevelSpec(9, 1, "Malecón del río", 6, 5, "octagon", 1, 22, 3, 0.4, 0.75, 97),
+    LevelSpec(10, 1, "Palmas del parque", 6, 6, "octagon", 2, 21, 3, 0.42, 0.76, 101),
+    LevelSpec(11, 1, "Parque Boyacá", 6, 6, "octagon", 1, 25, 4, 0.45, 0.74, 113),
+    LevelSpec(12, 1, "Noche de faroles", 6, 6, "full", 0, 27, 4, 0.45, 0.74, 127),
+    # ── Capítulo III · Feria y memoria ───────────────────────────────────
+    LevelSpec(13, 2, "Plaza del mecato", 6, 6, "octagon", 2, 24, 3, 0.5, 0.76, 131),
+    LevelSpec(14, 2, "Manjar blanco", 7, 6, "octagon", 2, 27, 4, 0.5, 0.74, 149),
+    LevelSpec(15, 2, "Chuleta valluna", 7, 6, "octagon", 1, 29, 4, 0.5, 0.74, 157),
+    LevelSpec(16, 2, "Parque de la guadua", 7, 7, "octagon", 2, 30, 4, 0.52, 0.74, 173),
+    LevelSpec(17, 2, "Coliseo de ferias", 7, 7, "octagon", 3, 21, 3, 0.55, 0.75, 181),
+    LevelSpec(18, 2, "Casa de la cultura", 7, 7, "octagon", 2, 34, 5, 0.55, 0.72, 191),
+    # ── Capítulo IV · Corazón del Valle ──────────────────────────────────
+    LevelSpec(19, 3, "Corazón latiendo", 7, 7, "octagon", 2, 35, 4, 0.58, 0.74, 211),
+    LevelSpec(20, 3, "Cafetal y cacao", 7, 8, "octagon", 2, 38, 5, 0.6, 0.72, 223),
+    LevelSpec(21, 3, "Feria de Tuluá", 8, 8, "octagon", 2, 40, 5, 0.6, 0.72, 227),
+    LevelSpec(22, 3, "La Villa de Céspedes", 8, 8, "octagon", 2, 44, 5, 0.62, 0.72, 239),
+    LevelSpec(23, 3, "Unión, trabajo y paz", 8, 8, "octagon", 2, 47, 6, 0.62, 0.7, 251),
+    LevelSpec(24, 3, "Corazón del Valle", 9, 9, "heart", 0, 50, 6, 0.58, 0.72, 263, "Final"),
 ]
 
 

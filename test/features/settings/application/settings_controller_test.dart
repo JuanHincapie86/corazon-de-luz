@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumen_puzzle/features/settings/application/settings_controller.dart';
-import 'package:lumen_puzzle/features/settings/domain/entities/app_settings.dart';
+import 'package:corazon_de_luz/features/settings/application/settings_controller.dart';
+import 'package:corazon_de_luz/features/settings/domain/entities/app_settings.dart';
 
 import '../../../helpers/fakes.dart';
 

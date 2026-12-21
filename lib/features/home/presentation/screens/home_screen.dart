@@ -3,13 +3,13 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/navigation/lumen_routes.dart';
+import '../../../../core/navigation/corazon_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/hero_lantern.dart';
 import '../../../../core/widgets/brand_mark.dart';
-import '../../../../core/widgets/lumen_button.dart';
+import '../../../../core/widgets/corazon_button.dart';
+import '../../../../core/widgets/hero_tulua.dart';
+import '../../../../core/widgets/paper_panel.dart';
 import '../../../game/application/campaign_controller.dart';
 import '../../../game/data/level_catalog.dart';
 import '../../../game/domain/entities/level.dart';
@@ -19,8 +19,8 @@ import '../../../settings/application/settings_controller.dart';
 import '../widgets/how_to_play_dialog.dart';
 import '../widgets/settings_dialog.dart';
 
-/// Portada de Lumen. Presenta la promesa del juego y el siguiente destello por
-/// encender, con animaciones de entrada escalonadas.
+/// Portada de «Corazón de Luz». Presenta la postal de Tuluá y el siguiente
+/// rincón por encender, con animaciones de entrada escalonadas.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
 
@@ -60,12 +60,12 @@ class _HomeScreenState extends State<HomeScreen>
 
   void _openGame(Level level) {
     Navigator.of(context)
-        .push(lumenRoute<void>(builder: (_) => GameScreen(level: level)));
+        .push(corazonRoute<void>(builder: (_) => GameScreen(level: level)));
   }
 
   void _openLevels() {
     Navigator.of(context)
-        .push(lumenRoute<void>(builder: (_) => const LevelMapScreen()));
+        .push(corazonRoute<void>(builder: (_) => const LevelMapScreen()));
   }
 
   @override
@@ -83,8 +83,8 @@ class _HomeScreenState extends State<HomeScreen>
             LevelCatalog.chapters.length - 1,
           )];
     final accent = nextLevel == null
-        ? LumenColors.gold
-        : LumenAccents.forChapter(nextLevel.chapter);
+        ? CorazonColors.red
+        : ValleAccents.forChapter(nextLevel.chapter);
 
     var litBulbs = 0;
     for (final level in campaign.levels) {
@@ -99,20 +99,20 @@ class _HomeScreenState extends State<HomeScreen>
             final wide = constraints.maxWidth >= 980;
             final horizontal = wide ? 44.0 : 22.0;
             final heroSize = wide
-                ? math.min(410.0, constraints.maxHeight * 0.52)
+                ? math.min(430.0, constraints.maxHeight * 0.54)
                 : constraints.maxWidth < 380
-                ? 228.0
-                : 272.0;
+                ? 250.0
+                : 292.0;
             final titleSize = wide
-                ? 64.0
-                : (constraints.maxWidth < 380 ? 43.0 : 48.0);
+                ? 72.0
+                : (constraints.maxWidth < 380 ? 46.0 : 52.0);
 
             final hero = _Reveal(
               animation: _intro,
               begin: 0.0,
               end: 0.65,
               offset: const Offset(0, 0.05),
-              child: HeroLantern(
+              child: HeroTulua(
                 size: heroSize,
                 accent: accent,
                 motionEnabled: motionEnabled,
@@ -169,12 +169,12 @@ class _HomeScreenState extends State<HomeScreen>
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: <Widget>[
                             Align(alignment: Alignment.center, child: hero),
-                            const SizedBox(height: 4),
+                            const SizedBox(height: 2),
                             copy,
                           ],
                         ),
                       ),
-                      const SizedBox(width: 40),
+                      const SizedBox(width: 44),
                       Expanded(
                         flex: 5,
                         child: Column(
@@ -214,6 +214,8 @@ class _HomeScreenState extends State<HomeScreen>
                     child: ConstrainedBox(
                       constraints: const BoxConstraints(maxWidth: 1120),
                       child: _HomeHeader(
+                        showCaption: constraints.maxWidth >= 370,
+                        logoSize: wide ? 25 : 19,
                         onHelp: () => showHowToPlayDialog(context),
                         onSettings: () => showSettingsDialog(context),
                       ),
@@ -259,24 +261,33 @@ class _HomeScreenState extends State<HomeScreen>
 }
 
 class _HomeHeader extends StatelessWidget {
-  const _HomeHeader({required this.onHelp, required this.onSettings});
+  const _HomeHeader({
+    required this.onHelp,
+    required this.onSettings,
+    required this.showCaption,
+    required this.logoSize,
+  });
 
   final VoidCallback onHelp;
   final VoidCallback onSettings;
+  final bool showCaption;
+  final double logoSize;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       children: <Widget>[
-        const LumenLogo(fontSize: 17),
-        const Spacer(),
-        LumenIconButton(
+        Flexible(
+          child: CorazonLogo(fontSize: logoSize, showCaption: showCaption),
+        ),
+        const SizedBox(width: 8),
+        CorazonIconButton(
           icon: Icons.help_outline_rounded,
           tooltip: 'Cómo jugar',
           onPressed: onHelp,
         ),
         const SizedBox(width: 8),
-        LumenIconButton(
+        CorazonIconButton(
           icon: Icons.tune_rounded,
           tooltip: 'Ajustes',
           onPressed: onSettings,
@@ -300,10 +311,11 @@ class _HeroCopy extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final accentInk = ValleAccents.inkFor(accent);
     final titleStyle = textTheme.displayLarge!.copyWith(
       fontSize: titleSize,
-      height: 0.98,
-      letterSpacing: titleSize * -0.032,
+      height: 0.94,
+      letterSpacing: -0.4,
     );
 
     return Column(
@@ -316,32 +328,35 @@ class _HeroCopy extends StatelessWidget {
           children: <Widget>[
             Container(
               width: 20,
-              height: 1.2,
-              color: accent.withValues(alpha: 0.75),
+              height: 2,
+              decoration: BoxDecoration(
+                color: accent,
+                borderRadius: BorderRadius.circular(2),
+              ),
             ),
             const SizedBox(width: 8),
             Flexible(
               child: Text(
-                'UN PUZZLE DE LUZ Y SILENCIO',
+                'UN PUZZLE DE LUZ EN EL VALLE',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: AppTypography.labelSmall.copyWith(
-                  color: accent,
+                  color: accentInk,
                   fontSize: 10,
-                  letterSpacing: 1.7,
+                  letterSpacing: 1.6,
                 ),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 12),
+        const SizedBox(height: 10),
         Column(
           crossAxisAlignment: centered
               ? CrossAxisAlignment.center
               : CrossAxisAlignment.start,
           children: <Widget>[
             Text(
-              'Teje luz',
+              'Tuluá late',
               textAlign: centered ? TextAlign.center : TextAlign.left,
               style: titleStyle,
             ),
@@ -352,32 +367,31 @@ class _HeroCopy extends StatelessWidget {
                   begin: Alignment.centerLeft,
                   end: Alignment.centerRight,
                   colors: <Color>[
-                    Color(0xFFFFE0A6),
-                    LumenColors.rose,
-                    LumenColors.iris,
-                    LumenColors.aqua,
+                    CorazonColors.red,
+                    CorazonColors.orange,
+                    CorazonColors.gold,
                   ],
-                  stops: <double>[0, 0.34, 0.68, 1],
+                  stops: <double>[0, 0.52, 1],
                 ).createShader(bounds);
               },
               child: Text(
-                'en la noche.',
+                'en luz.',
                 textAlign: centered ? TextAlign.center : TextAlign.left,
                 style: titleStyle.copyWith(color: Colors.white),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: 14),
         ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 470),
+          constraints: const BoxConstraints(maxWidth: 480),
           child: Text(
-            'Un puzzle tranquilo de circuitos de luz. Gira las piezas, conecta la fuente con cada farol y mira cómo despierta la constelación.',
+            'Un puzzle de luz inspirado en Tuluá. Gira las piezas, conecta el sol con cada farol y recorre 24 rincones del corazón del Valle.',
             textAlign: centered ? TextAlign.center : TextAlign.left,
             style: textTheme.bodyLarge!.copyWith(
               fontSize: 15.5,
-              height: 1.6,
-              color: LumenColors.textSecondary,
+              height: 1.58,
+              color: CorazonColors.inkSoft,
             ),
           ),
         ),
@@ -406,6 +420,7 @@ class _ContinueCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final accentInk = ValleAccents.inkFor(accent);
     final isComplete = nextLevel == null;
     final completed = campaign.completedCount;
     final total = campaign.totalLevels;
@@ -413,38 +428,38 @@ class _ContinueCard extends StatelessWidget {
     final started = completed > 0;
 
     final message = isComplete
-        ? 'Has iluminado las 24 constelaciones. El cielo es tuyo; vuelve a cualquier rincón para pulir tus estrellas.'
+        ? 'Has encendido los 24 rincones de Tuluá. El corazón del Valle late con tu luz; vuelve a cualquier rincón cuando quieras.'
         : !started
-        ? 'Todo cielo empieza con una chispa. Gira la primera pieza y sigue la luz.'
-        : 'La noche te espera donde la dejaste. Una constelación más cerca del corazón del cielo.';
+        ? 'Todo Valle empieza con una chispa. Gira la primera pieza y sigue la luz del corazón.'
+        : 'La luz te espera donde la dejaste. Un rincón más cerca del corazón del Valle.';
 
     final badgeText = isComplete ? 'CAMINO COMPLETADO' : 'SIGUIENTE DESTELLO';
     final badgeIcon = isComplete
         ? Icons.auto_awesome_rounded
         : Icons.bolt_rounded;
 
-    return GlassPanel(
+    return PaperPanel(
       padding: const EdgeInsets.fromLTRB(22, 20, 22, 18),
       borderRadius: 28,
-      borderColor: accent.withValues(alpha: 0.24),
+      borderColor: accent.withValues(alpha: 0.45),
       gradient: LinearGradient(
         begin: Alignment.topLeft,
         end: Alignment.bottomRight,
         colors: <Color>[
-          Color.lerp(const Color(0xFF1A244C), accent, 0.12)!,
-          const Color(0xFF121935),
-          Color.lerp(const Color(0xFF1B1541), LumenColors.iris, 0.1)!,
+          ValleAccents.washFor(accent, 0.12),
+          const Color(0xFFFFF9ED),
+          Color.lerp(CorazonColors.paperDeep, accent, 0.08)!,
         ],
       ),
       boxShadow: <BoxShadow>[
         BoxShadow(
-          color: accent.withValues(alpha: 0.1),
-          blurRadius: 54,
+          color: accent.withValues(alpha: 0.2),
+          blurRadius: 46,
           spreadRadius: 2,
         ),
         BoxShadow(
-          color: Colors.black.withValues(alpha: 0.32),
-          blurRadius: 36,
+          color: CorazonColors.cocoa.withValues(alpha: 0.2),
+          blurRadius: 34,
           offset: const Offset(0, 18),
         ),
       ],
@@ -462,14 +477,14 @@ class _ContinueCard extends StatelessWidget {
                       vertical: 6,
                     ),
                     decoration: BoxDecoration(
-                      color: accent.withValues(alpha: 0.12),
+                      color: accent.withValues(alpha: 0.14),
                       borderRadius: BorderRadius.circular(999),
-                      border: Border.all(color: accent.withValues(alpha: 0.3)),
+                      border: Border.all(color: accent.withValues(alpha: 0.42)),
                     ),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: <Widget>[
-                        Icon(badgeIcon, size: 13, color: accent),
+                        Icon(badgeIcon, size: 13, color: accentInk),
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
@@ -477,9 +492,9 @@ class _ContinueCard extends StatelessWidget {
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: AppTypography.labelSmall.copyWith(
-                              color: accent,
+                              color: accentInk,
                               fontSize: 9.8,
-                              letterSpacing: 1.25,
+                              letterSpacing: 1.2,
                             ),
                           ),
                         ),
@@ -491,18 +506,18 @@ class _ContinueCard extends StatelessWidget {
               const SizedBox(width: 8),
               if (nextLevel != null)
                 Text(
-                  'NIVEL ${nextLevel!.id.toString().padLeft(2, '0')}',
+                  'RINCÓN ${nextLevel!.id.toString().padLeft(2, '0')}',
                   style: AppTypography.labelSmall.copyWith(
                     fontSize: 10,
-                    letterSpacing: 1.4,
-                    color: LumenColors.textMuted.withValues(alpha: 0.9),
+                    letterSpacing: 1.3,
+                    color: CorazonColors.inkMuted,
                   ),
                 )
               else
-                Icon(
+                const Icon(
                   Icons.favorite_rounded,
-                  size: 16,
-                  color: LumenColors.gold.withValues(alpha: 0.9),
+                  size: 17,
+                  color: CorazonColors.red,
                 ),
             ],
           ),
@@ -513,18 +528,18 @@ class _ContinueCard extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: AppTypography.labelSmall.copyWith(
-                color: accent.withValues(alpha: 0.92),
+                color: accentInk,
                 fontSize: 10,
-                letterSpacing: 1.35,
+                letterSpacing: 1.25,
               ),
             ),
             const SizedBox(height: 6),
           ],
           Text(
-            nextLevel?.title ?? 'El cielo está encendido',
+            nextLevel?.title ?? 'El corazón del Valle está encendido',
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
-            style: textTheme.headlineLarge!.copyWith(fontSize: 27),
+            style: textTheme.headlineLarge!.copyWith(fontSize: 29),
           ),
           const SizedBox(height: 8),
           Text(
@@ -532,7 +547,7 @@ class _ContinueCard extends StatelessWidget {
             style: textTheme.bodyMedium!.copyWith(
               fontSize: 13.5,
               height: 1.5,
-              color: LumenColors.textSecondary,
+              color: CorazonColors.inkSoft,
             ),
           ),
           const SizedBox(height: 18),
@@ -540,15 +555,15 @@ class _ContinueCard extends StatelessWidget {
             children: <Widget>[
               Expanded(
                 child: Text(
-                  'Progreso del viaje',
+                  'Progreso del recorrido',
                   style: textTheme.bodySmall!.copyWith(fontSize: 12),
                 ),
               ),
               Text(
                 '$completed / $total',
                 style: AppTypography.labelMedium.copyWith(
-                  color: LumenColors.textPrimary,
-                  fontWeight: FontWeight.w600,
+                  color: CorazonColors.ink,
+                  fontWeight: FontWeight.w800,
                 ),
               ),
             ],
@@ -556,9 +571,9 @@ class _ContinueCard extends StatelessWidget {
           const SizedBox(height: 8),
           _ProgressBar(value: progress, accent: accent),
           const SizedBox(height: 18),
-          LumenButton(
+          CorazonButton(
             label: isComplete
-                ? 'Explorar constelaciones'
+                ? 'Explorar los 24 rincones'
                 : (started ? 'Continuar' : 'Comenzar'),
             icon: isComplete
                 ? Icons.grid_view_rounded
@@ -574,9 +589,9 @@ class _ContinueCard extends StatelessWidget {
                 child: InkWell(
                   onTap: onExplore,
                   borderRadius: BorderRadius.circular(12),
-                  splashColor: accent.withValues(alpha: 0.1),
-                  hoverColor: Colors.white.withValues(alpha: 0.045),
-                  focusColor: Colors.white.withValues(alpha: 0.06),
+                  splashColor: accent.withValues(alpha: 0.12),
+                  hoverColor: CorazonColors.ink.withValues(alpha: 0.045),
+                  focusColor: CorazonColors.ink.withValues(alpha: 0.055),
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 12,
@@ -588,19 +603,19 @@ class _ContinueCard extends StatelessWidget {
                         const Icon(
                           Icons.grid_view_rounded,
                           size: 15,
-                          color: LumenColors.textSecondary,
+                          color: CorazonColors.inkSoft,
                         ),
                         const SizedBox(width: 6),
                         Flexible(
                           child: Text(
-                            'Explorar las 24 constelaciones',
+                            'Explorar los 24 rincones',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: const TextStyle(
-                              fontFamily: 'Outfit',
+                              fontFamily: 'Manrope',
                               fontSize: 12.5,
-                              fontWeight: FontWeight.w500,
-                              color: LumenColors.textSecondary,
+                              fontWeight: FontWeight.w700,
+                              color: CorazonColors.inkSoft,
                             ),
                           ),
                         ),
@@ -627,18 +642,20 @@ class _ProgressBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final target = value.clamp(0.0, 1.0);
     return Semantics(
-      label: 'Progreso del viaje: ${(target * 100).round()} por ciento',
+      label: 'Progreso del recorrido: ${(target * 100).round()} por ciento',
       child: ExcludeSemantics(
         child: ClipRRect(
           borderRadius: BorderRadius.circular(99),
           child: SizedBox(
-            height: 8,
+            height: 9,
             child: LayoutBuilder(
               builder: (context, constraints) {
                 return Stack(
                   fit: StackFit.expand,
                   children: <Widget>[
-                    ColoredBox(color: Colors.white.withValues(alpha: 0.07)),
+                    ColoredBox(
+                      color: CorazonColors.ink.withValues(alpha: 0.08),
+                    ),
                     TweenAnimationBuilder<double>(
                       tween: Tween<double>(begin: 0, end: target),
                       duration: const Duration(milliseconds: 900),
@@ -653,15 +670,9 @@ class _ProgressBar extends StatelessWidget {
                               gradient: LinearGradient(
                                 colors: <Color>[
                                   accent,
-                                  LumenAccents.lighten(accent, 0.38),
+                                  ValleAccents.lighten(accent, 0.34),
                                 ],
                               ),
-                              boxShadow: <BoxShadow>[
-                                BoxShadow(
-                                  color: accent.withValues(alpha: 0.5),
-                                  blurRadius: 10,
-                                ),
-                              ],
                             ),
                           ),
                         );
@@ -691,7 +702,7 @@ class _StatsRow extends StatelessWidget {
         Expanded(
           child: _StoryStat(
             icon: Icons.star_rounded,
-            iconColor: LumenColors.gold,
+            iconColor: CorazonColors.goldDeep,
             value: '${campaign.totalStars}/${campaign.totalPossibleStars}',
             label: 'Estrellas',
             semanticLabel:
@@ -701,19 +712,19 @@ class _StatsRow extends StatelessWidget {
         const SizedBox(width: 8),
         Expanded(
           child: _StoryStat(
-            icon: Icons.auto_awesome_rounded,
-            iconColor: LumenColors.aqua,
+            icon: Icons.explore_rounded,
+            iconColor: CorazonColors.green,
             value: '${campaign.completedCount}/${campaign.totalLevels}',
-            label: 'Constelaciones',
+            label: 'Rincones',
             semanticLabel:
-                '${campaign.completedCount} de ${campaign.totalLevels} constelaciones completadas.',
+                '${campaign.completedCount} de ${campaign.totalLevels} rincones encendidos.',
           ),
         ),
         const SizedBox(width: 8),
         Expanded(
           child: _StoryStat(
             icon: Icons.lightbulb_rounded,
-            iconColor: LumenColors.rose,
+            iconColor: CorazonColors.red,
             value: '$litBulbs',
             label: 'Faroles',
             semanticLabel: '$litBulbs faroles encendidos.',
@@ -747,9 +758,16 @@ class _StoryStat extends StatelessWidget {
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 12),
           decoration: BoxDecoration(
-            color: Colors.white.withValues(alpha: 0.045),
+            color: CorazonColors.paperLight.withValues(alpha: 0.82),
             borderRadius: BorderRadius.circular(18),
-            border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+            border: Border.all(color: CorazonColors.ink.withValues(alpha: 0.1)),
+            boxShadow: <BoxShadow>[
+              BoxShadow(
+                color: CorazonColors.cocoa.withValues(alpha: 0.1),
+                blurRadius: 16,
+                offset: const Offset(0, 8),
+              ),
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -761,16 +779,16 @@ class _StoryStat extends StatelessWidget {
                 child: Row(
                   mainAxisSize: MainAxisSize.min,
                   children: <Widget>[
-                    Icon(icon, size: 15, color: iconColor),
+                    Icon(icon, size: 16, color: iconColor),
                     const SizedBox(width: 5),
                     Text(
                       value,
                       style: const TextStyle(
-                        fontFamily: 'Outfit',
+                        fontFamily: 'Manrope',
                         fontSize: 18,
-                        fontWeight: FontWeight.w600,
+                        fontWeight: FontWeight.w800,
                         height: 1.1,
-                        color: LumenColors.textPrimary,
+                        color: CorazonColors.ink,
                       ),
                     ),
                   ],
@@ -785,7 +803,7 @@ class _StoryStat extends StatelessWidget {
                   style: AppTypography.bodySmall.copyWith(
                     fontSize: 11,
                     letterSpacing: 0.1,
-                    color: LumenColors.textMuted,
+                    color: CorazonColors.inkMuted,
                   ),
                 ),
               ),
@@ -802,23 +820,30 @@ class _ContinueCardLoading extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassPanel(
-      padding: const EdgeInsets.all(24),
+    return const PaperPanel(
+      padding: EdgeInsets.all(24),
       borderRadius: 28,
       child: Row(
         children: <Widget>[
-          const SizedBox(
+          SizedBox(
             width: 22,
             height: 22,
             child: CircularProgressIndicator(
               strokeWidth: 2.2,
-              color: LumenColors.aqua,
+              color: CorazonColors.green,
             ),
           ),
-          const SizedBox(width: 14),
-          Text(
-            'Alineando las estrellas…',
-            style: Theme.of(context).textTheme.bodyMedium,
+          SizedBox(width: 14),
+          Expanded(
+            child: Text(
+              'Alineando los faroles del Valle…',
+              style: TextStyle(
+                fontFamily: 'Manrope',
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: CorazonColors.inkSoft,
+              ),
+            ),
           ),
         ],
       ),

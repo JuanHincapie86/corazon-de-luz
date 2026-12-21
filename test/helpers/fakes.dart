@@ -1,8 +1,8 @@
-import 'package:lumen_puzzle/features/game/domain/entities/game_snapshot.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/level_progress.dart';
-import 'package:lumen_puzzle/features/game/domain/repositories/game_repository.dart';
-import 'package:lumen_puzzle/features/settings/domain/entities/app_settings.dart';
-import 'package:lumen_puzzle/features/settings/domain/repositories/settings_repository.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/game_snapshot.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/level_progress.dart';
+import 'package:corazon_de_luz/features/game/domain/repositories/game_repository.dart';
+import 'package:corazon_de_luz/features/settings/domain/entities/app_settings.dart';
+import 'package:corazon_de_luz/features/settings/domain/repositories/settings_repository.dart';
 
 /// Repositorio en memoria que registra cada operación para poder inspeccionarla
 /// en los tests sin tocar disco ni SharedPreferences.

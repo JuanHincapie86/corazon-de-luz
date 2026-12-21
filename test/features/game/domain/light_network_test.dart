@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/tile.dart';
-import 'package:lumen_puzzle/features/game/domain/services/light_network.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/tile.dart';
+import 'package:corazon_de_luz/features/game/domain/services/light_network.dart';
 
 void main() {
   group('LightNetwork.propagate', () {

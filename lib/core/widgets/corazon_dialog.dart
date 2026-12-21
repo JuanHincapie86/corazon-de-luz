@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
-import 'glass_panel.dart';
+import 'paper_panel.dart';
 
-/// Diálogo de vidrio compartido por ajustes, ayuda y confirmaciones.
-Future<T?> showLumenDialog<T>(
+/// Diálogo de papel compartido por ajustes, ayuda y confirmaciones.
+Future<T?> showCorazonDialog<T>(
   BuildContext context, {
   required Widget child,
   bool barrierDismissible = true,
@@ -12,7 +12,7 @@ Future<T?> showLumenDialog<T>(
   return showDialog<T>(
     context: context,
     barrierDismissible: barrierDismissible,
-    barrierColor: LumenColors.night.withValues(alpha: 0.72),
+    barrierColor: CorazonColors.greenDeep.withValues(alpha: 0.62),
     builder: (dialogContext) {
       return Dialog(
         backgroundColor: Colors.transparent,
@@ -22,28 +22,28 @@ Future<T?> showLumenDialog<T>(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 440),
           child: SingleChildScrollView(
-            child: GlassPanel(
+            child: PaperPanel(
               blur: true,
               borderRadius: 28,
               padding: const EdgeInsets.all(24),
-              borderColor: Colors.white.withValues(alpha: 0.14),
+              borderColor: const Color(0xFFD2AF7D),
               gradient: const LinearGradient(
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
                 colors: <Color>[
-                  Color(0xF21A2249),
-                  Color(0xF2141A3A),
-                  Color(0xF21C1642),
+                  Color(0xFFFFFAF0),
+                  Color(0xFFF9EAD2),
+                  Color(0xFFF3DEC0),
                 ],
               ),
               boxShadow: <BoxShadow>[
                 BoxShadow(
-                  color: Colors.black.withValues(alpha: 0.5),
+                  color: CorazonColors.cocoa.withValues(alpha: 0.3),
                   blurRadius: 48,
                   offset: const Offset(0, 24),
                 ),
                 BoxShadow(
-                  color: LumenColors.aqua.withValues(alpha: 0.09),
+                  color: CorazonColors.gold.withValues(alpha: 0.16),
                   blurRadius: 60,
                   spreadRadius: 2,
                 ),

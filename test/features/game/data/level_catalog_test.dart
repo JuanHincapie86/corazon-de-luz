@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumen_puzzle/features/game/data/level_blueprints.dart';
-import 'package:lumen_puzzle/features/game/data/level_catalog.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/level.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/tile.dart';
-import 'package:lumen_puzzle/features/game/domain/services/hint_finder.dart';
-import 'package:lumen_puzzle/features/game/domain/services/light_network.dart';
-import 'package:lumen_puzzle/features/game/domain/services/star_rating.dart';
+import 'package:corazon_de_luz/features/game/data/level_blueprints.dart';
+import 'package:corazon_de_luz/features/game/data/level_catalog.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/level.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/tile.dart';
+import 'package:corazon_de_luz/features/game/domain/services/hint_finder.dart';
+import 'package:corazon_de_luz/features/game/domain/services/light_network.dart';
+import 'package:corazon_de_luz/features/game/domain/services/star_rating.dart';
 
 int _distanceToReference(Level level, List<Tile> tiles) {
   var distance = 0;

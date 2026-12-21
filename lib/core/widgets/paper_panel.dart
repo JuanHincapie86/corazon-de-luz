@@ -2,12 +2,15 @@ import 'dart:ui' show ImageFilter;
 
 import 'package:material_ui/material_ui.dart';
 
-/// Panel de vidrio translúcido con borde fino y sombra suave.
+import '../theme/app_colors.dart';
+
+/// Panel de papel crema con borde cálido y sombra suave, el soporte visual de
+/// «Corazón de Luz». Sustituye al vidrio translúcido por una superficie más
+/// artesanal, como una postal o una baldoza pintada a mano.
 ///
-/// Por rendimiento, el desenfoque real ([blur]) se reserva para diálogos y
-/// paneles flotantes; las tarjetas usan una superficie translúcida ligera.
-class GlassPanel extends StatelessWidget {
-  const GlassPanel({
+/// El desenfoque real ([blur]) se reserva para diálogos y superposiciones.
+class PaperPanel extends StatelessWidget {
+  const PaperPanel({
     super.key,
     required this.child,
     this.padding = const EdgeInsets.all(20),
@@ -36,24 +39,27 @@ class GlassPanel extends StatelessWidget {
         borderRadius: radius,
         gradient:
             gradient ??
-            LinearGradient(
+            const LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: <Color>[
-                Colors.white.withValues(alpha: 0.085),
-                Colors.white.withValues(alpha: 0.035),
-              ],
+              colors: <Color>[Color(0xFFFFF9ED), Color(0xFFF8E8CE)],
             ),
         border: Border.all(
-          color: borderColor ?? Colors.white.withValues(alpha: 0.11),
+          color: borderColor ?? const Color(0xFFD8B88A),
+          width: 1.1,
         ),
         boxShadow:
             boxShadow ??
             <BoxShadow>[
               BoxShadow(
-                color: const Color(0xFF02040E).withValues(alpha: 0.32),
+                color: CorazonColors.cocoa.withValues(alpha: 0.16),
                 blurRadius: 28,
                 offset: const Offset(0, 14),
+              ),
+              BoxShadow(
+                color: Colors.white.withValues(alpha: 0.55),
+                blurRadius: 0,
+                offset: const Offset(0, -1),
               ),
             ],
       ),
@@ -65,7 +71,7 @@ class GlassPanel extends StatelessWidget {
         borderRadius: radius,
         clipBehavior: clipBehavior,
         child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 22, sigmaY: 22),
+          filter: ImageFilter.blur(sigmaX: 16, sigmaY: 16),
           child: panel,
         ),
       );

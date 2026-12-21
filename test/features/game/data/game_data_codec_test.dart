@@ -1,9 +1,9 @@
 import 'dart:convert';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumen_puzzle/features/game/data/game_data_codec.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/game_snapshot.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/level_progress.dart';
+import 'package:corazon_de_luz/features/game/data/game_data_codec.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/game_snapshot.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/level_progress.dart';
 
 void main() {
   group('GameDataCodec · progreso', () {

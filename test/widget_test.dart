@@ -1,17 +1,17 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart' show LogicalKeyboardKey;
-import 'package:lumen_puzzle/app/app.dart';
-import 'package:lumen_puzzle/core/theme/app_theme.dart';
-import 'package:lumen_puzzle/features/game/application/campaign_controller.dart';
-import 'package:lumen_puzzle/features/game/data/level_catalog.dart';
-import 'package:lumen_puzzle/features/game/data/shared_preferences_game_repository.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/level.dart';
-import 'package:lumen_puzzle/features/game/domain/repositories/game_repository.dart';
-import 'package:lumen_puzzle/features/game/presentation/screens/game_screen.dart';
-import 'package:lumen_puzzle/features/game/presentation/widgets/game_board.dart';
-import 'package:lumen_puzzle/features/game/presentation/widgets/puzzle_tile.dart';
-import 'package:lumen_puzzle/features/settings/application/settings_controller.dart';
-import 'package:lumen_puzzle/features/settings/data/shared_preferences_settings_repository.dart';
+import 'package:corazon_de_luz/app/app.dart';
+import 'package:corazon_de_luz/core/theme/app_theme.dart';
+import 'package:corazon_de_luz/features/game/application/campaign_controller.dart';
+import 'package:corazon_de_luz/features/game/data/level_catalog.dart';
+import 'package:corazon_de_luz/features/game/data/shared_preferences_game_repository.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/level.dart';
+import 'package:corazon_de_luz/features/game/domain/repositories/game_repository.dart';
+import 'package:corazon_de_luz/features/game/presentation/screens/game_screen.dart';
+import 'package:corazon_de_luz/features/game/presentation/widgets/game_board.dart';
+import 'package:corazon_de_luz/features/game/presentation/widgets/puzzle_tile.dart';
+import 'package:corazon_de_luz/features/settings/application/settings_controller.dart';
+import 'package:corazon_de_luz/features/settings/data/shared_preferences_settings_repository.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -54,7 +54,7 @@ Future<_Harness> _pumpApp(
   await Future.wait<void>(<Future<void>>[campaign.load(), settings.load()]);
 
   await tester.pumpWidget(
-    LumenApp(
+    CorazonApp(
       campaignController: campaign,
       settingsController: settings,
       gameRepository: gameRepository,
@@ -113,9 +113,10 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    expect(find.text('LUMEN'), findsOneWidget);
-    expect(find.text('Teje luz'), findsOneWidget);
-    expect(find.text('en la noche.'), findsOneWidget);
+    expect(find.text('Corazón de Luz'), findsOneWidget);
+    expect(find.text('TULUÁ · VALLE DEL CAUCA'), findsOneWidget);
+    expect(find.text('Tuluá late'), findsOneWidget);
+    expect(find.text('en luz.'), findsOneWidget);
     expect(find.text('SIGUIENTE DESTELLO'), findsOneWidget);
     expect(find.text('Primer destello'), findsOneWidget);
     expect(find.text('Comenzar'), findsOneWidget);
@@ -149,18 +150,18 @@ void main() {
       expect(harness.campaign.isUnlocked(2), isTrue);
 
       // La celebración aparece con retardo y botones de acción.
-      expect(find.text('CONSTELACIÓN COMPLETADA'), findsOneWidget);
-      expect(find.text('Luz perfecta'), findsOneWidget);
-      expect(find.text('Siguiente constelación'), findsOneWidget);
+      expect(find.text('RINCÓN ENCENDIDO'), findsOneWidget);
+      expect(find.text('¡Corazón encendido!'), findsOneWidget);
+      expect(find.text('Siguiente rincón'), findsOneWidget);
       expect(find.text('Repetir'), findsOneWidget);
-      expect(find.text('Niveles'), findsOneWidget);
+      expect(find.text('Rincones'), findsOneWidget);
 
-      await _tapVisible(tester, find.text('Siguiente constelación'));
+      await _tapVisible(tester, find.text('Siguiente rincón'));
       await _pumpRoute(tester);
 
       expect(find.byType(GameBoard), findsOneWidget);
-      expect(find.textContaining('Luciérnaga'), findsOneWidget);
-      expect(find.text('Siguiente constelación'), findsNothing);
+      expect(find.textContaining('Brisa del valle'), findsOneWidget);
+      expect(find.text('Siguiente rincón'), findsNothing);
       _expectNoException(tester);
     },
   );
@@ -170,16 +171,16 @@ void main() {
   ) async {
     await _pumpApp(tester);
 
-    await _tapVisible(tester, find.text('Explorar las 24 constelaciones'));
+    await _tapVisible(tester, find.text('Explorar los 24 rincones'));
     await _pumpRoute(tester);
 
-    expect(find.text('Constelaciones'), findsOneWidget);
-    expect(find.text('El despertar'), findsOneWidget);
-    expect(find.text('Ríos de luz'), findsOneWidget);
-    expect(find.text('Ecos de cristal'), findsOneWidget);
-    expect(find.text('Corazón del cielo'), findsNWidgets(2));
-    expect(find.text('Cada estrella cuenta. Ve a tu ritmo.'), findsOneWidget);
-    expect(find.text('0 de 24 constelaciones encendidas'), findsOneWidget);
+    expect(find.text('Rincones de Tuluá'), findsOneWidget);
+    expect(find.text('Amanecer en el Valle'), findsOneWidget);
+    expect(find.text('El río de las luces'), findsOneWidget);
+    expect(find.text('Feria y memoria'), findsOneWidget);
+    expect(find.text('Corazón del Valle'), findsNWidgets(2));
+    expect(find.text('Cada farol cuenta. Ve a tu ritmo.'), findsOneWidget);
+    expect(find.text('0 de 24 rincones encendidos'), findsOneWidget);
     // 23 niveles bloqueados (todos menos el primero) y una tarjeta «Siguiente».
     expect(find.text('Bloqueado'), findsNWidgets(23));
     expect(find.text('Siguiente'), findsOneWidget);
@@ -196,7 +197,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Ajustes'), findsOneWidget);
     expect(find.text('Vibración'), findsOneWidget);
-    expect(find.text('Movimiento ambiental'), findsOneWidget);
+    expect(find.text('Movimiento del paisaje'), findsOneWidget);
 
     await tester.tap(find.byType(Switch).first);
     await tester.pump(const Duration(milliseconds: 200));
@@ -218,15 +219,15 @@ void main() {
     await tester.tap(find.byTooltip('Cómo jugar'));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Cómo jugar'), findsWidgets);
-    expect(find.text('Gira los conductos'), findsOneWidget);
+    expect(find.text('Gira las piezas'), findsOneWidget);
     expect(find.text('Lleva la luz a cada farol'), findsOneWidget);
-    expect(find.text('Pule tu constelación'), findsOneWidget);
+    expect(find.text('Pule tu recorrido'), findsOneWidget);
 
     await _tapVisible(tester, find.text('Entendido'));
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pump(const Duration(milliseconds: 80));
     await tester.pump(const Duration(milliseconds: 80));
-    expect(find.text('Gira los conductos'), findsNothing);
+    expect(find.text('Gira las piezas'), findsNothing);
     _expectNoException(tester);
   });
 
@@ -235,7 +236,7 @@ void main() {
   ) async {
     await _pumpApp(tester, size: const Size(320, 640));
 
-    expect(find.text('Teje luz'), findsOneWidget);
+    expect(find.text('Tuluá late'), findsOneWidget);
     _expectNoException(tester);
 
     await _tapVisible(tester, find.text('Comenzar'));
@@ -273,7 +274,7 @@ void main() {
         ],
         child: MaterialApp(
           debugShowCheckedModeBanner: false,
-          theme: AppTheme.dark,
+          theme: AppTheme.light,
           home: GameScreen(level: LevelCatalog.byId(18)),
         ),
       ),
@@ -282,7 +283,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 500));
 
     expect(find.byType(GameBoard), findsOneWidget);
-    final title = find.textContaining('Catedral de hielo');
+    final title = find.textContaining('Casa de la cultura');
     expect(title, findsOneWidget);
     // La cabecera debe quedar cerca del borde superior, no desplazada por un
     // cálculo de altura intrínseca enorme (regresión de SliverFillRemaining).

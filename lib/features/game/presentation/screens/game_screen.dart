@@ -5,12 +5,12 @@ import 'package:flutter/services.dart' show HapticFeedback;
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../core/navigation/lumen_routes.dart';
+import '../../../../core/navigation/corazon_routes.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/widgets/glass_panel.dart';
-import '../../../../core/widgets/lumen_button.dart';
-import '../../../../core/widgets/lumen_dialog.dart';
+import '../../../../core/widgets/paper_panel.dart';
+import '../../../../core/widgets/corazon_button.dart';
+import '../../../../core/widgets/corazon_dialog.dart';
 import '../../../home/presentation/widgets/how_to_play_dialog.dart';
 import '../../../levels/presentation/screens/level_map_screen.dart';
 import '../../../settings/application/settings_controller.dart';
@@ -108,7 +108,7 @@ class _GameViewState extends State<_GameView> with WidgetsBindingObserver {
     final reduceMotion = MediaQuery.of(context).disableAnimations;
     final motionEnabled = ambientMotion && !reduceMotion;
     final level = widget.level;
-    final accent = LumenAccents.forChapter(level.chapter);
+    final accent = ValleAccents.forChapter(level.chapter);
     final chapter = LevelCatalog
         .chapters[level.chapter.clamp(0, LevelCatalog.chapters.length - 1)];
 
@@ -250,7 +250,7 @@ class _GameViewState extends State<_GameView> with WidgetsBindingObserver {
       game.restart();
       return;
     }
-    final restart = await showLumenDialog<bool>(
+    final restart = await showCorazonDialog<bool>(
       context,
       child: _RestartConfirmContent(
         levelTitle: widget.level.title,
@@ -271,13 +271,13 @@ class _GameViewState extends State<_GameView> with WidgetsBindingObserver {
       return;
     }
     navigator.pushReplacement(
-      lumenRoute<void>(builder: (_) => GameScreen(level: nextLevel)),
+      corazonRoute<void>(builder: (_) => GameScreen(level: nextLevel)),
     );
   }
 
   void _goToLevels(BuildContext context) {
     Navigator.of(context).pushAndRemoveUntil(
-      lumenRoute<void>(builder: (_) => const LevelMapScreen()),
+      corazonRoute<void>(builder: (_) => const LevelMapScreen()),
       (route) => route.isFirst,
     );
   }
@@ -296,9 +296,10 @@ class _GameHeader extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final accentInk = ValleAccents.inkFor(accent);
     return Row(
       children: <Widget>[
-        LumenIconButton(
+        CorazonIconButton(
           icon: Icons.arrow_back_rounded,
           tooltip: 'Volver',
           onPressed: () => Navigator.of(context).maybePop(),
@@ -332,7 +333,7 @@ class _GameHeader extends StatelessWidget {
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: AppTypography.labelSmall.copyWith(
-                        color: accent.withValues(alpha: 0.9),
+                        color: accentInk,
                         fontSize: 9.8,
                         letterSpacing: 1.25,
                       ),
@@ -341,25 +342,31 @@ class _GameHeader extends StatelessWidget {
                 ],
               ),
               const SizedBox(height: 3),
-              Text.rich(
-                TextSpan(
-                  children: <InlineSpan>[
-                    TextSpan(
-                      text: '${level.id.toString().padLeft(2, '0')} · ',
-                      style: AppTypography.titleLarge.copyWith(color: accent),
-                    ),
-                    TextSpan(text: level.title),
-                  ],
+              FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text.rich(
+                  TextSpan(
+                    children: <InlineSpan>[
+                      TextSpan(
+                        text: '${level.id.toString().padLeft(2, '0')} · ',
+                        style: AppTypography.headlineSmall.copyWith(
+                          color: accentInk,
+                        ),
+                      ),
+                      TextSpan(text: level.title),
+                    ],
+                  ),
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: AppTypography.headlineSmall,
                 ),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: AppTypography.titleLarge,
               ),
             ],
           ),
         ),
         const SizedBox(width: 8),
-        LumenIconButton(
+        CorazonIconButton(
           icon: Icons.help_outline_rounded,
           tooltip: 'Cómo jugar',
           onPressed: () => showHowToPlayDialog(context),
@@ -378,31 +385,39 @@ class _BoardHint extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = level.id == 1
-        ? 'Toca los conductos para girarlos y guía la luz hasta cada farol.'
-        : 'Toca un conducto para girarlo. La fuente y los faroles no se mueven.';
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: <Widget>[
-        Padding(
-          padding: const EdgeInsets.only(top: 2, left: 4),
-          child: Icon(
-            Icons.touch_app_rounded,
-            size: 15,
-            color: accent.withValues(alpha: 0.85),
-          ),
-        ),
-        const SizedBox(width: 7),
-        Expanded(
-          child: Text(
-            text,
-            style: AppTypography.bodySmall.copyWith(
-              fontSize: 12.5,
-              height: 1.4,
-              color: LumenColors.textSecondary.withValues(alpha: 0.86),
+        ? 'Toca los conductos para girarlos y guía la luz del sol hasta cada farol.'
+        : 'Toca un conducto para girarlo. El sol y los faroles no se mueven.';
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+      decoration: BoxDecoration(
+        color: CorazonColors.paperLight.withValues(alpha: 0.78),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: CorazonColors.ink.withValues(alpha: 0.08)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: <Widget>[
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Icon(
+              Icons.touch_app_rounded,
+              size: 15,
+              color: ValleAccents.inkFor(accent),
             ),
           ),
-        ),
-      ],
+          const SizedBox(width: 7),
+          Expanded(
+            child: Text(
+              text,
+              style: AppTypography.bodySmall.copyWith(
+                fontSize: 12.5,
+                height: 1.4,
+                color: CorazonColors.inkSoft.withValues(alpha: 0.92),
+              ),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -425,10 +440,9 @@ class _ControlsBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final playing = game.status == GameStatus.playing;
-    return GlassPanel(
+    return PaperPanel(
       padding: const EdgeInsets.all(6),
       borderRadius: 22,
-      borderColor: Colors.white.withValues(alpha: 0.09),
       child: Row(
         children: <Widget>[
           Expanded(
@@ -484,7 +498,7 @@ class _ControlDivider extends StatelessWidget {
     return Container(
       width: 1,
       height: 28,
-      color: Colors.white.withValues(alpha: 0.075),
+      color: CorazonColors.ink.withValues(alpha: 0.1),
     );
   }
 }
@@ -514,16 +528,17 @@ class _GameControl extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final accentInk = ValleAccents.inkFor(accent);
     final iconColor = !enabled
-        ? LumenColors.textMuted.withValues(alpha: 0.38)
+        ? CorazonColors.inkMuted.withValues(alpha: 0.42)
         : highlighted
-        ? accent
-        : LumenColors.textPrimary;
+        ? accentInk
+        : CorazonColors.ink;
     final labelColor = !enabled
-        ? LumenColors.textMuted.withValues(alpha: 0.45)
+        ? CorazonColors.inkMuted.withValues(alpha: 0.5)
         : highlighted
-        ? LumenColors.textPrimary
-        : LumenColors.textSecondary;
+        ? CorazonColors.ink
+        : CorazonColors.inkSoft;
 
     return Semantics(
       button: true,
@@ -539,10 +554,10 @@ class _GameControl extends StatelessWidget {
           child: InkWell(
             onTap: enabled ? onTap : null,
             borderRadius: BorderRadius.circular(16),
-            splashColor: accent.withValues(alpha: 0.12),
-            highlightColor: Colors.white.withValues(alpha: 0.04),
-            hoverColor: Colors.white.withValues(alpha: 0.045),
-            focusColor: Colors.white.withValues(alpha: 0.06),
+            splashColor: accent.withValues(alpha: 0.14),
+            highlightColor: CorazonColors.ink.withValues(alpha: 0.035),
+            hoverColor: CorazonColors.ink.withValues(alpha: 0.045),
+            focusColor: CorazonColors.ink.withValues(alpha: 0.055),
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 4),
               child: Column(
@@ -564,25 +579,25 @@ class _GameControl extends StatelessWidget {
                           decoration: BoxDecoration(
                             color: enabled
                                 ? accent.withValues(alpha: 0.16)
-                                : Colors.white.withValues(alpha: 0.05),
+                                : CorazonColors.ink.withValues(alpha: 0.05),
                             borderRadius: BorderRadius.circular(999),
                             border: Border.all(
                               color: enabled
                                   ? accent.withValues(alpha: 0.36)
-                                  : Colors.white.withValues(alpha: 0.08),
+                                  : CorazonColors.ink.withValues(alpha: 0.1),
                             ),
                           ),
                           child: Text(
                             badge!,
                             textAlign: TextAlign.center,
                             style: TextStyle(
-                              fontFamily: 'Outfit',
+                              fontFamily: 'Manrope',
                               fontSize: 11,
-                              fontWeight: FontWeight.w600,
+                              fontWeight: FontWeight.w800,
                               height: 1.2,
                               color: enabled
-                                  ? LumenAccents.lighten(accent, 0.35)
-                                  : LumenColors.textMuted.withValues(
+                                  ? accentInk
+                                  : CorazonColors.inkMuted.withValues(
                                       alpha: 0.5,
                                     ),
                             ),
@@ -597,9 +612,9 @@ class _GameControl extends StatelessWidget {
                     child: Text(
                       label,
                       style: TextStyle(
-                        fontFamily: 'Outfit',
+                        fontFamily: 'Manrope',
                         fontSize: 12,
-                        fontWeight: FontWeight.w500,
+                        fontWeight: FontWeight.w700,
                         height: 1.15,
                         color: labelColor,
                       ),
@@ -636,34 +651,37 @@ class _RestartConfirmContent extends StatelessWidget {
           height: 52,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: LumenColors.aqua.withValues(alpha: 0.1),
-            border: Border.all(color: LumenColors.aqua.withValues(alpha: 0.28)),
+            color: CorazonColors.green.withValues(alpha: 0.12),
+            border: Border.all(
+              color: CorazonColors.green.withValues(alpha: 0.3),
+            ),
           ),
           child: const Icon(
             Icons.restart_alt_rounded,
-            color: LumenColors.aqua,
+            color: CorazonColors.green,
             size: 26,
           ),
         ),
         const SizedBox(height: 16),
         Text(
-          '¿Reiniciar el intento?',
+          '¿Reiniciar este rincón?',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         const SizedBox(height: 8),
         Text(
-          '«$levelTitle» volverá a su posición inicial. Perderás los movimientos, el tiempo y las pistas de este intento; tu progreso de la campaña no cambia.',
+          '«$levelTitle» volverá a su posición inicial. Perderás los movimientos, el tiempo y las pistas de este intento; tu recorrido por Tuluá no cambia.',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
+          style: Theme.of(context).textTheme.bodyMedium!
+              .copyWith(color: CorazonColors.inkSoft),
         ),
         const SizedBox(height: 22),
         Row(
           children: <Widget>[
             Expanded(
-              child: LumenButton(
+              child: CorazonButton(
                 label: 'Seguir jugando',
-                variant: LumenButtonVariant.glass,
+                variant: CorazonButtonVariant.glass,
                 compact: true,
                 expand: true,
                 onPressed: onKeepPlaying,
@@ -671,7 +689,7 @@ class _RestartConfirmContent extends StatelessWidget {
             ),
             const SizedBox(width: 10),
             Expanded(
-              child: LumenButton(
+              child: CorazonButton(
                 label: 'Reiniciar',
                 icon: Icons.restart_alt_rounded,
                 compact: true,
@@ -702,14 +720,15 @@ class _GameLoading extends StatelessWidget {
             height: 34,
             child: CircularProgressIndicator(
               strokeWidth: 2.4,
-              color: accent,
-              backgroundColor: Colors.white.withValues(alpha: 0.08),
+              color: ValleAccents.inkFor(accent),
+              backgroundColor: CorazonColors.ink.withValues(alpha: 0.1),
             ),
           ),
           const SizedBox(height: 16),
           Text(
             'Encendiendo luces…',
-            style: Theme.of(context).textTheme.bodyMedium,
+            style: Theme.of(context).textTheme.bodyMedium!
+                .copyWith(color: CorazonColors.inkSoft),
           ),
         ],
       ),

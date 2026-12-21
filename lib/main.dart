@@ -1,15 +1,14 @@
-import 'dart:async';
-
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:lumen_puzzle/app/app.dart';
-import 'package:lumen_puzzle/core/theme/app_colors.dart';
-import 'package:lumen_puzzle/features/game/application/campaign_controller.dart';
-import 'package:lumen_puzzle/features/game/data/level_catalog.dart';
-import 'package:lumen_puzzle/features/game/data/shared_preferences_game_repository.dart';
-import 'package:lumen_puzzle/features/settings/application/settings_controller.dart';
-import 'package:lumen_puzzle/features/settings/data/shared_preferences_settings_repository.dart';
+
+import 'package:corazon_de_luz/app/app.dart';
+import 'package:corazon_de_luz/core/theme/app_colors.dart';
+import 'package:corazon_de_luz/features/game/application/campaign_controller.dart';
+import 'package:corazon_de_luz/features/game/data/level_catalog.dart';
+import 'package:corazon_de_luz/features/game/data/shared_preferences_game_repository.dart';
+import 'package:corazon_de_luz/features/settings/application/settings_controller.dart';
+import 'package:corazon_de_luz/features/settings/data/shared_preferences_settings_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,10 +17,10 @@ Future<void> main() async {
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
       statusBarColor: Colors.transparent,
-      statusBarIconBrightness: Brightness.light,
-      statusBarBrightness: Brightness.dark,
-      systemNavigationBarColor: LumenColors.night,
-      systemNavigationBarIconBrightness: Brightness.light,
+      statusBarIconBrightness: Brightness.dark,
+      statusBarBrightness: Brightness.light,
+      systemNavigationBarColor: CorazonColors.paper,
+      systemNavigationBarIconBrightness: Brightness.dark,
       systemNavigationBarDividerColor: Colors.transparent,
     ),
   );
@@ -42,7 +41,7 @@ Future<void> main() async {
   ]);
 
   runApp(
-    LumenApp(
+    CorazonApp(
       campaignController: campaignController,
       settingsController: settingsController,
       gameRepository: gameRepository,

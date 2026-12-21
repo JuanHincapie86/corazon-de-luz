@@ -1,11 +1,11 @@
 {
-    "name": "Lumen · Teje luz en la noche",
-    "short_name": "Lumen",
+    "name": "Corazón de Luz · Tuluá, Valle del Cauca",
+    "short_name": "Corazón de Luz",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#050817",
-    "theme_color": "#050817",
-    "description": "Lumen: un puzzle relajante de circuitos de luz. Gira las piezas, conecta la fuente con cada farol y enciende 24 constelaciones.",
+    "background_color": "#F8EACF",
+    "theme_color": "#174B3A",
+    "description": "Corazón de Luz: un puzzle de luz inspirado en Tuluá, Valle del Cauca. Gira las piezas, conecta el sol con cada farol y enciende 24 rincones.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

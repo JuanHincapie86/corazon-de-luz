@@ -3,13 +3,15 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
-import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/theme/brand_shapes.dart';
+import '../../../../core/widgets/paper_panel.dart';
 import '../../domain/entities/level.dart';
 import '../../domain/entities/tile.dart';
 import '../../domain/services/light_network.dart';
 import 'puzzle_tile.dart';
 
-/// Tablero de juego: placa de vidrio, cuadrícula de piezas y arte ambiental.
+/// Tablero de juego: un marco de madera y esmalte verde profundo con baldozas
+/// de cerámica crema. Las piezas iluminadas toman el color del capítulo.
 class GameBoard extends StatefulWidget {
   const GameBoard({
     super.key,
@@ -80,38 +82,37 @@ class _GameBoardState extends State<GameBoard>
   Widget build(BuildContext context) {
     final level = widget.level;
     final accent = widget.accent;
-    final radius = 21.0;
 
     return Center(
       child: ConstrainedBox(
         constraints: BoxConstraints(maxWidth: widget.maxWidth),
-        child: GlassPanel(
+        child: PaperPanel(
           padding: const EdgeInsets.all(9),
           borderRadius: 30,
-          borderColor: accent.withValues(alpha: 0.2),
-          gradient: LinearGradient(
+          borderColor: CorazonColors.gold.withValues(alpha: 0.55),
+          gradient: const LinearGradient(
             begin: Alignment.topLeft,
             end: Alignment.bottomRight,
             colors: <Color>[
-              const Color(0xFF0C1231).withValues(alpha: 0.95),
-              const Color(0xFF111A3C).withValues(alpha: 0.93),
-              const Color(0xFF1B1541).withValues(alpha: 0.93),
+              Color(0xFF275B4B),
+              Color(0xFF174034),
+              Color(0xFF0C2A23),
             ],
           ),
           boxShadow: <BoxShadow>[
             BoxShadow(
-              color: const Color(0xFF01030C).withValues(alpha: 0.52),
-              blurRadius: 46,
-              offset: const Offset(0, 24),
+              color: CorazonColors.cocoa.withValues(alpha: 0.36),
+              blurRadius: 42,
+              offset: const Offset(0, 22),
             ),
             BoxShadow(
-              color: accent.withValues(alpha: 0.12),
-              blurRadius: 72,
+              color: accent.withValues(alpha: 0.16),
+              blurRadius: 60,
               spreadRadius: 2,
             ),
           ],
           child: ClipRRect(
-            borderRadius: BorderRadius.circular(radius),
+            borderRadius: BorderRadius.circular(21),
             child: Stack(
               children: <Widget>[
                 Positioned.fill(
@@ -189,7 +190,7 @@ class _GameBoardState extends State<GameBoard>
   ) {
     final position = 'Fila ${row + 1}, columna ${column + 1}';
     final kind = switch (tile.type) {
-      TileType.source => 'fuente de luz',
+      TileType.source => 'sol',
       TileType.bulb => powered ? 'farol encendido' : 'farol apagado',
       TileType.straight =>
         powered ? 'conducto recto con luz' : 'conducto recto',
@@ -211,6 +212,8 @@ class _BoardBackdropPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
     final rect = Offset.zero & size;
+
+    // Fondo verde esmaltado.
     canvas.drawRect(
       rect,
       Paint()
@@ -218,59 +221,80 @@ class _BoardBackdropPainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: <Color>[
-            Color.lerp(const Color(0xFF0B1130), accent, 0.08)!,
-            const Color(0xFF101738),
-            Color.lerp(const Color(0xFF151236), LumenColors.iris, 0.08)!,
+            const Color(0xFF275A4A),
+            const Color(0xFF173F34),
+            const Color(0xFF0B2720),
           ],
           stops: const <double>[0, 0.55, 1],
         ).createShader(rect),
     );
 
+    // Calidez del atardecer y frescor del río.
     canvas.drawCircle(
-      Offset(size.width * 0.08, size.height * 0.02),
+      Offset(size.width * 0.06, size.height * 0.02),
       size.longestSide * 0.55,
       Paint()
         ..shader =
             RadialGradient(
               colors: <Color>[
-                accent.withValues(alpha: 0.17),
-                accent.withValues(alpha: 0),
+                CorazonColors.orange.withValues(alpha: 0.22),
+                CorazonColors.orange.withValues(alpha: 0),
               ],
             ).createShader(
               Rect.fromCircle(
-                center: Offset(size.width * 0.08, size.height * 0.02),
+                center: Offset(size.width * 0.06, size.height * 0.02),
                 radius: size.longestSide * 0.55,
               ),
             ),
     );
     canvas.drawCircle(
-      Offset(size.width * 0.95, size.height * 0.98),
-      size.longestSide * 0.6,
+      Offset(size.width * 0.96, size.height * 0.98),
+      size.longestSide * 0.58,
       Paint()
         ..shader =
             RadialGradient(
               colors: <Color>[
-                LumenColors.iris.withValues(alpha: 0.16),
-                LumenColors.iris.withValues(alpha: 0),
+                accent.withValues(alpha: 0.24),
+                accent.withValues(alpha: 0),
               ],
             ).createShader(
               Rect.fromCircle(
-                center: Offset(size.width * 0.95, size.height * 0.98),
-                radius: size.longestSide * 0.6,
+                center: Offset(size.width * 0.96, size.height * 0.98),
+                radius: size.longestSide * 0.58,
               ),
             ),
     );
 
+    // Tejido de guadua: diagonales tenues.
+    final weavePaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.0
+      ..color = CorazonColors.cream.withValues(alpha: 0.045);
+    final step = math.max(26.0, size.shortestSide / 14);
+    for (var x = -size.height; x < size.width + size.height; x += step) {
+      canvas.drawLine(
+        Offset(x, 0),
+        Offset(x + size.height, size.height),
+        weavePaint,
+      );
+      canvas.drawLine(
+        Offset(x + size.height, 0),
+        Offset(x, size.height),
+        weavePaint,
+      );
+    }
+
+    // Motas de esmalte.
     final random = math.Random(4815);
-    final starPaint = Paint();
-    for (var i = 0; i < 42; i++) {
+    final motePaint = Paint();
+    for (var i = 0; i < 46; i++) {
       final dx = random.nextDouble() * size.width;
       final dy = random.nextDouble() * size.height;
-      final radius = 0.4 + random.nextDouble() * 0.9;
-      starPaint.color = Colors.white.withValues(
-        alpha: 0.06 + random.nextDouble() * 0.14,
-      );
-      canvas.drawCircle(Offset(dx, dy), radius, starPaint);
+      final radius = 0.5 + random.nextDouble() * 1.1;
+      final warm = i % 4 == 0;
+      motePaint.color = (warm ? CorazonColors.goldLight : CorazonColors.cream)
+          .withValues(alpha: 0.06 + random.nextDouble() * 0.12);
+      canvas.drawCircle(Offset(dx, dy), radius, motePaint);
     }
   }
 
@@ -293,28 +317,18 @@ class _EmptyCellPainter extends CustomPainter {
 
     for (var i = 0; i < 2; i++) {
       final center = Offset(
-        size.width * (0.18 + random.nextDouble() * 0.64),
-        size.height * (0.18 + random.nextDouble() * 0.64),
+        size.width * (0.2 + random.nextDouble() * 0.6),
+        size.height * (0.2 + random.nextDouble() * 0.6),
       );
-      final radius = s * (0.035 + random.nextDouble() * 0.05);
-      final color = i == 0 ? accent : Colors.white;
+      final radius = s * (0.04 + random.nextDouble() * 0.055);
+      final color = i == 0 ? CorazonColors.goldLight : CorazonColors.cream;
       final alpha = i == 0
-          ? 0.14 + random.nextDouble() * 0.14
-          : 0.1 + random.nextDouble() * 0.16;
-
-      final path = Path();
-      for (var p = 0; p < 8; p++) {
-        final r = p.isEven ? radius : radius * 0.3;
-        final angle = p * math.pi / 4;
-        final point = center + Offset(math.cos(angle), math.sin(angle)) * r;
-        if (p == 0) {
-          path.moveTo(point.dx, point.dy);
-        } else {
-          path.lineTo(point.dx, point.dy);
-        }
-      }
-      path.close();
-      canvas.drawPath(path, Paint()..color = color.withValues(alpha: alpha));
+          ? 0.18 + random.nextDouble() * 0.14
+          : 0.1 + random.nextDouble() * 0.14;
+      canvas.drawPath(
+        destelloPath(center, radius, innerFactor: 0.28),
+        Paint()..color = color.withValues(alpha: alpha),
+      );
     }
   }
 

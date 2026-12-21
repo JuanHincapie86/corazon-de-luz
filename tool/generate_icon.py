@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Genera el icono maestro de Lumen (1024×1024) sin dependencias externas de arte.
+"""Genera el icono maestro de «Corazón de Luz» (1024×1024).
 
-Dibuja el cielo nocturno, la chispa dorada de cuatro puntas y su órbita de luz.
-Requiere Pillow y numpy (incluidos en el entorno de desarrollo del proyecto).
+Un corazón-sol de Tuluá —rojo, con chispa dorada— sobre un fondo verde de
+bandera, escoltado por hojas de café y un destello de río. El resultado se usa
+con flutter_launcher_icons para Android, iOS, web, Windows y macOS.
+
+Requiere Pillow y numpy. Uso: python tool/generate_icon.py
 """
 from __future__ import annotations
 
@@ -19,178 +22,230 @@ S = 2048  # se reduce a 1024 con LANCZOS para un antialiasing impecable
 CENTER = S / 2
 
 
-def screen(base: np.ndarray, glow: np.ndarray) -> np.ndarray:
-    return 1.0 - (1.0 - base) * (1.0 - np.clip(glow, 0, 1))
+def cubic(p0, c1, c2, p3, steps=40):
+    pts = []
+    for i in range(steps):
+        t = i / steps
+        u = 1 - t
+        pts.append(
+            (
+                u**3 * p0[0] + 3 * u * u * t * c1[0] + 3 * u * t * t * c2[0] + t**3 * p3[0],
+                u**3 * p0[1] + 3 * u * u * t * c1[1] + 3 * u * t * t * c2[1] + t**3 * p3[1],
+            )
+        )
+    return pts
+
+
+def heart_points(center, width):
+    cx, cy = center
+    w = width
+    h = w * 0.94
+    left = cx - w / 2
+    top = cy - h / 2
+    pts = []
+    pts += cubic((cx, top + h * 0.3), (cx - w * 0.1, top + h * 0.06), (left + w * 0.06, top + h * 0.12), (left + w * 0.02, top + h * 0.36))
+    pts += cubic((left + w * 0.02, top + h * 0.36), (left, top + h * 0.58), (left + w * 0.24, top + h * 0.76), (cx, top + h))
+    pts += cubic((cx, top + h), (left + w * 0.76, top + h * 0.76), (left + w, top + h * 0.58), (left + w * 0.98, top + h * 0.36))
+    pts += cubic((left + w * 0.98, top + h * 0.36), (left + w * 0.94, top + h * 0.12), (cx + w * 0.1, top + h * 0.06), (cx, top + h * 0.3))
+    return pts
+
+
+def spark_points(center, outer, inner_factor=0.22):
+    cx, cy = center
+    inner = outer * inner_factor
+    points = []
+    for i in range(8):
+        r = outer if i % 2 == 0 else inner
+        angle = -math.pi / 2 + i * math.pi / 4
+        points.append((cx + math.cos(angle) * r, cy + math.sin(angle) * r))
+    return points
+
+
+def leaf_points(base, tip, width):
+    bx, by = base
+    tx, ty = tip
+    dx, dy = tx - bx, ty - by
+    length = math.hypot(dx, dy)
+    nx, ny = -dy / length, dx / length
+    mx, my = bx + dx * 0.48, by + dy * 0.48
+    c1 = (mx + nx * width, my + ny * width)
+    c2 = (mx - nx * width, my - ny * width)
+    pts = []
+    for i in range(25):
+        t = i / 24
+        u = 1 - t
+        pts.append((u * u * bx + 2 * u * t * c1[0] + t * t * tx, u * u * by + 2 * u * t * c1[1] + t * t * ty))
+    for i in range(25):
+        t = i / 24
+        u = 1 - t
+        pts.append((u * u * tx + 2 * u * t * c2[0] + t * t * bx, u * u * ty + 2 * u * t * c2[1] + t * t * by))
+    return pts
+
+
+def screen(base: np.ndarray, layer: np.ndarray) -> np.ndarray:
+    return 1.0 - (1.0 - base) * (1.0 - np.clip(layer, 0, 1))
 
 
 def main() -> None:
-    # 1. Fondo: gradiente diagonal profundo con nebulosas de color.
     y, x = np.mgrid[0:S, 0:S].astype(np.float32) / (S - 1)
     t = np.clip((x + y) / 2, 0, 1)[..., None]
-    c0 = np.array([15, 26, 64], dtype=np.float32) / 255
-    c1 = np.array([5, 8, 23], dtype=np.float32) / 255
+    c0 = np.array([31, 98, 77], dtype=np.float32) / 255
+    c1 = np.array([8, 38, 30], dtype=np.float32) / 255
     canvas = c0 * (1 - t) + c1 * t
 
-    def add_glow(cx: float, cy: float, radius: float, color, intensity: float):
+    def add_glow(cx, cy, radius, color, intensity):
         nonlocal canvas
         dist = np.sqrt((x - cx) ** 2 + (y - cy) ** 2) / radius
         falloff = (np.clip(1 - dist, 0, 1) ** 2.2) * intensity
         glow = np.array(color, dtype=np.float32)[None, None, :] / 255 * falloff[..., None]
         canvas = screen(canvas, glow)
 
-    add_glow(0.18, 0.16, 0.72, [111, 231, 245], 0.5)
-    add_glow(0.82, 0.84, 0.78, [164, 147, 255], 0.52)
-    add_glow(0.55, 0.45, 0.48, [255, 200, 120], 0.22)
-    add_glow(0.16, 0.88, 0.48, [255, 158, 196], 0.22)
+    add_glow(0.5, 0.42, 0.62, [245, 196, 104], 0.42)
+    add_glow(0.14, 0.86, 0.52, [42, 147, 163], 0.3)
+    add_glow(0.88, 0.16, 0.5, [232, 131, 74], 0.18)
 
     base = Image.fromarray((canvas * 255).astype(np.uint8), "RGB").convert("RGBA")
 
-    # 2. Polvo de estrellas.
-    rng = random.Random(2026)
-    stars = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(stars)
-    for i in range(150):
-        px = rng.uniform(0, S)
-        py = rng.uniform(0, S)
-        if (px - CENTER) ** 2 + (py - CENTER) ** 2 < 560**2:
-            continue
-        radius = 1.2 + rng.random() ** 2.4 * 3.8
-        alpha = int(35 + rng.random() * 150)
-        color = (255, 255, 255, alpha)
-        if i % 9 == 0:
-            color = (111, 231, 245, alpha)
-        elif i % 13 == 0:
-            color = (255, 210, 138, alpha)
-        draw.ellipse((px - radius, py - radius, px + radius, py + radius), fill=color)
-    base.alpha_composite(stars)
+    # Tejido tenue de guadua y estrellas de papel.
+    weave = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    wd = ImageDraw.Draw(weave)
+    for offset in range(-S, S * 2, 150):
+        wd.line([(offset, 0), (offset + S, S)], fill=(255, 244, 223, 10), width=5)
+        wd.line([(offset + S, 0), (offset, S)], fill=(255, 244, 223, 9), width=5)
+    rng = random.Random(2727)
+    for _ in range(90):
+        px, py = rng.uniform(0, S), rng.uniform(0, S)
+        rr = rng.uniform(1.8, 5.5)
+        alpha = int(35 + rng.random() * 100)
+        wd.ellipse((px - rr, py - rr, px + rr, py + rr), fill=(255, 246, 225, alpha))
+    base.alpha_composite(weave)
 
-    # 3. Halos grandes detrás del emblema.
-    def radial_layer(radius: int, stops: list[tuple[float, tuple[int, int, int], int]]) -> Image.Image:
-        size = radius * 2
-        ys, xs = np.mgrid[0:size, 0:size].astype(np.float32)
-        d = np.sqrt((xs - radius) ** 2 + (ys - radius) ** 2) / radius
-        rgba = np.zeros((size, size, 4), dtype=np.float32)
-        for i in range(len(stops) - 1):
-            a0, col0, al0 = stops[i]
-            a1, col1, al1 = stops[i + 1]
-            mask = (d >= a0) & (d <= a1)
-            f = np.clip((d - a0) / (a1 - a0), 0, 1)
-            if a1 == a0:
-                f = np.zeros_like(f)
-            for ch in range(3):
-                rgba[..., ch][mask] = (col0[ch] * (1 - f) + col1[ch] * f)[mask]
-            rgba[..., 3][mask] = (al0 * (1 - f) + al1 * f)[mask]
-        return Image.fromarray(rgba.astype(np.uint8), "RGBA")
+    # Rayos de sol de feria.
+    rays = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    for i in range(20):
+        angle = i * 2 * math.pi / 20
+        long = i % 2 == 0
+        r0 = 600 if long else 640
+        r1 = 790 if long else 730
+        rd.line(
+            [(CENTER + math.cos(angle) * r0, CENTER - 70 + math.sin(angle) * r0),
+             (CENTER + math.cos(angle) * r1, CENTER - 70 + math.sin(angle) * r1)],
+            fill=(247, 207, 133, 115 if long else 80),
+            width=42,
+        )
+        for rr in (0, 1):
+            px = CENTER + math.cos(angle) * (r1 if rr else r0)
+            py = CENTER - 70 + math.sin(angle) * (r1 if rr else r0)
+            rd.ellipse((px - 21, py - 21, px + 21, py + 21), fill=(247, 207, 133, 115 if long else 80))
+    base.alpha_composite(rays.filter(ImageFilter.GaussianBlur(3)))
 
-    gold_halo = radial_layer(
-        860,
-        [
-            (0.0, (255, 214, 150), 120),
-            (0.35, (255, 196, 120), 55),
-            (0.68, (255, 180, 110), 14),
-            (1.0, (255, 170, 100), 0),
-        ],
-    )
-    base.alpha_composite(gold_halo, (int(CENTER - 860), int(CENTER - 860)))
+    # Halo cálido tras el corazón.
+    halo = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    hd = ImageDraw.Draw(halo)
+    for i in range(24):
+        rr = 860 - i * 26
+        hd.ellipse((CENTER - rr, CENTER - 70 - rr, CENTER + rr, CENTER - 70 + rr), fill=(249, 208, 138, 4))
+    base.alpha_composite(halo)
 
-    # 4. Órbita: arcos con extremos redondeados, brillo y satélite.
-    def arc(drawer: ImageDraw.ImageDraw, start_deg: float, end_deg: float, color):
-        box = (CENTER - RING_R, CENTER - RING_R, CENTER + RING_R, CENTER + RING_R)
-        drawer.arc(box, start_deg, end_deg, fill=color, width=RING_W)
-        for angle in (start_deg, end_deg):
-            rad = math.radians(angle)
-            cx = CENTER + RING_R * math.cos(rad)
-            cy = CENTER + RING_R * math.sin(rad)
-            drawer.ellipse(
-                (cx - RING_W / 2, cy - RING_W / 2, cx + RING_W / 2, cy + RING_W / 2),
-                fill=color,
-            )
-
-    RING_R = 680
-    RING_W = 38
-    ring = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ring_draw = ImageDraw.Draw(ring)
-    arc(ring_draw, 164, 316, (111, 231, 245, 255))
-    arc(ring_draw, 344, 496, (255, 210, 138, 255))
-    # satélite dorado sobre la órbita
-    sat_angle = math.radians(334)
-    sx = CENTER + RING_R * math.cos(sat_angle)
-    sy = CENTER + RING_R * math.sin(sat_angle)
-    ring_draw.ellipse((sx - 46, sy - 46, sx + 46, sy + 46), fill=(255, 222, 160, 255))
-    ring_draw.ellipse((sx - 20, sy - 20, sx + 20, sy + 20), fill=(255, 250, 235, 255))
-
-    ring_glow = ring.filter(ImageFilter.GaussianBlur(30))
-    base.alpha_composite(ring_glow)
-    base.alpha_composite(ring_glow)
-    base.alpha_composite(ring)
-
-    # 5. Chispa de cuatro puntas.
-    def sparkle_polygon(cx: float, cy: float, outer: float, inner: float) -> list[tuple[float, float]]:
-        points = []
-        for i in range(8):
-            radius = outer if i % 2 == 0 else inner
-            angle = -math.pi / 2 + i * math.pi / 4
-            points.append((cx + math.cos(angle) * radius, cy + math.sin(angle) * radius))
-        return points
-
-    main_outer, main_inner = 520, 128
-    spark_mask = Image.new("L", (S, S), 0)
-    ImageDraw.Draw(spark_mask).polygon(
-        sparkle_polygon(CENTER, CENTER, main_outer, main_inner), fill=255
-    )
-
-    # Halo difuso de la chispa.
-    spark_glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ImageDraw.Draw(spark_glow).polygon(
-        sparkle_polygon(CENTER, CENTER, main_outer, main_inner),
-        fill=(255, 211, 138, 255),
-    )
-    spark_glow = spark_glow.filter(ImageFilter.GaussianBlur(80))
-    base.alpha_composite(spark_glow)
-    base.alpha_composite(spark_glow)
-
-    # Relleno con gradiente vertical cálido.
-    ys, xs = np.mgrid[0:S, 0:S].astype(np.float32)
-    ty = np.clip((ys - (CENTER - main_outer)) / (2 * main_outer), 0, 1)[..., None]
-    top = np.array([255, 251, 238], dtype=np.float32)
-    mid = np.array([255, 228, 172], dtype=np.float32)
-    bottom = np.array([255, 184, 102], dtype=np.float32)
-    grad = np.where(ty < 0.55, top + (mid - top) * (ty / 0.55), mid + (bottom - mid) * ((ty - 0.55) / 0.45))
-    spark_rgba = np.zeros((S, S, 4), dtype=np.uint8)
-    spark_rgba[..., :3] = np.clip(grad, 0, 255).astype(np.uint8)
-    spark_rgba[..., 3] = np.array(spark_mask)
-    base.alpha_composite(Image.fromarray(spark_rgba, "RGBA"))
-
-    # Brillo interior de la chispa.
-    inner_glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    ImageDraw.Draw(inner_glow).ellipse(
-        (CENTER - 150, CENTER - 150, CENTER + 150, CENTER + 150),
-        fill=(255, 255, 255, 165),
-    )
-    inner_glow = inner_glow.filter(ImageFilter.GaussianBlur(95))
-    inner_glow.putalpha(Image.composite(inner_glow.getchannel("A"), Image.new("L", (S, S), 0), spark_mask))
-    base.alpha_composite(inner_glow)
-
-    # 6. Chispas secundarias.
-    def add_sparkle(cx: float, cy: float, outer: float, inner: float, color):
+    # Hojas de café y cacao.
+    def draw_leaf(base_pt, tip_pt, width, colors, alpha=255):
         layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-        ImageDraw.Draw(layer).polygon(sparkle_polygon(cx, cy, outer, inner), fill=color + (255,))
-        glow = layer.filter(ImageFilter.GaussianBlur(max(8, outer * 0.55)))
-        base.alpha_composite(glow)
+        path = leaf_points(base_pt, tip_pt, width)
+        ImageDraw.Draw(layer).polygon(path, fill=colors[0] + (alpha,))
+        # Degradado a lo largo de la hoja.
+        grad = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        gd = ImageDraw.Draw(grad)
+        gd.polygon(path, fill=colors[1] + (alpha,))
+        mask = Image.new("L", (S, S), 0)
+        ImageDraw.Draw(mask).polygon(path, fill=255)
+        # Recorta el degradado con una máscara vertical suave.
+        ys, xs = np.mgrid[0:S, 0:S].astype(np.float32)
+        f = np.clip((ys - min(base_pt[1], tip_pt[1])) / max(1, abs(tip_pt[1] - base_pt[1])), 0, 1)
+        grad.putalpha(Image.fromarray((f * alpha).astype(np.uint8), "L"))
+        layer = Image.alpha_composite(layer, Image.composite(grad, Image.new("RGBA", (S, S), (0, 0, 0, 0)), mask))
+        # Nervio central.
+        ImageDraw.Draw(layer).line([base_pt, tip_pt], fill=(255, 247, 225, 70), width=10)
+        return layer
+
+    leaf_a = draw_leaf((900, 1580), (390, 1180), 185, ((185, 220, 165), (70, 150, 112)))
+    leaf_b = draw_leaf((1148, 1580), (1658, 1180), 185, ((185, 220, 165), (70, 150, 112)))
+    leaf_c = draw_leaf((1010, 1690), (560, 1780), 130, ((126, 194, 138), (46, 116, 84)))
+    leaf_d = draw_leaf((1038, 1690), (1488, 1780), 130, ((126, 194, 138), (46, 116, 84)))
+    for leaf in (leaf_a, leaf_b, leaf_c, leaf_d):
+        base.alpha_composite(leaf)
+
+    # Arroyo turquesa bajo el corazón.
+    river = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    rdraw = ImageDraw.Draw(river)
+    rdraw.arc((600, 1380, 1500, 1900), 200, 342, fill=(126, 208, 208, 210), width=64)
+    rdraw.arc((640, 1360, 1460, 1840), 205, 338, fill=(226, 248, 242, 130), width=18)
+    base.alpha_composite(river.filter(ImageFilter.GaussianBlur(2)))
+
+    # Corazón.
+    heart = heart_points((CENTER, CENTER - 70), 690)
+    mask = Image.new("L", (S, S), 0)
+    ImageDraw.Draw(mask).polygon(heart, fill=255)
+
+    # Sombra/brillo.
+    glow = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(glow).polygon(heart, fill=(232, 120, 72, 255))
+    base.alpha_composite(glow.filter(ImageFilter.GaussianBlur(95)))
+    base.alpha_composite(glow.filter(ImageFilter.GaussianBlur(45)))
+
+    ys, xs = np.mgrid[0:S, 0:S].astype(np.float32)
+    ty = np.clip((ys - (CENTER - 70 - 325)) / 650, 0, 1)[..., None]
+    top = np.array([246, 112, 84], dtype=np.float32)
+    mid = np.array([200, 64, 58], dtype=np.float32)
+    bottom = np.array([135, 35, 40], dtype=np.float32)
+    grad = np.where(ty < 0.5, top + (mid - top) * (ty / 0.5), mid + (bottom - mid) * ((ty - 0.5) / 0.5))
+    heart_rgba = np.zeros((S, S, 4), dtype=np.uint8)
+    heart_rgba[..., :3] = np.clip(grad, 0, 255).astype(np.uint8)
+    heart_rgba[..., 3] = np.array(mask)
+    base.alpha_composite(Image.fromarray(heart_rgba, "RGBA"))
+
+    # Brillo superior izquierdo del corazón.
+    gloss = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ImageDraw.Draw(gloss).ellipse((760, 760, 1000, 930), fill=(255, 236, 214, 95))
+    gloss = gloss.filter(ImageFilter.GaussianBlur(45))
+    gloss.putalpha(Image.composite(gloss.getchannel("A"), Image.new("L", (S, S), 0), mask))
+    base.alpha_composite(gloss)
+
+    # Borde crema del corazón.
+    edge = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    ed = ImageDraw.Draw(edge)
+    ed.line(heart + [heart[0]], fill=(255, 225, 170, 150), width=22, joint="curve")
+    base.alpha_composite(edge.filter(ImageFilter.GaussianBlur(2)))
+
+    # Chispa dorada central.
+    spark_center = (CENTER, CENTER - 96)
+    for outer, color, blur in ((300, (255, 214, 140, 190), 55), (205, (255, 232, 165, 255), 14), (118, (255, 250, 232, 255), 3)):
+        layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).polygon(spark_points(spark_center, outer), fill=color)
+        layer = layer.filter(ImageFilter.GaussianBlur(blur))
         base.alpha_composite(layer)
 
-    add_sparkle(1552, 356, 58, 15, (111, 231, 245))
-    add_sparkle(420, 1546, 68, 17, (255, 210, 138))
-    add_sparkle(1586, 1514, 42, 11, (180, 168, 255))
-    add_sparkle(470, 520, 34, 9, (255, 255, 255))
+    # Cerezas de café junto a las hojas.
+    fruit = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    fd = ImageDraw.Draw(fruit)
+    for cx, cy in ((650, 1540), (700, 1590), (600, 1605), (1398, 1540), (1348, 1590), (1448, 1605)):
+        fd.ellipse((cx - 34, cy - 34, cx + 34, cy + 34), fill=(200, 64, 58, 255))
+        fd.ellipse((cx - 16, cy - 20, cx - 2, cy - 6), fill=(255, 190, 160, 150))
+    base.alpha_composite(fruit)
 
-    # 7. Viñeta y reducción final.
-    vig = np.clip((np.sqrt((x - 0.5) ** 2 + (y - 0.5) ** 2) - 0.36) / 0.46, 0, 1)
+    # Destellos secundarios.
+    for (cx, cy, outer, color) in ((470, 620, 48, (255, 226, 165, 230)), (1590, 760, 38, (255, 244, 220, 210)), (1480, 460, 26, (126, 208, 208, 220)), (560, 460, 24, (255, 244, 220, 200))):
+        layer = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+        ImageDraw.Draw(layer).polygon(spark_points((cx, cy), outer), fill=color)
+        base.alpha_composite(layer.filter(ImageFilter.GaussianBlur(14)))
+        base.alpha_composite(layer)
+
+    # Viñeta suave y reducción final.
+    vig = np.clip((np.sqrt((x - 0.5) ** 2 + (y - 0.5) ** 2) - 0.4) / 0.44, 0, 1)
     arr = np.array(base.convert("RGB"), dtype=np.float32)
-    arr *= (1 - 0.34 * vig[..., None] ** 1.6)
-    final = Image.fromarray(np.clip(arr, 0, 255).astype(np.uint8), "RGB").resize(
-        (1024, 1024), Image.LANCZOS
-    )
+    arr *= 1 - 0.26 * vig[..., None] ** 1.6
+    arr = np.clip(arr, 0, 255)
+    final = Image.fromarray(arr.astype(np.uint8), "RGB").resize((1024, 1024), Image.LANCZOS)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     final.save(OUT, "PNG", optimize=True)
     favicon = ROOT / "web" / "favicon.png"

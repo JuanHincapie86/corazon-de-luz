@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/tile.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/tile.dart';
 
 void main() {
   group('rotatePorts', () {

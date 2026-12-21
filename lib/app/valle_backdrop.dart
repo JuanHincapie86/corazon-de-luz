@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
-import '../core/widgets/aurora_background.dart';
+import '../core/widgets/valle_background.dart';
 import '../features/settings/application/settings_controller.dart';
 
-/// Fondo persistente detrás de todas las rutas. Mantenerlo en el constructor
-/// de [MaterialApp] evita parpadeos durante las transiciones.
-class LumenBackdrop extends StatelessWidget {
-  const LumenBackdrop({super.key, required this.child});
+/// Fondo del valle al atardecer, compartido por todas las rutas para dar
+/// continuidad a la experiencia y evitar parpadeos en las transiciones.
+class ValleBackdrop extends StatelessWidget {
+  const ValleBackdrop({super.key, required this.child});
 
   final Widget child;
 
@@ -21,7 +21,7 @@ class LumenBackdrop extends StatelessWidget {
     return Stack(
       fit: StackFit.expand,
       children: <Widget>[
-        AuroraBackground(motionEnabled: ambientMotion && !reduceMotion),
+        ValleBackground(motionEnabled: ambientMotion && !reduceMotion),
         child,
       ],
     );

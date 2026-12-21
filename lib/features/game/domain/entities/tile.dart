@@ -1,4 +1,4 @@
-/// Piezas y orientaciones del tablero de Lumen.
+/// Piezas y orientaciones del tablero de «Corazón de Luz».
 ///
 /// Este archivo es Dart puro: no conoce Flutter ni la persistencia.
 library;

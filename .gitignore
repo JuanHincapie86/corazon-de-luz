@@ -36,6 +36,10 @@ migrate_working_dir/
 # Symbolication related
 app.*.symbols
 
+# Artefactos de herramientas de contenido
+/tool/levels_generated.txt
+/tool/__pycache__/
+
 # Obfuscation related
 app.*.map.json
 

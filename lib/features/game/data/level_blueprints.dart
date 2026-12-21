@@ -1,7 +1,7 @@
-/// Datos de los 24 niveles de Lumen.
+/// Datos de los 24 rincones de «Corazón de Luz».
 ///
 /// Cada fila es una lista de piezas separadas por espacios:
-///   `.` vacío · `S` fuente · `B` farol · `I` recto · `L` codo · `T` tee
+///   `.` vacío · `S` sol · `B` farol · `I` recto · `L` codo · `T` tee
 /// El número indica cuartos de vuelta en sentido horario respecto a la
 /// orientación canónica. `tool/generate_levels.py` produce estos tableros a
 /// partir de árboles de luz y comprueba que la solución de referencia sea
@@ -44,7 +44,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 2,
     chapter: 0,
-    title: 'Luciérnaga',
+    title: 'Brisa del valle',
     width: 4,
     height: 4,
     parMoves: 5,
@@ -54,7 +54,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 3,
     chapter: 0,
-    title: 'Dos orillas',
+    title: 'Cañaveral',
     width: 4,
     height: 4,
     parMoves: 6,
@@ -64,7 +64,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 4,
     chapter: 0,
-    title: 'El pequeño faro',
+    title: 'Cerros azules',
     width: 5,
     height: 4,
     parMoves: 9,
@@ -74,7 +74,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 5,
     chapter: 0,
-    title: 'Cruce de luciérnagas',
+    title: 'Guadua y sol',
     width: 5,
     height: 5,
     parMoves: 13,
@@ -96,7 +96,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 6,
     chapter: 0,
-    title: 'Amanecer',
+    title: 'Primer sol',
     width: 5,
     height: 5,
     parMoves: 14,
@@ -118,7 +118,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 7,
     chapter: 1,
-    title: 'Puente de luz',
+    title: 'El río Tuluá',
     width: 5,
     height: 5,
     parMoves: 17,
@@ -140,7 +140,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 8,
     chapter: 1,
-    title: 'Marea violeta',
+    title: 'Puente de la unión',
     width: 6,
     height: 5,
     parMoves: 20,
@@ -162,7 +162,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 9,
     chapter: 1,
-    title: 'Raíces de neón',
+    title: 'Malecón del río',
     width: 6,
     height: 5,
     parMoves: 23,
@@ -184,7 +184,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 10,
     chapter: 1,
-    title: 'Cristal líquido',
+    title: 'Palmas del parque',
     width: 6,
     height: 6,
     parMoves: 23,
@@ -208,7 +208,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 11,
     chapter: 1,
-    title: 'Doble eclipse',
+    title: 'Parque Boyacá',
     width: 6,
     height: 6,
     parMoves: 27,
@@ -232,7 +232,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 12,
     chapter: 1,
-    title: 'Vía láctea',
+    title: 'Noche de faroles',
     width: 6,
     height: 6,
     parMoves: 31,
@@ -256,7 +256,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 13,
     chapter: 2,
-    title: 'Prisma',
+    title: 'Plaza del mecato',
     width: 6,
     height: 6,
     parMoves: 26,
@@ -280,7 +280,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 14,
     chapter: 2,
-    title: 'Eco de cristal',
+    title: 'Manjar blanco',
     width: 7,
     height: 6,
     parMoves: 31,
@@ -304,7 +304,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 15,
     chapter: 2,
-    title: 'Mariposa de invierno',
+    title: 'Chuleta valluna',
     width: 7,
     height: 6,
     parMoves: 35,
@@ -328,7 +328,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 16,
     chapter: 2,
-    title: 'Laberinto de escarcha',
+    title: 'Parque de la guadua',
     width: 7,
     height: 7,
     parMoves: 36,
@@ -354,7 +354,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 17,
     chapter: 2,
-    title: 'Aurora boreal',
+    title: 'Coliseo de ferias',
     width: 7,
     height: 7,
     parMoves: 24,
@@ -380,7 +380,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 18,
     chapter: 2,
-    title: 'Catedral de hielo',
+    title: 'Casa de la cultura',
     width: 7,
     height: 7,
     parMoves: 41,
@@ -406,7 +406,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 19,
     chapter: 3,
-    title: 'Semilla de sol',
+    title: 'Corazón latiendo',
     width: 7,
     height: 7,
     parMoves: 43,
@@ -432,7 +432,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 20,
     chapter: 3,
-    title: 'Corona dorada',
+    title: 'Cafetal y cacao',
     width: 7,
     height: 8,
     parMoves: 49,
@@ -460,7 +460,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 21,
     chapter: 3,
-    title: 'Fuego lento',
+    title: 'Feria de Tuluá',
     width: 8,
     height: 8,
     parMoves: 52,
@@ -488,7 +488,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 22,
     chapter: 3,
-    title: 'El árbol de la noche',
+    title: 'La Villa de Céspedes',
     width: 8,
     height: 8,
     parMoves: 60,
@@ -516,7 +516,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 23,
     chapter: 3,
-    title: 'Última órbita',
+    title: 'Unión, trabajo y paz',
     width: 8,
     height: 8,
     parMoves: 63,
@@ -544,7 +544,7 @@ const List<LevelBlueprint> levelBlueprints = [
   LevelBlueprint(
     id: 24,
     chapter: 3,
-    title: 'Corazón del cielo', // Final
+    title: 'Corazón del Valle', // Final
     width: 9,
     height: 9,
     parMoves: 66,

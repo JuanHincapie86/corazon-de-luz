@@ -1,57 +1,89 @@
 <div align="center">
-  <img src="docs/screenshots/icono.png" alt="Icono de Lumen" width="112" />
-  <h1>Lumen</h1>
-  <p><strong>Teje luz en la noche.</strong><br/>
-  Un puzzle relajante de circuitos de luz, hecho con Flutter.</p>
+  <img src="docs/screenshots/icono.png" alt="Icono de Corazón de Luz" width="112" />
+  <h1>Corazón de Luz</h1>
+  <p><strong>Tuluá late en luz.</strong><br/>
+  Un puzzle de luz inspirado en Tuluá, Valle del Cauca.</p>
   <p>
-    <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.3-5ADAFD?style=flat-square&logo=flutter&logoColor=white" />
-    <img alt="Dart" src="https://img.shields.io/badge/Dart-3.14.3-2BB7F6?style=flat-square&logo=dart&logoColor=white" />
-    <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-77%20en%20verde-8BF2CE?style=flat-square" />
-    <img alt="Niveles" src="https://img.shields.io/badge/constelaciones-24-FFD28A?style=flat-square" />
+    <img alt="Flutter" src="https://img.shields.io/badge/Flutter-3.50.3-2E7D5B?style=flat-square&logo=flutter&logoColor=white" />
+    <img alt="Dart" src="https://img.shields.io/badge/Dart-3.14.3-2A93A3?style=flat-square&logo=dart&logoColor=white" />
+    <img alt="Pruebas" src="https://img.shields.io/badge/pruebas-77%20en%20verde-C8403A?style=flat-square" />
+    <img alt="Rincones" src="https://img.shields.io/badge/rincones-24-E2A23A?style=flat-square" />
   </p>
 </div>
 
 ---
 
-**Lumen** es un juego de lógica sobre una noche estrellada. Gira piezas de circuito para llevar la luz desde una fuente dorada hasta cada farol. Cuando todos los faroles brillan, la constelación despierta.
+**Corazón de Luz** es un juego de lógica sobre un valle al atardecer. Gira baldozas de cerámica para llevar la luz del sol hasta cada farol. Cuando todos los faroles de un rincón brillan, Tuluá se enciende un poco más.
 
-No hay reloj que te apure, ni vidas, ni anuncios: solo 24 constelaciones, una atmósfera de cristal y luz, y el placer de dejar cada pieza en su sitio.
+No hay reloj que te apure, ni vidas, ni anuncios: solo 24 rincones inspirados en la ciudad, un tablero de esmalte verde y la calma de un cartel de feria pintado a mano.
 
 <table>
   <tr>
-    <td align="center"><img src="docs/screenshots/portada-movil.png" width="250" alt="Portada de Lumen en móvil" /><br/><sub><b>Portada</b></sub></td>
-    <td align="center"><img src="docs/screenshots/tutorial-movil.png" width="250" alt="Nivel tutorial 3x3" /><br/><sub><b>Tutorial 3×3</b></sub></td>
-    <td align="center"><img src="docs/screenshots/nivel-12-movil.png" width="250" alt="Nivel 12, Vía Láctea" /><br/><sub><b>Vía Láctea · nivel 12</b></sub></td>
+    <td align="center"><img src="docs/screenshots/portada-movil.png" width="250" alt="Portada de Corazón de Luz en móvil" /><br/><sub><b>Portada</b></sub></td>
+    <td align="center"><img src="docs/screenshots/tutorial-movil.png" width="250" alt="Tutorial 3x3 con baldozas de cerámica" /><br/><sub><b>Tutorial 3×3</b></sub></td>
+    <td align="center"><img src="docs/screenshots/nivel-12-movil.png" width="250" alt="Nivel 12, Noche de faroles" /><br/><sub><b>Noche de faroles · rincón 12</b></sub></td>
   </tr>
   <tr>
-    <td align="center"><img src="docs/screenshots/nivel-24-corazon.png" width="250" alt="Nivel final Corazón del cielo" /><br/><sub><b>Corazón del cielo · nivel 24</b></sub></td>
-    <td align="center"><img src="docs/screenshots/final-celebracion.png" width="250" alt="Celebración de campaña completada" /><br/><sub><b>Celebración final</b></sub></td>
-    <td align="center"><img src="docs/screenshots/mapa-completo.png" width="250" alt="Mapa de constelaciones completado" /><br/><sub><b>Mapa de constelaciones</b></sub></td>
+    <td align="center"><img src="docs/screenshots/nivel-24-corazon.png" width="250" alt="Nivel final Corazón del Valle" /><br/><sub><b>Corazón del Valle · rincón 24</b></sub></td>
+    <td align="center"><img src="docs/screenshots/final-celebracion.png" width="250" alt="Celebración del recorrido completado" /><br/><sub><b>Celebración final</b></sub></td>
+    <td align="center"><img src="docs/screenshots/mapa-completo.png" width="250" alt="Mapa de rincones completado" /><br/><sub><b>Rincones de Tuluá</b></sub></td>
   </tr>
 </table>
 
 ### En escritorio
 
 <p align="center">
-  <img src="docs/screenshots/portada-escritorio.png" width="49%" alt="Portada de Lumen en escritorio" />
-  <img src="docs/screenshots/nivel-escritorio.png" width="49%" alt="Nivel Catedral de hielo en escritorio" />
+  <img src="docs/screenshots/portada-escritorio.png" width="49%" alt="Portada de Corazón de Luz en escritorio" />
+  <img src="docs/screenshots/nivel-escritorio.png" width="49%" alt="Rincón Casa de la cultura en escritorio" />
 </p>
 
 <details>
-  <summary>Más capturas: progreso, ayuda y ajustes</summary>
+  <summary>Más capturas: progreso, ayuda, ajustes y mapa</summary>
   <br/>
   <p align="center">
     <img src="docs/screenshots/portada-progreso.png" width="250" alt="Portada con progreso" />
+    <img src="docs/screenshots/mapa-movil.png" width="250" alt="Mapa de rincones al inicio" />
     <img src="docs/screenshots/como-jugar.png" width="250" alt="Diálogo Cómo jugar" />
+  </p>
+  <p align="center">
     <img src="docs/screenshots/ajustes.png" width="250" alt="Diálogo de ajustes" />
   </p>
 </details>
 
 ---
 
+## La inspiración: Tuluá, Valle del Cauca
+
+Tuluá está en el centro del Valle del Cauca, entre la llanura del río Cauca y la cordillera Central, y el río Tuluá cruza su casco urbano. La ciudad es conocida como **«Corazón del Valle»** y **«La Villa de Céspedes»**. Esa geografía y esa fiesta son la materia prima de la identidad visual:
+
+- **La bandera tulueña** (rojo, verde y blanco) aporta los colores base: el rojo de la energía y el corazón, el verde del esplendor vegetal y la esperanza, y el blanco de la franqueza y la alegría. En la interfaz se combinan con papel crema, oro de sol, turquesa de río y cacao.
+- **El corazón del escudo** (un corazón de gules sobre campo de oro) se convirtió en el **corazón-sol** de la marca: rojo, con una chispa dorada en el centro y un halo de rayos de feria. Es el motivo central de la portada, del icono y del medallón del logotipo.
+- **El puente, la montaña, el valle y el río** del escudo aparecen en la postal de la portada: una ventana en arco con la cordillera nevada, el pueblo de tejados terracota y su iglesia de dos torres, el puente sobre el río y las palmas.
+- **Las ramas de café y cacao** enmarcan la postal, el icono y el borde inferior del paisaje; las cerezas rojas y la mazorca dorada son guiños a esa riqueza agrícola.
+- **La cinta tricolor con la divisa «unión, trabajo y paz»** inspira el nombre del penúltimo rincón y el ambiente comunitario de feria.
+- **La Feria de Tuluá**, el **Parque Boyacá**, el **Malecón del río**, la **Casa de la Cultura**, el **Parque de la Guadua**, el **Coliseo de Ferias**, la **Plaza del Mecato**, el **manjar blanco** y la **chuleta valluna** dan nombre a los rincones del recorrido.
+
+> **Nota de independencia:** «Corazón de Luz» es un proyecto independiente hecho por amor a la ciudad. No está afiliado ni patrocinado por la Alcaldía de Tuluá, la Feria de Tuluá ni ninguna entidad oficial. Los motivos de la bandera y del escudo se reinterpretan como inspiración gráfica, no como emblemas oficiales. La Alcaldía señala que el escudo tradicional aún no ha sido adoptado oficialmente, aunque su uso data de 1955.
+
+Fuentes consultadas: [Símbolos de Tuluá — Alcaldía](https://www.tulua.gov.co/publicaciones/3461/nuestros-simbolos/), [Feria de Tuluá — Alcaldía](https://www.tulua.gov.co/turismo/publicaciones/6657/feria-de-tulua/) y [Tuluá — Wikipedia](https://es.wikipedia.org/wiki/Tulu%C3%A1) (toponimia, geografía, cultura y gastronomía).
+
+### Sistema visual
+
+| Elemento | Decisión |
+|---|---|
+| Tipografía de títulos | **Caprasimo**, cálida y con aire de cartel de feria |
+| Tipografía de interfaz | **Manrope**, limpia y muy legible |
+| Papel y tinta | `#F8EACF` · `#FFF8EA` · `#2C1B15` |
+| Bandera de Tuluá | Rojo `#C8403A` · Verde `#2E7D5B` · Blanco `#FFFDF6` |
+| Valle y fiesta | Oro `#E2A23A` · Naranja `#E8834A` · Río `#2A93A3` · Cacao `#6B412E` |
+| Tablero | Verde esmaltado `#173F34` con baldozas color crema y tubos que se encienden con el acento de cada capítulo |
+| Acentos por capítulo | Amanecer naranja · Río turquesa · Feria oro · Corazón rojo |
+
+Todo el arte se dibuja con `Canvas`: el paisaje del fondo, la postal de portada, las baldozas, el sol, los faroles, el icono y las estrellas. No hay imágenes externas salvo las fuentes y los iconos de lanzador generados.
+
 ## Jugar
 
-Requisitos: Flutter estable **3.50.3** o superior (Dart **3.14.3**), tal como se especifica en `pubspec.yaml`.
+Requisitos: Flutter estable **3.50.3** o superior (Dart **3.14.3**), tal como se especifica en `pubspec.yaml`. El paquete Dart se llama `corazon_de_luz`.
 
 ```bash
 flutter pub get
@@ -71,33 +103,33 @@ python -m http.server 8080 --directory build/web
 # Abre http://localhost:8080
 ```
 
-> La verificación de este proyecto se realizó sobre **Flutter Web** en Chrome (móvil y escritorio). El resto de plataformas está configurado (incluidos iconos de lanzador), pero requiere su toolchain nativo para compilarse.
+> La verificación de este proyecto se realizó sobre **Flutter Web** en Chrome (móvil y escritorio). El resto de plataformas está configurado, con títulos e iconos propios, pero requiere su toolchain nativo para compilarse. Los identificadores técnicos nativos (bundle ID / applicationId) se conservaron para no invalidar los proyectos de plataforma ya generados; el nombre visible y el paquete Dart sí se renombraron.
 
 ## Cómo se juega
 
-- **Toca un conducto** para girarlo 90° en sentido horario. La **fuente** dorada y los **faroles** están anclados: no se giran.
-- La luz viaja entre **puertos que se miran frente a frente**. Un codo, un recto o una T solo conducen si la pieza vecina tiene el puerto opuesto.
-- **Enciende todos los faroles** del tablero para completar la constelación. Las ramas sobrantes de una T pueden quedar sin usar.
+- **Toca un conducto** para girarlo 90° en sentido horario. El **sol** dorado y los **faroles** están anclados: no se giran.
+- La luz viaja entre **puertas que se miran de frente**. Un codo, un recto o una T solo conducen si la pieza vecina tiene la puerta opuesta.
+- **Enciende todos los faroles** del rincón para completarlo. Las ramas sobrantes de una T pueden quedar sin usar.
 - **Pistas:** tienes 3 por intento. Cada pista gira una pieza mal orientada un paso hacia la solución de referencia y cuenta como movimiento.
-- **Deshacer** revierte el último giro (también las pistas). **Reiniciar** devuelve el intento a su estado inicial sin tocar el progreso de la campaña.
+- **Deshacer** revierte el último giro (también las pistas). **Reiniciar** devuelve el intento a su estado inicial sin tocar el recorrido.
 - **Estrellas:**
   - ★★★ Resolver sin pistas y con, como máximo, un giro más que el par.
   - ★★ Resolver con hasta cuatro giros más que el par.
   - ★ El resto de partidas resueltas.
-- Completar una constelación desbloquea la siguiente. El progreso, los mejores récords y las partidas a medias se guardan automáticamente en el dispositivo.
+- Completar un rincón enciende el siguiente. El recorrido, los mejores récords y las partidas a medias se guardan automáticamente en el dispositivo.
 
 **Teclado:** `Tab` recorre las piezas y controles; `Espacio` o `Intro` giran la pieza enfocada. `Esc` cierra los diálogos.
 
 ## Características
 
-- **24 constelaciones** divididas en 4 capítulos de 6 niveles, con dificultad creciente: de un tutorial 3×3 a un corazón de 9×9 con 42 conductos.
-- **Puzzle con reglas propias y verificables:** propagación de luz por puertos, múltiples fuentes, codos, rectos, tes y faroles.
-- **Estética propia:** cielo profundo con auroras, estrellas titilantes, luciérnagas, estrella fugaz y paneles de vidrio; cada capítulo tiñe la luz de los circuitos (cian, iris, rosa y oro).
-- **Todo dibujado con Canvas:** las piezas, su rotación, los pulsos de luz, el fondo y la ilustración de portada son pintura procedural; no hay imágenes externas salvo las fuentes y el icono.
-- **Animaciones cuidadas:** giro con rebote, pulsos de energía a lo largo de los circuitos, faroles que respiran, entrada escalonada de la portada y celebración con estrellas.
-- **Persistencia local:** campaña, récords, ajustes y partida en curso por nivel mediante `SharedPreferences`; incluye recuperación segura ante datos corruptos.
-- **Accesibilidad:** etiquetas semánticas en español, acciones semánticas reales para lectores de pantalla, foco visible, navegación y giro con teclado, respeto a `MediaQuery.disableAnimations` y vibración opcional.
-- **Responsive:** diseñado para caber desde 320 px de ancho hasta escritorio, con scroll cuando la altura es reducida.
+- **24 rincones** en 4 capítulos de 6, con dificultad creciente: de un tutorial 3×3 a un corazón de 9×9 con 42 conductos.
+- **Reglas propias y verificables:** propagación de luz por puertas, múltiples soles, codos, rectos, tes y faroles.
+- **Identidad tuluaseña original:** postal en arco, corazón-sol, banderines de feria, cordillera, pueblo, puente, río, palmas y ramas de café y cacao; fondo vivo de valle al atardecer.
+- **Baldozas de cerámica:** cada pieza es una placa esmaltada con tubos en relieve; al iluminarse toma el color del capítulo y hace circular motas de luz.
+- **Animaciones cuidadas:** giro con rebote, pulsos de energía, respiración de soles y faroles, nubes y pájaros, brillos de río, luciérnagas, banderines que se mecen y celebración con estrellas.
+- **Persistencia local:** recorrido, récords, ajustes y partida en curso por rincón mediante `SharedPreferences`; recuperación segura ante datos corruptos.
+- **Accesibilidad:** etiquetas semánticas en español, acciones semánticas reales, foco visible, navegación y giro con teclado, respeto a `MediaQuery.disableAnimations` y vibración opcional.
+- **Responsive:** cabe desde 320 px de ancho hasta escritorio, con scroll cuando la altura es reducida.
 - **Marca completa:** icono de app generado para Android, iOS, web, Windows y macOS; título, manifiesto PWA y favicon propios.
 
 ## Arquitectura
@@ -109,12 +141,12 @@ lib/
 ├── main.dart                         # Bootstrap: preferencias, controladores, runApp
 ├── app/
 │   ├── app.dart                      # MaterialApp, providers, tema, navegación
-│   └── lumen_backdrop.dart           # Fondo celeste persistente entre rutas
+│   └── valle_backdrop.dart           # Fondo del valle persistente entre rutas
 ├── core/
-│   ├── navigation/lumen_routes.dart  # Transición de rutas compartida
-│   ├── theme/                        # Paleta, acentos y tipografía (Fraunces + Outfit)
+│   ├── navigation/corazon_routes.dart
+│   ├── theme/                        # Paleta, tipografía, formas de marca (corazón, hoja, destello)
 │   ├── utils/formatters.dart
-│   └── widgets/                      # Aurora, vidrio, botones, estrellas, logo, hero, diálogos
+│   └── widgets/                      # ValleBackground, PaperPanel, botones, estrellas, HeroTulua, diálogos
 └── features/
     ├── game/
     │   ├── domain/
@@ -122,7 +154,7 @@ lib/
     │   │   ├── repositories/         # GameRepository (contrato)
     │   │   └── services/             # LightNetwork, HintFinder, StarRating
     │   ├── data/
-    │   │   ├── level_blueprints.dart # Datos declarativos de los 24 niveles
+    │   │   ├── level_blueprints.dart # Datos declarativos de los 24 rincones
     │   │   ├── level_catalog.dart    # Parser, validación y catálogo por capítulos
     │   │   ├── game_data_codec.dart  # Serialización tolerante a fallos
     │   │   └── shared_preferences_game_repository.dart
@@ -133,44 +165,51 @@ lib/
     │       ├── screens/game_screen.dart
     │       └── widgets/              # GameBoard, PuzzleTile, TilePainter, HUD, overlay de resultado
     ├── home/presentation/            # Portada, guía "Cómo jugar" y ajustes
-    ├── levels/presentation/          # Mapa de constelaciones y tarjetas de nivel
+    ├── levels/presentation/          # Mapa de rincones y tarjetas
     └── settings/                     # Entidad, repositorio y controlador de ajustes
 ```
 
 **Reglas de dependencia**
 
-- `domain` es Dart puro: no importa Flutter, `SharedPreferences` ni widgets. Contiene las reglas (qué puertos conectan, cuándo se resuelve, cómo se puntúa) y los contratos de persistencia.
+- `domain` es Dart puro: no importa Flutter, `SharedPreferences` ni widgets. Contiene las reglas (qué puertas conectan, cuándo se resuelve, cómo se puntúa) y los contratos de persistencia.
 - `data` implementa esos contratos y traduce entre JSON/blueprints y entidades.
-- `application` orquesta casos de uso con `ChangeNotifier`: una sesión de juego (`GameController`) y la campaña (`CampaignController`).
+- `application` orquesta casos de uso con `ChangeNotifier`: una sesión de juego (`GameController`) y el recorrido (`CampaignController`).
 - `presentation` solo pinta y traduce gestos a llamadas de los controladores. No contiene reglas del puzzle.
-- La inyección de dependencias se hace con `provider` desde `LumenApp`; los tests sustituyen los repositorios por dobles en memoria.
+- La inyección de dependencias se hace con `provider` desde `CorazonApp`; los tests sustituyen los repositorios por dobles en memoria.
 
 **Decisiones interesantes**
 
 - **Rotación visual sin saltos:** el dominio guarda la orientación módulo 4, pero la vista acumula vueltas (`turns`) para que una pieza que pasa de 270° a 0° siga girando en sentido horario.
-- **Pistas deterministas:** cada nivel incluye una solución de referencia. `HintFinder` elige una pieza desalineada, priorizando las que están a un giro de su orientación final.
+- **Pistas deterministas:** cada rincón incluye una solución de referencia. `HintFinder` elige una pieza desalineada, priorizando las que están a un giro de su orientación final.
 - **Guardado serializado:** `GameController` encadena las escrituras en una cola para que giros rápidos no dejen una instantánea antigua como última versión.
 - **Instantáneas validadas:** al retomar una partida se comprueban longitud, rangos, piezas fijas, límite de pistas y que el tablero no estuviera ya resuelto; si algo no cuadra, se empieza limpio.
-- **Datos a prueba de ediciones:** `LevelParser` valida en tiempo de construcción que cada nivel tenga fuente, faroles, piezas giratorias, par coherente, solución válida y estado inicial no resuelto.
+- **Datos a prueba de ediciones:** `LevelParser` valida al construir el catálogo que cada rincón tenga sol, faroles, piezas giratorias, par coherente, solución válida y estado inicial no resuelto.
 
-## Niveles y generación
+## Rincones y generación
 
 Los tableros viven en `lib/features/game/data/level_blueprints.dart` con un formato legible:
 
 - `.` celda vacía
-- `S`, `B`, `I`, `L`, `T` fuente, farol, recto, codo y tee
+- `S`, `B`, `I`, `L`, `T` sol, farol, recto, codo y tee
 - El dígito final (`0`–`3`) indica cuartos de vuelta en sentido horario respecto a la orientación canónica.
 
-Cada nivel se modela como un árbol de luz: la raíz es la fuente, las hojas son faroles y los nodos internos son conductos. El script `tool/generate_levels.py` crece caminos y ramas aleatorios con semillas fijas, asigna rotaciones iniciales desalineadas (1 o 2 giros) y comprueba con la misma lógica de propagación que el estado inicial no esté resuelto. El tutorial 3×3 es el único nivel diseñado a mano.
+| Capítulo | Rincones |
+|---|---|
+| **I · Amanecer en el Valle** | Primer destello · Brisa del valle · Cañaveral · Cerros azules · Guadua y sol · Primer sol |
+| **II · El río de las luces** | El río Tuluá · Puente de la unión · Malecón del río · Palmas del parque · Parque Boyacá · Noche de faroles |
+| **III · Feria y memoria** | Plaza del mecato · Manjar blanco · Chuleta valluna · Parque de la guadua · Coliseo de ferias · Casa de la cultura |
+| **IV · Corazón del Valle** | Corazón latiendo · Cafetal y cacao · Feria de Tuluá · La Villa de Céspedes · Unión, trabajo y paz · Corazón del Valle |
+
+Cada rincón se modela como un árbol de luz: la raíz es el sol, las hojas son faroles y los nodos internos son conductos. El script `tool/generate_levels.py` crece caminos y ramas aleatorios con semillas fijas, asigna rotaciones iniciales desalineadas (1 o 2 giros) y comprueba con la misma lógica de propagación que el estado inicial no esté resuelto. El tutorial 3×3 es el único rincón diseñado a mano.
 
 ```bash
-# Regenerar los 23 niveles algorítmicos + el tutorial manual
+# Regenerar los 23 rincones algorítmicos + el tutorial manual
 python tool/generate_levels.py --out tool/levels_generated.txt
 python tool/assemble_blueprints.py
 # → lib/features/game/data/level_blueprints.dart
 ```
 
-El catálogo se valida además en `test/features/game/data/level_catalog_test.dart`: los 24 niveles deben ser resolubles, no estar resueltos al inicio, tener el par correcto y aceptar la secuencia de pistas hasta la solución.
+El catálogo se valida además en `test/features/game/data/level_catalog_test.dart`: los 24 rincones deben ser resolubles, no estar resueltos al inicio, tener el par correcto y aceptar la secuencia de pistas hasta la solución.
 
 ## Pruebas y calidad
 
@@ -181,19 +220,19 @@ flutter test      # 77 pruebas
 
 La suite cubre:
 
-- **Dominio:** rotaciones, puertos, propagación de luz, fuentes múltiples, tes, ramas, ausencia de faroles, prioridad de pistas y estrellas.
-- **Datos:** los 24 niveles, el parser y sus rechazos, codecs de progreso e instantáneas, incluidos datos corruptos.
-- **Aplicación:** giros, deshacer, pistas y su límite, reinicio, pausa del reloj, guardado/restauración de partida, desbloqueos, fusión de récords y reinicio de campaña.
-- **Interfaz:** portada, tutorial completo con celebración y salto al siguiente nivel, mapa, ajustes, ayuda, pantalla de 320 px, escritorio de 1440×960 y giro con teclado.
+- **Dominio:** rotaciones, puertos, propagación de luz, soles múltiples, tes, ramas, ausencia de faroles, prioridad de pistas y estrellas.
+- **Datos:** los 24 rincones, el parser y sus rechazos, codecs de progreso e instantáneas, incluidos datos corruptos.
+- **Aplicación:** giros, deshacer, pistas y su límite, reinicio, pausa del reloj, guardado/restauración de partida, desbloqueos, fusión de récords y reinicio del recorrido.
+- **Interfaz:** portada, tutorial completo con celebración y salto al siguiente rincón, mapa, ajustes, ayuda, pantalla de 320 px, escritorio de 1440×960 y giro con teclado.
 
-La verificación manual se completó con Chrome real (Puppeteer) sobre la compilación web: portada móvil y de escritorio, tutorial, nivel 12, nivel final 24, celebración de campaña, mapa completado, ayuda y ajustes. Las capturas de `docs/screenshots/` provienen de esa ejecución.
+La verificación manual se completó con Chrome real (Puppeteer) sobre la compilación web: portada móvil y de escritorio, tutorial, rincón 12, rincón final 24, celebración, mapa completado, ayuda y ajustes. Las capturas de `docs/screenshots/` provienen de esa ejecución.
 
 ## Recursos gráficos
 
-- **Icono:** `tool/generate_icon.py` dibuja el icono maestro de 1024 px con Pillow/numpy; `flutter_launcher_icons` lo adapta a Android, iOS, web, Windows y macOS.
-- **Fuentes:** [Fraunces](https://fonts.google.com/specimen/Fraunces) (títulos) y [Outfit](https://fonts.google.com/specimen/Outfit) (interfaz), incluidas en `assets/fonts/` bajo **SIL Open Font License 1.1**; las licencias completas están junto a los archivos `.ttf`.
+- **Icono:** `tool/generate_icon.py` dibuja el icono maestro de 1024 px con Pillow/numpy: corazón-sol, hojas de café, cerezas, arroyo turquesa y tejido de guadua. `flutter_launcher_icons` lo adapta a Android, iOS, web, Windows y macOS.
+- **Fuentes:** [Caprasimo](https://fonts.google.com/specimen/Caprasimo) y [Manrope](https://fonts.google.com/specimen/Manrope), incluidas en `assets/fonts/` bajo **SIL Open Font License 1.1**; las licencias completas están junto a los archivos `.ttf`.
 - **Dependencias:** `material_ui`, `provider`, `shared_preferences` y, en desarrollo, `flutter_launcher_icons`.
 
 ---
 
-<p align="center"><sub>Hecho con calma, luz y bastantes pruebas. Que la noche te acompañe.</sub></p>
+<p align="center"><sub>Hecho con calma, luz y bastantes pruebas. Que Tuluá te acompañe.</sub></p>

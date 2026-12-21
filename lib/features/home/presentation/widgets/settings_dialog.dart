@@ -5,21 +5,21 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
-import '../../../../core/widgets/lumen_button.dart';
-import '../../../../core/widgets/lumen_dialog.dart';
+import '../../../../core/widgets/corazon_button.dart';
+import '../../../../core/widgets/corazon_dialog.dart';
 import '../../../game/application/campaign_controller.dart';
 import '../../../settings/application/settings_controller.dart';
 
-/// Abre los ajustes de experiencia y el reinicio de la campaña.
+/// Abre los ajustes de experiencia y el reinicio del recorrido.
 Future<void> showSettingsDialog(BuildContext context) {
-  return showLumenDialog<void>(context, child: const _SettingsContent());
+  return showCorazonDialog<void>(context, child: const _SettingsContent());
 }
 
 class _SettingsContent extends StatelessWidget {
   const _SettingsContent();
 
   Future<void> _confirmReset(BuildContext context) async {
-    final confirmed = await showLumenDialog<bool>(
+    final confirmed = await showCorazonDialog<bool>(
       context,
       child: _ResetConfirmContent(
         onCancel: () => Navigator.of(context).pop(false),
@@ -36,7 +36,9 @@ class _SettingsContent extends StatelessWidget {
     navigator.pop();
     messenger?.showSnackBar(
       const SnackBar(
-        content: Text('Viaje reiniciado. El cielo vuelve a estar en calma.'),
+        content: Text(
+          'Recorrido reiniciado. El Valle vuelve a estar en calma.',
+        ),
       ),
     );
   }
@@ -53,18 +55,18 @@ class _SettingsContent extends StatelessWidget {
         Row(
           children: <Widget>[
             Container(
-              width: 42,
-              height: 42,
+              width: 44,
+              height: 44,
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(14),
-                color: LumenColors.aqua.withValues(alpha: 0.1),
+                color: CorazonColors.green.withValues(alpha: 0.1),
                 border: Border.all(
-                  color: LumenColors.aqua.withValues(alpha: 0.22),
+                  color: CorazonColors.green.withValues(alpha: 0.24),
                 ),
               ),
               child: const Icon(
                 Icons.tune_rounded,
-                color: LumenColors.aqua,
+                color: CorazonColors.green,
                 size: 21,
               ),
             ),
@@ -75,11 +77,11 @@ class _SettingsContent extends StatelessWidget {
                 children: <Widget>[
                   Text('Ajustes', style: textTheme.headlineMedium),
                   const SizedBox(height: 2),
-                  Text('Un cielo a tu medida.', style: textTheme.bodySmall),
+                  Text('Un Valle a tu medida.', style: textTheme.bodySmall),
                 ],
               ),
             ),
-            LumenIconButton(
+            CorazonIconButton(
               icon: Icons.close_rounded,
               tooltip: 'Cerrar',
               size: 36,
@@ -92,37 +94,40 @@ class _SettingsContent extends StatelessWidget {
         _SettingToggle(
           icon: Icons.vibration_rounded,
           title: 'Vibración',
-          subtitle: 'Un pulso suave al girar piezas y al completar un nivel.',
+          subtitle: 'Un pulso suave al girar piezas y al completar un rincón.',
           value: settings.hapticsEnabled,
-          accent: LumenColors.aqua,
+          accent: CorazonColors.green,
           onChanged: (value) => unawaited(
             context.read<SettingsController>().setHapticsEnabled(value),
           ),
         ),
         const SizedBox(height: 10),
         _SettingToggle(
-          icon: Icons.auto_awesome_rounded,
-          title: 'Movimiento ambiental',
-          subtitle: 'Estrellas, luciérnagas y luz viajando por los circuitos.',
+          icon: Icons.landscape_rounded,
+          title: 'Movimiento del paisaje',
+          subtitle: 'Nubes, río y luciérnagas en movimiento.',
           value: settings.ambientMotion,
-          accent: LumenColors.iris,
+          accent: CorazonColors.river,
           onChanged: (value) => unawaited(
             context.read<SettingsController>().setAmbientMotion(value),
           ),
         ),
         const SizedBox(height: 20),
         Text(
-          'PROGRESO',
-          style: AppTypography.labelSmall.copyWith(fontSize: 10),
+          'RECORRIDO',
+          style: AppTypography.labelSmall.copyWith(
+            fontSize: 10,
+            color: CorazonColors.inkMuted,
+          ),
         ),
         const SizedBox(height: 8),
         Container(
           padding: const EdgeInsets.fromLTRB(14, 13, 14, 14),
           decoration: BoxDecoration(
-            color: LumenColors.coral.withValues(alpha: 0.055),
+            color: CorazonColors.red.withValues(alpha: 0.055),
             borderRadius: BorderRadius.circular(18),
             border: Border.all(
-              color: LumenColors.coral.withValues(alpha: 0.16),
+              color: CorazonColors.red.withValues(alpha: 0.18),
             ),
           ),
           child: Column(
@@ -133,11 +138,14 @@ class _SettingsContent extends StatelessWidget {
                   const Icon(
                     Icons.delete_sweep_rounded,
                     size: 18,
-                    color: LumenColors.coral,
+                    color: CorazonColors.red,
                   ),
                   const SizedBox(width: 8),
                   Expanded(
-                    child: Text('Reiniciar viaje', style: textTheme.titleSmall),
+                    child: Text(
+                      'Reiniciar recorrido',
+                      style: textTheme.titleSmall,
+                    ),
                   ),
                 ],
               ),
@@ -145,15 +153,15 @@ class _SettingsContent extends StatelessWidget {
               Text(
                 'Borra estrellas, récords y partidas en curso de este dispositivo.',
                 style: textTheme.bodySmall!.copyWith(
-                  color: LumenColors.textSecondary,
+                  color: CorazonColors.inkSoft,
                   height: 1.42,
                 ),
               ),
               const SizedBox(height: 12),
-              LumenButton(
+              CorazonButton(
                 label: 'Borrar todo el progreso',
                 icon: Icons.restart_alt_rounded,
-                variant: LumenButtonVariant.glass,
+                variant: CorazonButtonVariant.glass,
                 compact: true,
                 expand: true,
                 onPressed: () => _confirmReset(context),
@@ -189,9 +197,9 @@ class _SettingToggle extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.fromLTRB(12, 11, 8, 11),
       decoration: BoxDecoration(
-        color: Colors.white.withValues(alpha: 0.045),
+        color: CorazonColors.paperLight.withValues(alpha: 0.66),
         borderRadius: BorderRadius.circular(18),
-        border: Border.all(color: Colors.white.withValues(alpha: 0.08)),
+        border: Border.all(color: CorazonColors.ink.withValues(alpha: 0.1)),
       ),
       child: Row(
         children: <Widget>[
@@ -201,7 +209,7 @@ class _SettingToggle extends StatelessWidget {
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(13),
               color: accent.withValues(alpha: 0.1),
-              border: Border.all(color: accent.withValues(alpha: 0.18)),
+              border: Border.all(color: accent.withValues(alpha: 0.2)),
             ),
             child: Icon(icon, size: 19, color: accent),
           ),
@@ -217,7 +225,7 @@ class _SettingToggle extends StatelessWidget {
                   style: textTheme.bodySmall!.copyWith(
                     fontSize: 11.5,
                     height: 1.38,
-                    color: LumenColors.textSecondary.withValues(alpha: 0.85),
+                    color: CorazonColors.inkSoft.withValues(alpha: 0.9),
                   ),
                 ),
               ],
@@ -247,41 +255,40 @@ class _ResetConfirmContent extends StatelessWidget {
           height: 54,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: LumenColors.coral.withValues(alpha: 0.1),
-            border: Border.all(
-              color: LumenColors.coral.withValues(alpha: 0.28),
-            ),
+            color: CorazonColors.red.withValues(alpha: 0.1),
+            border: Border.all(color: CorazonColors.red.withValues(alpha: 0.3)),
           ),
           child: const Icon(
             Icons.delete_sweep_rounded,
-            color: LumenColors.coral,
+            color: CorazonColors.red,
             size: 26,
           ),
         ),
         const SizedBox(height: 16),
         Text(
-          '¿Reiniciar todo el viaje?',
+          '¿Reiniciar todo el recorrido?',
           textAlign: TextAlign.center,
           style: Theme.of(context).textTheme.headlineMedium,
         ),
         const SizedBox(height: 8),
         Text(
-          'Se borrarán todas tus estrellas, tus récords y las partidas en curso. Las 24 constelaciones volverán a estar en silencio. Esta acción no se puede deshacer.',
+          'Se borrarán todas tus estrellas, tus récords y las partidas en curso. Los 24 rincones de Tuluá volverán a estar en silencio. Esta acción no se puede deshacer.',
           textAlign: TextAlign.center,
-          style: Theme.of(context).textTheme.bodyMedium,
+          style: Theme.of(context).textTheme.bodyMedium!
+              .copyWith(color: CorazonColors.inkSoft),
         ),
         const SizedBox(height: 22),
-        LumenButton(
+        CorazonButton(
           label: 'Borrar todo',
           icon: Icons.delete_outline_rounded,
-          variant: LumenButtonVariant.danger,
+          variant: CorazonButtonVariant.danger,
           expand: true,
           onPressed: onConfirm,
         ),
         const SizedBox(height: 10),
-        LumenButton(
+        CorazonButton(
           label: 'Cancelar',
-          variant: LumenButtonVariant.glass,
+          variant: CorazonButtonVariant.glass,
           compact: true,
           expand: true,
           onPressed: onCancel,

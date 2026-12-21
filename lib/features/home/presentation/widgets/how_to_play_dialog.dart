@@ -2,32 +2,38 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/widgets/brand_mark.dart';
-import '../../../../core/widgets/lumen_button.dart';
-import '../../../../core/widgets/lumen_dialog.dart';
+import '../../../../core/widgets/corazon_button.dart';
+import '../../../../core/widgets/corazon_dialog.dart';
 
 /// Abre la guía rápida de reglas y estrellas.
 Future<void> showHowToPlayDialog(BuildContext context) {
-  return showLumenDialog<void>(context, child: const _HowToPlayContent());
+  return showCorazonDialog<void>(context, child: const _HowToPlayContent());
 }
 
 class _HowToPlayContent extends StatelessWidget {
   const _HowToPlayContent();
 
-  static const List<({String title, String body})> _steps =
-      <({String title, String body})>[
-        (
-          title: 'Gira los conductos',
-          body: 'Toca una pieza para girarla en sentido horario. La fuente dorada y los faroles están anclados: ellos marcan el rumbo.',
-        ),
-        (
-          title: 'Lleva la luz a cada farol',
-          body: 'La energía viaja entre puertos que se miran frente a frente. Cuando todos los faroles brillen, la constelación despertará.',
-        ),
-        (
-          title: 'Pule tu constelación',
-          body: 'Gana tres estrellas si resuelves sin pistas y a lo sumo un giro por encima del par. Tienes tres pistas por intento.',
-        ),
-      ];
+  static const List<({String title, String body, Color start, Color end})>
+  _steps = <({String title, String body, Color start, Color end})>[
+    (
+      title: 'Gira las piezas',
+      body: 'Toca un conducto para girarlo en sentido horario. El sol dorado y los faroles están anclados: ellos marcan el rumbo.',
+      start: Color(0xFF2E7D5B),
+      end: Color(0xFF58A27B),
+    ),
+    (
+      title: 'Lleva la luz a cada farol',
+      body: 'La energía viaja entre puertas que se miran de frente. Cuando todos los faroles brillen, el rincón despertará.',
+      start: Color(0xFFC8403A),
+      end: Color(0xFFE06A55),
+    ),
+    (
+      title: 'Pule tu recorrido',
+      body: 'Gana tres estrellas si resuelves sin pistas y a lo sumo un giro por encima del par. Tienes tres pistas por intento.',
+      start: Color(0xFFE2A23A),
+      end: Color(0xFFF2C36D),
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -38,8 +44,8 @@ class _HowToPlayContent extends StatelessWidget {
       children: <Widget>[
         Row(
           children: <Widget>[
-            const BrandMark(size: 42),
-            const SizedBox(width: 10),
+            const CorazonMark(size: 44),
+            const SizedBox(width: 11),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -47,13 +53,13 @@ class _HowToPlayContent extends StatelessWidget {
                   Text('Cómo jugar', style: textTheme.headlineMedium),
                   const SizedBox(height: 2),
                   Text(
-                    'Un ritual de luz en tres pasos.',
+                    'Tres pasos para encender el Valle.',
                     style: textTheme.bodySmall,
                   ),
                 ],
               ),
             ),
-            LumenIconButton(
+            CorazonIconButton(
               icon: Icons.close_rounded,
               tooltip: 'Cerrar',
               size: 36,
@@ -71,9 +77,11 @@ class _HowToPlayContent extends StatelessWidget {
         Container(
           padding: const EdgeInsets.all(13),
           decoration: BoxDecoration(
-            color: LumenColors.aqua.withValues(alpha: 0.07),
+            color: CorazonColors.green.withValues(alpha: 0.07),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: LumenColors.aqua.withValues(alpha: 0.16)),
+            border: Border.all(
+              color: CorazonColors.green.withValues(alpha: 0.18),
+            ),
           ),
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -83,7 +91,7 @@ class _HowToPlayContent extends StatelessWidget {
                 child: Icon(
                   Icons.keyboard_rounded,
                   size: 17,
-                  color: LumenColors.aqua,
+                  color: CorazonColors.green,
                 ),
               ),
               const SizedBox(width: 10),
@@ -91,7 +99,7 @@ class _HowToPlayContent extends StatelessWidget {
                 child: Text(
                   'En teclado puedes usar Tab para recorrer las piezas y Espacio o Intro para girarlas. Deshacer está a un toque.',
                   style: textTheme.bodySmall!.copyWith(
-                    color: LumenColors.textSecondary,
+                    color: CorazonColors.inkSoft,
                     height: 1.45,
                   ),
                 ),
@@ -100,7 +108,7 @@ class _HowToPlayContent extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 20),
-        LumenButton(
+        CorazonButton(
           label: 'Entendido',
           icon: Icons.auto_awesome_rounded,
           expand: true,
@@ -115,11 +123,12 @@ class _StepRow extends StatelessWidget {
   const _StepRow({required this.number, required this.step});
 
   final int number;
-  final ({String title, String body}) step;
+  final ({String title, String body, Color start, Color end}) step;
 
   @override
   Widget build(BuildContext context) {
     final textTheme = Theme.of(context).textTheme;
+    final numberColor = number == 3 ? CorazonColors.ink : CorazonColors.cream;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
@@ -129,26 +138,26 @@ class _StepRow extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: <Color>[LumenColors.aqua, Color(0xFFB8B3FF)],
+              colors: <Color>[step.start, step.end],
             ),
             boxShadow: <BoxShadow>[
               BoxShadow(
-                color: LumenColors.aqua.withValues(alpha: 0.25),
-                blurRadius: 14,
+                color: step.start.withValues(alpha: 0.25),
+                blurRadius: 12,
                 offset: const Offset(0, 4),
               ),
             ],
           ),
           child: Text(
             '$number',
-            style: const TextStyle(
-              fontFamily: 'Outfit',
+            style: TextStyle(
+              fontFamily: 'Manrope',
               fontSize: 14,
-              fontWeight: FontWeight.w700,
-              color: LumenColors.ink,
+              fontWeight: FontWeight.w800,
+              color: numberColor,
               height: 1,
             ),
           ),
@@ -163,7 +172,7 @@ class _StepRow extends StatelessWidget {
               Text(
                 step.body,
                 style: textTheme.bodySmall!.copyWith(
-                  color: LumenColors.textSecondary,
+                  color: CorazonColors.inkSoft,
                   fontSize: 13,
                   height: 1.48,
                 ),

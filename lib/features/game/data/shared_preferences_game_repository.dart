@@ -9,8 +9,8 @@ import 'game_data_codec.dart';
 class SharedPreferencesGameRepository implements GameRepository {
   SharedPreferencesGameRepository(this._preferences);
 
-  static const String progressKey = 'lumen.progress.v1';
-  static const String snapshotPrefix = 'lumen.snapshot.v1.';
+  static const String progressKey = 'corazon.progress.v1';
+  static const String snapshotPrefix = 'corazon.snapshot.v1.';
 
   static String snapshotKey(int levelId) => '$snapshotPrefix$levelId';
 

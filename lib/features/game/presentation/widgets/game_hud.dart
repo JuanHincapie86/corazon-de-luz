@@ -4,9 +4,10 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/formatters.dart';
-import '../../../../core/widgets/glass_panel.dart';
+import '../../../../core/widgets/paper_panel.dart';
 
-/// Marcador superior de la partida: movimientos, par, pistas y tiempo.
+/// Marcador superior de la partida: movimientos, par, pistas y tiempo, sobre
+/// una tarjeta de papel crema.
 class GameHud extends StatelessWidget {
   const GameHud({
     super.key,
@@ -25,10 +26,10 @@ class GameHud extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassPanel(
+    final accentInk = ValleAccents.inkFor(accent);
+    return PaperPanel(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 13),
       borderRadius: 22,
-      borderColor: Colors.white.withValues(alpha: 0.09),
       child: Row(
         children: <Widget>[
           Expanded(
@@ -36,7 +37,7 @@ class GameHud extends StatelessWidget {
               icon: Icons.touch_app_rounded,
               label: 'Movimientos',
               value: '$moves',
-              accent: accent,
+              accent: accentInk,
               semanticLabel: 'Movimientos: $moves. Par del nivel: $parMoves.',
             ),
           ),
@@ -46,17 +47,17 @@ class GameHud extends StatelessWidget {
               icon: Icons.flag_rounded,
               label: 'Par',
               value: '$parMoves',
-              accent: accent,
+              accent: CorazonColors.green,
               semanticLabel: 'Par del nivel: $parMoves movimientos.',
             ),
           ),
           const _HudDivider(),
           Expanded(
             child: _HudCell(
-              icon: Icons.lightbulb_outline_rounded,
+              icon: Icons.lightbulb_rounded,
               label: 'Pistas',
               value: '$hintsRemaining',
-              accent: accent,
+              accent: CorazonColors.red,
               dimmed: hintsRemaining == 0,
               semanticLabel: 'Pistas restantes: $hintsRemaining.',
             ),
@@ -70,7 +71,7 @@ class GameHud extends StatelessWidget {
                   icon: Icons.schedule_rounded,
                   label: 'Tiempo',
                   value: formatDuration(seconds),
-                  accent: accent,
+                  accent: CorazonColors.riverDeep,
                   tabular: true,
                   semanticLabel:
                       'Tiempo transcurrido: ${formatDuration(seconds)}.',
@@ -92,7 +93,7 @@ class _HudDivider extends StatelessWidget {
     return Container(
       width: 1,
       height: 34,
-      color: Colors.white.withValues(alpha: 0.075),
+      color: CorazonColors.ink.withValues(alpha: 0.1),
     );
   }
 }
@@ -133,7 +134,7 @@ class _HudCell extends StatelessWidget {
                   Icon(
                     icon,
                     size: 12,
-                    color: accent.withValues(alpha: dimmed ? 0.35 : 0.85),
+                    color: accent.withValues(alpha: dimmed ? 0.35 : 0.95),
                   ),
                   const SizedBox(width: 4),
                   Text(
@@ -141,7 +142,7 @@ class _HudCell extends StatelessWidget {
                     style: AppTypography.labelSmall.copyWith(
                       fontSize: 9.5,
                       letterSpacing: 1.05,
-                      color: LumenColors.textMuted,
+                      color: CorazonColors.inkMuted,
                     ),
                   ),
                 ],
@@ -153,13 +154,11 @@ class _HudCell extends StatelessWidget {
               child: Text(
                 value,
                 style: TextStyle(
-                  fontFamily: 'Outfit',
-                  fontSize: 20,
-                  fontWeight: FontWeight.w600,
+                  fontFamily: 'Manrope',
+                  fontSize: 21,
+                  fontWeight: FontWeight.w800,
                   height: 1.05,
-                  color: dimmed
-                      ? LumenColors.textMuted
-                      : LumenColors.textPrimary,
+                  color: dimmed ? CorazonColors.inkMuted : CorazonColors.ink,
                   fontFeatures: tabular
                       ? const <FontFeature>[FontFeature.tabularFigures()]
                       : null,

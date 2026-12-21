@@ -8,11 +8,11 @@ import '../features/game/domain/entities/level.dart';
 import '../features/game/domain/repositories/game_repository.dart';
 import '../features/home/presentation/screens/home_screen.dart';
 import '../features/settings/application/settings_controller.dart';
-import 'lumen_backdrop.dart';
+import 'valle_backdrop.dart';
 
-/// Raíz de la aplicación: inyección de dependencias, tema y navegación.
-class LumenApp extends StatelessWidget {
-  const LumenApp({
+/// Raíz de «Corazón de Luz»: inyección de dependencias, tema y navegación.
+class CorazonApp extends StatelessWidget {
+  const CorazonApp({
     super.key,
     required this.campaignController,
     required this.settingsController,
@@ -39,23 +39,21 @@ class LumenApp extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
-        title: 'Lumen',
+        title: 'Corazón de Luz',
         debugShowCheckedModeBanner: false,
-        theme: AppTheme.dark,
-        darkTheme: AppTheme.dark,
-        themeMode: ThemeMode.dark,
-        scrollBehavior: const LumenScrollBehavior(),
+        theme: AppTheme.light,
+        scrollBehavior: const CorazonScrollBehavior(),
         home: const HomeScreen(),
         builder: (context, child) =>
-            LumenBackdrop(child: child ?? const SizedBox.shrink()),
+            ValleBackdrop(child: child ?? const SizedBox.shrink()),
       ),
     );
   }
 }
 
 /// Permite arrastrar con el ratón en web y escritorio, como en una tableta.
-class LumenScrollBehavior extends MaterialScrollBehavior {
-  const LumenScrollBehavior();
+class CorazonScrollBehavior extends MaterialScrollBehavior {
+  const CorazonScrollBehavior();
 
   @override
   Set<PointerDeviceKind> get dragDevices => <PointerDeviceKind>{

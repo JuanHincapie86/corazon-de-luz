@@ -6,8 +6,8 @@ import '../domain/repositories/settings_repository.dart';
 class SharedPreferencesSettingsRepository implements SettingsRepository {
   SharedPreferencesSettingsRepository(this._preferences);
 
-  static const String hapticsKey = 'lumen.settings.haptics';
-  static const String ambientMotionKey = 'lumen.settings.ambientMotion';
+  static const String hapticsKey = 'corazon.settings.haptics';
+  static const String ambientMotionKey = 'corazon.settings.ambientMotion';
 
   final SharedPreferences _preferences;
 

@@ -3,10 +3,12 @@ import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/brand_shapes.dart';
 
-/// Marca de Lumen: una chispa de cuatro puntas orbitada por un anillo.
-class BrandMark extends StatelessWidget {
-  const BrandMark({super.key, this.size = 34});
+/// Marca de «Corazón de Luz»: un corazón rojo —el corazón de Tuluá— dentro de
+/// un medallón verde, con una chispa dorada y dos hojas de café.
+class CorazonMark extends StatelessWidget {
+  const CorazonMark({super.key, this.size = 34});
 
   final double size;
 
@@ -14,120 +16,184 @@ class BrandMark extends StatelessWidget {
   Widget build(BuildContext context) {
     return SizedBox.square(
       dimension: size,
-      child: CustomPaint(painter: _BrandMarkPainter()),
+      child: CustomPaint(painter: _CorazonMarkPainter()),
     );
   }
 }
 
-class _BrandMarkPainter extends CustomPainter {
+class _CorazonMarkPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final center = Offset(size.width / 2, size.height / 2);
     final unit = size.shortestSide;
 
+    // Sombra cálida y medallón verde.
+    canvas.drawCircle(
+      center + Offset(0, unit * 0.045),
+      unit * 0.46,
+      Paint()
+        ..color = CorazonColors.cocoa.withValues(alpha: 0.25)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, unit * 0.07),
+    );
+    final medallion = Rect.fromCircle(center: center, radius: unit * 0.46);
     canvas.drawCircle(
       center,
-      unit * 0.5,
+      unit * 0.46,
       Paint()
-        ..shader = RadialGradient(
-          colors: <Color>[
-            LumenColors.aqua.withValues(alpha: 0.24),
-            LumenColors.iris.withValues(alpha: 0.12),
-            Colors.transparent,
-          ],
-          stops: const <double>[0, 0.6, 1],
-        ).createShader(Rect.fromCircle(center: center, radius: unit * 0.5)),
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: <Color>[Color(0xFF2F7E5D), Color(0xFF143F33)],
+        ).createShader(medallion),
     );
-
-    final ringRect = Rect.fromCircle(center: center, radius: unit * 0.36);
-    canvas.drawArc(
-      ringRect,
-      -math.pi * 0.85,
-      math.pi * 1.55,
-      false,
+    canvas.drawCircle(
+      center,
+      unit * 0.46,
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = unit * 0.055
-        ..strokeCap = StrokeCap.round
-        ..color = LumenColors.aqua.withValues(alpha: 0.75),
+        ..color = CorazonColors.goldLight.withValues(alpha: 0.9),
     );
-    canvas.drawArc(
-      ringRect,
-      math.pi * 0.92,
-      math.pi * 0.55,
-      false,
+
+    // Hojas de café en la base.
+    final leafLeft = hojaPath(
+      center + Offset(-unit * 0.06, unit * 0.3),
+      center + Offset(-unit * 0.32, unit * 0.14),
+      unit * 0.075,
+    );
+    final leafRight = hojaPath(
+      center + Offset(unit * 0.06, unit * 0.3),
+      center + Offset(unit * 0.32, unit * 0.14),
+      unit * 0.075,
+    );
+    final leafPaint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: <Color>[Color(0xFF7DC28A), Color(0xFF2F7A56)],
+      ).createShader(Rect.fromCircle(center: center, radius: unit * 0.46));
+    canvas.drawPath(leafLeft, leafPaint);
+    canvas.drawPath(leafRight, leafPaint);
+
+    // Corazón.
+    final heartCenter = center + Offset(0, unit * 0.02);
+    final heart = corazonHeartPath(heartCenter, unit * 0.47);
+    canvas.drawPath(
+      heart,
+      Paint()
+        ..color = CorazonColors.orange.withValues(alpha: 0.55)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, unit * 0.045),
+    );
+    canvas.drawPath(
+      heart,
+      Paint()
+        ..shader =
+            const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: <Color>[
+                Color(0xFFE7604E),
+                Color(0xFFC8403A),
+                Color(0xFF9A2B2B),
+              ],
+            ).createShader(
+              Rect.fromCircle(center: heartCenter, radius: unit * 0.3),
+            ),
+    );
+    canvas.drawPath(
+      heart,
       Paint()
         ..style = PaintingStyle.stroke
-        ..strokeWidth = unit * 0.055
-        ..strokeCap = StrokeCap.round
-        ..color = LumenColors.gold.withValues(alpha: 0.95),
+        ..strokeWidth = unit * 0.02
+        ..color = CorazonColors.cream.withValues(alpha: 0.35),
     );
 
-    // Chispa de cuatro puntas.
-    final outer = unit * 0.29;
-    final inner = unit * 0.075;
-    final spark = Path();
-    for (var i = 0; i < 8; i++) {
-      final radius = i.isEven ? outer : inner;
-      final angle = -math.pi / 2 + i * math.pi / 4;
-      final point = Offset(
-        center.dx + math.cos(angle) * radius,
-        center.dy + math.sin(angle) * radius,
-      );
-      if (i == 0) {
-        spark.moveTo(point.dx, point.dy);
-      } else {
-        spark.lineTo(point.dx, point.dy);
-      }
-    }
-    spark.close();
-
+    // Chispa dorada.
+    final spark = destelloPath(
+      heartCenter + Offset(unit * 0.02, -unit * 0.015),
+      unit * 0.135,
+    );
     canvas.drawPath(
       spark,
       Paint()
-        ..shader = const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: <Color>[Color(0xFFFFF7E2), Color(0xFFFFD58E)],
-        ).createShader(Rect.fromCircle(center: center, radius: outer)),
+        ..color = CorazonColors.goldLight
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, unit * 0.035),
     );
+    canvas.drawPath(spark, Paint()..color = const Color(0xFFFFE9A8));
 
-    // Punto orbital.
+    // Punto de luz.
     final orbit = Offset(
-      center.dx + math.cos(-math.pi * 0.2) * unit * 0.36,
-      center.dy + math.sin(-math.pi * 0.2) * unit * 0.36,
+      center.dx + math.cos(-math.pi * 0.28) * unit * 0.36,
+      center.dy + math.sin(-math.pi * 0.28) * unit * 0.36,
     );
-    canvas.drawCircle(orbit, unit * 0.05, Paint()..color = LumenColors.gold);
+    canvas.drawCircle(
+      orbit,
+      unit * 0.04,
+      Paint()..color = CorazonColors.goldLight,
+    );
   }
 
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
-/// Logotipo con marca y palabra LUMEN.
-class LumenLogo extends StatelessWidget {
-  const LumenLogo({super.key, this.fontSize = 18, this.showWordmark = true});
+/// Logotipo con la marca, el nombre «Corazón de Luz» y el pie «Tuluá · Valle
+/// del Cauca».
+class CorazonLogo extends StatelessWidget {
+  const CorazonLogo({
+    super.key,
+    this.fontSize = 19,
+    this.showWordmark = true,
+    this.showCaption = true,
+  });
 
   final double fontSize;
   final bool showWordmark;
+  final bool showCaption;
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: <Widget>[
-        BrandMark(size: fontSize * 1.85),
+        CorazonMark(size: fontSize * 1.9),
         if (showWordmark) ...<Widget>[
-          SizedBox(width: fontSize * 0.35),
-          Text(
-            'LUMEN',
-            style: TextStyle(
-              fontFamily: 'Outfit',
-              fontWeight: FontWeight.w600,
-              fontSize: fontSize,
-              letterSpacing: fontSize * 0.34,
-              color: LumenColors.textPrimary,
-              height: 1,
+          SizedBox(width: fontSize * 0.42),
+          Flexible(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Text(
+                  'Corazón de Luz',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: 'Caprasimo',
+                    fontWeight: FontWeight.w400,
+                    fontSize: fontSize,
+                    letterSpacing: -0.2,
+                    color: CorazonColors.ink,
+                    height: 1.02,
+                  ),
+                ),
+                if (showCaption) ...<Widget>[
+                  const SizedBox(height: 2),
+                  Text(
+                    'TULUÁ · VALLE DEL CAUCA',
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontFamily: 'Manrope',
+                      fontWeight: FontWeight.w800,
+                      fontSize: fontSize * 0.38,
+                      letterSpacing: fontSize * 0.07,
+                      color: CorazonColors.greenDeep,
+                      height: 1.0,
+                    ),
+                  ),
+                ],
+              ],
             ),
           ),
         ],

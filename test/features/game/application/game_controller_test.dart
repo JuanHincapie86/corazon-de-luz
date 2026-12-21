@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:lumen_puzzle/features/game/application/game_controller.dart';
-import 'package:lumen_puzzle/features/game/data/level_catalog.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/game_snapshot.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/level.dart';
-import 'package:lumen_puzzle/features/game/domain/entities/level_result.dart';
+import 'package:corazon_de_luz/features/game/application/game_controller.dart';
+import 'package:corazon_de_luz/features/game/data/level_catalog.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/game_snapshot.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/level.dart';
+import 'package:corazon_de_luz/features/game/domain/entities/level_result.dart';
 
 import '../../../helpers/fakes.dart';
 
